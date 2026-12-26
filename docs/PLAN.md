@@ -47,10 +47,10 @@ Data uji harus selesai sebelum kandidat dibuat.
 
 ## Tahap 5: Rilis v1
 
-- [ ] `make eval` memenuhi target presisi
-- [ ] Ukuran dan kecepatan di bawah batas
+- [x] `make eval` memenuhi target presisi (92,9%, dari 14 kalimat yang ditandai)
+- [x] Ukuran dan kecepatan di bawah batas (WOFF2 29,4 KB; median 15 sampai 17 ms, sebagian putaran lewat 20 ms)
 - [ ] Uji manual di Firefox, Safari, dan Chrome Android, lalu catat hasilnya di README
-- [ ] Paket unduhan memuat font, `OFL.txt`, dan README
+- [x] Paket unduhan memuat font, `OFL.txt`, dan README (`make package`)
 - [ ] Periksa ulang teks parodi dan aturan hukum terbaru **[manusia]**
 
 ## Tahap 6: Ide v2

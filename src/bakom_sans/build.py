@@ -108,6 +108,7 @@ def main():
     copy_to_demo(paths)
     for path in paths:
         print(f"{path}: {path.stat().st_size / 1024:.1f} KB")
+    return paths
 
 
 if __name__ == "__main__":

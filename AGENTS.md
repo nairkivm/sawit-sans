@@ -32,6 +32,8 @@ Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya ber
 - `make build`: memeriksa `data/`, lalu membuat font ke `dist/` dari baris `setuju`. Berhenti kalau CSV salah atau belum ada frasa `setuju`
 - `make test`: menjalankan tes unit dan tes render di Chrome
 - `make eval`: menghitung presisi dan recall dari data uji
+- `make speed`: mengukur waktu layout 1.000 kata di Chrome
+- `make package`: membuat font, lalu `dist/BakomSans-<versi>.zip` berisi font, `OFL.txt`, dan `package/README.txt`
 - `make demo`: menjalankan build, lalu menyajikan `demo/` di http://127.0.0.1:8000
 
 `make eval` butuh data uji yang sudah dibekukan, dan menyimpan laporan ke `reports/`. Alat tahap 4 dijelaskan di `docs/DATA.md`. `make build` juga menyalin font dan `OFL.txt` ke `demo/fonts/`, yang tidak ikut di-commit.

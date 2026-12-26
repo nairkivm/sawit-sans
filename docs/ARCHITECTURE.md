@@ -120,6 +120,19 @@ Diukur 26 Desember 2026 di Windows dengan Inter 4.1, sudah termasuk kerning. Fra
 
 TTF pada 3.000 frasa jauh lebih besar daripada prototipe (576 KB). Penyebabnya belum diselidiki. WOFF2-nya masih di bawah target 150 KB.
 
+## Hasil tahap 5
+
+Diukur 27 Desember 2026 dengan `python -m bakom_sans.speed` di Windows, Chrome 159, 413 frasa dan 9 pemicu. Teksnya 1.000 kata dari kalimat latihan kritik ke pemerintah dalam satu paragraf selebar 800 px, berbeda di tiap putaran. Alat dijalankan tiga kali, masing-masing 40 putaran.
+
+| `calt` | Median | Putaran terlama |
+|---|---|---|
+| nyala | 15,4 sampai 17,4 ms | 20,3 sampai 24,4 ms |
+| mati | 1,7 sampai 1,8 ms | 6,3 sampai 8,3 ms |
+
+Median di bawah target 20 ms, tapi sisanya tipis dan sebagian putaran melewatinya. Ukur ulang setiap kali frasa bertambah. Angka ini tidak bisa dibandingkan langsung dengan tabel prototipe, karena komputer dan teksnya berbeda.
+
+Ukuran: TTF 79,2 KB, WOFF2 29,4 KB, paket zip 70,9 KB.
+
 ## Masalah ganti baris
 
 Prototipe membuktikan tanda rusak saat Chrome memotong baris di tengah konteks. Pada kalimat "Pemerintah kota ini tidak becus mengurus banjir":
