@@ -9,8 +9,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 from playwright.sync_api import expect
 
-from bakom_sans.build import DATA, ROOT, build_font, copy_to_demo, save
-from bakom_sans.phrases import load_phrases, load_triggers
+from sawit_sans.build import DATA, ROOT, build_font, copy_to_demo, save
+from sawit_sans.phrases import load_phrases, load_triggers
 from conftest import DECODE
 
 NOTICE = (

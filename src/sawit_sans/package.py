@@ -1,6 +1,6 @@
-"""Membuat font, lalu membungkusnya ke dist/BakomSans-<versi>.zip.
+"""Membuat font, lalu membungkusnya ke dist/SawitSans-<versi>.zip.
 
-Pakai: python -m bakom_sans.package
+Pakai: python -m sawit_sans.package
 """
 
 import zipfile

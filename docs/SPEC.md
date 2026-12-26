@@ -85,6 +85,8 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | Nama berubah dari Bakom Sans ke Sawit Sans | Permintaan pemilik proyek: berawalan "s" seperti Slop Sans, dan lebih lucu |
+| 2026-12-27 | Garis bergelombang diganti barisan pohon sawit merah | Permintaan pemilik proyek; huruf digambar di atas pohon supaya tetap utuh |
 | 2026-12-27 | Target kecepatan dinilai dari median 40 putaran, dengan teks kritik yang berbeda tiap putaran | Satu putaran mudah terganggu proses lain; teks kritik paling berat bagi font. Putaran terlama tetap dilaporkan |
 | 2026-12-27 | Usulan frasa dipilih Claude dari kalimat latihan, bukan dari keluaran `mine.py` | Kandidat `mine.py` kebanyakan tidak layak; disetujui pemilik proyek |
 | 2026-12-27 | 259 dari 264 usulan disetujui; "mercusuar", "ada main", "gagap", "pasal karet", dan "uang pelicin" ditolak | Keputusan pemilik proyek; lima frasa itu gampang muncul di kalimat biasa |
@@ -96,7 +98,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 | 2026-12-26 | Aturan OpenType, bukan WASM | WASM mati secara default di HarfBuzz |
 | 2026-12-26 | Nama tokoh publik terkenal yang mengkritik pemerintah boleh masuk daftar frasa | Keputusan pemilik proyek supaya lebih lucu; pemilik proyek meninjau sendiri setiap nama dan bertanggung jawab atasnya |
 | 2026-12-26 | Kalau frasa panjang gugur di batas kata kanan, frasa lebih pendek di titik awal yang sama tetap dicoba | Di prototipe, "gagal totalnya" ikut menghilangkan tanda untuk "gagal" |
-| 2026-12-26 | Demo bergaya buku tulis, seluruh teksnya memakai Bakom Sans, dan CSP menutup semua koneksi selain font | Garis merah jadi satu-satunya coretan; janji "tidak dikirim" dijaga browser |
+| 2026-12-26 | Demo bergaya buku tulis, seluruh teksnya memakai Sawit Sans, dan CSP menutup semua koneksi selain font | Garis merah jadi satu-satunya coretan; janji "tidak dikirim" dijaga browser |
 | 2026-12-26 | 154 frasa setuju dianggap cukup untuk Tahap 2, menggantikan 50 frasa tulisan tangan | Keputusan pemilik proyek; frasa tulisannya bisa menyusul |
 | 2026-12-26 | Pemicu: pemerintah, pemprov, pemkot, pemkab, pemda, menteri, kementerian, dpr, pejabat | Disetujui pemilik proyek |
 | 2026-12-26 | Makian, ejekan, dan kata kotor boleh masuk daftar frasa; SARA dan hinaan fisik tetap tidak | Permintaan pemilik proyek |

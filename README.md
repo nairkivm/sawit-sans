@@ -1,8 +1,8 @@
-# bakom-sans
+# sawit-sans
 
 Font yang menganggap kritik ke pemerintah sebagai salah ketik.
 
-Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan garis merah bergelombang. Teksnya tidak berubah, dan tidak ada data yang dikirim ke mana pun.
+Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan garis merah berisi barisan pohon sawit. Teksnya tidak berubah, dan tidak ada data yang dikirim ke mana pun.
 
 > **Parodi.** Proyek iseng ini tidak berafiliasi dengan Badan Komunikasi Pemerintah atau lembaga negara mana pun. Garis merah bukan penilaian benar atau salah, dan font ini bukan alat sensor.
 
@@ -14,11 +14,11 @@ Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat ini ada 413 fr
 
 ```css
 @font-face {
-  font-family: "Bakom Sans";
-  src: url("BakomSans.woff2") format("woff2");
+  font-family: "Sawit Sans";
+  src: url("SawitSans.woff2") format("woff2");
 }
 .demo {
-  font-family: "Bakom Sans", sans-serif;
+  font-family: "Sawit Sans", sans-serif;
   font-feature-settings: "calt" 1;
 }
 ```
@@ -28,7 +28,7 @@ Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat ini ada 413 fr
 | Browser | Hasil |
 |---|---|
 | Chrome 159, Windows | Lolos tes otomatis |
-| Firefox 156, Windows | Benar, diuji manual di halaman demo 27 Desember 2026 |
+| Firefox 156, Windows | Benar dengan garis bergelombang yang lama, 27 Desember 2026. Garis sawit belum diuji ulang |
 | Safari | Belum diuji |
 | Chrome Android | Belum diuji |
 

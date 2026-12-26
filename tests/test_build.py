@@ -1,8 +1,8 @@
 import pytest
 from fontTools.ttLib import TTFont
 
-from bakom_sans.build import save
-from bakom_sans.glyphs import FLAG, GOV, body_glyphs
+from sawit_sans.build import save
+from sawit_sans.glyphs import FLAG, GOV, PALM, body_glyphs
 from conftest import build_prototype
 
 # Batas mutlak dari SPEC.md.
@@ -34,11 +34,26 @@ def test_twins_keep_advance_width(built):
         assert metrics[name + GOV][0] == metrics[name + FLAG][0] == metrics[name][0]
 
 
-def test_font_is_named_bakom_sans(built):
+def test_font_is_named_sawit_sans(built):
     font, _ = built
-    assert font["name"].getDebugName(1) == "Bakom Sans"
-    assert font["name"].getDebugName(6) == "BakomSans-Regular"
+    assert font["name"].getDebugName(1) == "Sawit Sans"
+    assert font["name"].getDebugName(6) == "SawitSans-Regular"
 
 
 def test_no_wasm(built):
     assert "Wasm" not in built[0]
+
+
+def test_palms_stay_below_the_baseline(built):
+    """Pohon tidak menyentuh huruf di atas garis dasar dan tidak terpotong di bawah."""
+    font, _ = built
+    palm = font["glyf"][PALM]
+    assert palm.yMax < 0
+    assert -font["OS/2"].usWinDescent <= palm.yMin
+
+
+def test_letters_are_drawn_over_the_palms(built):
+    font, _ = built
+    layers = font["COLR"].ColorLayers["g" + FLAG]
+    assert [layer.colorID for layer in layers] == [0, 0xFFFF]
+    assert layers[1].name == "g"

@@ -1,6 +1,6 @@
 """Mengukur waktu layout 1.000 kata di Chrome dengan font di dist/.
 
-Pakai: python -m bakom_sans.speed
+Pakai: python -m sawit_sans.speed
 """
 
 import base64
@@ -83,7 +83,7 @@ def measure(font, texts):
 def main():
     font = ROOT / "dist" / f"{FILE_NAME}.woff2"
     if not font.exists():
-        raise SystemExit("Font belum ada. Jalankan python -m bakom_sans.build dulu.")
+        raise SystemExit("Font belum ada. Jalankan python -m sawit_sans.build dulu.")
     version, times = measure(font, make_texts(load_criticism()))
     print(f"Chrome {version}, {WORDS} kata, {ROUNDS} putaran")
     for mode, label in (("on", "calt nyala"), ("off", "calt mati")):

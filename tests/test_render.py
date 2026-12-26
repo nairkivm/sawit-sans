@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from bakom_sans.build import build_font
-from bakom_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
-from bakom_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
+from sawit_sans.build import build_font
+from sawit_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
+from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
 from conftest import FONT_SIZE, build_prototype
 
 SPEC = Path(__file__).resolve().parents[1] / "docs" / "SPEC.md"
@@ -126,7 +126,7 @@ def test_width_unchanged(renderer, family, text):
 
 
 def test_letters_unchanged(renderer, family):
-    """Bentuk huruf di atas gelombang sama saat `calt` aktif dan mati.
+    """Bentuk huruf di atas garis sawit sama saat `calt` aktif dan mati.
 
     Chrome menghaluskan tepi glyph berwarna dengan cara sedikit berbeda, jadi
     selisih abu-abu ditoleransi. Huruf yang berubah atau bergeser satu piksel

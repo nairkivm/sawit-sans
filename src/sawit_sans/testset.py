@@ -1,8 +1,8 @@
 """Data uji tulisan manusia.
 
 Pakai:
-  python -m bakom_sans.testset             memeriksa kritik.txt dan bukan.txt
-  python -m bakom_sans.testset --bekukan   menulis uji.jsonl, sekali saja
+  python -m sawit_sans.testset             memeriksa kritik.txt dan bukan.txt
+  python -m sawit_sans.testset --bekukan   menulis uji.jsonl, sekali saja
 
 Setelah dibekukan, evaluasi hanya membaca uji.jsonl.
 """
@@ -96,7 +96,7 @@ def load_frozen(path=FROZEN):
     if not Path(path).exists():
         raise SystemExit(
             "Data uji belum dibekukan. Isi data/test/kritik.txt dan bukan.txt, "
-            "lalu jalankan: python -m bakom_sans.testset --bekukan"
+            "lalu jalankan: python -m sawit_sans.testset --bekukan"
         )
     rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
     return [Sample(r["teks"], r["label"], tuple(map(tuple, r["rentang"]))) for r in rows]

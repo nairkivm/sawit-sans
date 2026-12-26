@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Halaman ini tidak bisa mengirim apa pun: semua koneksi selain font ditutup. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
-<title>Bakom Sans: kritik dianggap typo</title>
+<title>Sawit Sans: kritik dianggap typo</title>
 <meta name="description" content="Font parodi yang menganggap kritik ke pemerintah sebagai salah ketik.">
 <link rel="icon" href="data:,">
 <style>
   @font-face {
-    font-family: "Bakom Sans";
-    src: url("fonts/BakomSans.woff2") format("woff2");
+    font-family: "Sawit Sans";
+    src: url("fonts/SawitSans.woff2") format("woff2");
   }
 
   :root {
@@ -36,7 +36,7 @@
     background:
       linear-gradient(var(--margin), var(--margin)) var(--margin-x) 0 / 2px 100% no-repeat,
       var(--paper);
-    font: 18px/1.6 "Bakom Sans", sans-serif;
+    font: 18px/1.6 "Sawit Sans", sans-serif;
     font-synthesis: none;
     font-feature-settings: "calt" 1;
   }
@@ -63,7 +63,7 @@
 
   textarea, button, input { font: inherit; font-feature-settings: inherit; color: inherit; }
 
-  /* Garis buku tulis berada di bawah gelombang, jadi keduanya tidak bertabrakan. */
+  /* Garis buku tulis berimpit dengan garis tanah, jadi pohon sawit berdiri di atasnya. */
   textarea {
     display: block;
     width: calc(100% + 30px);
@@ -147,7 +147,7 @@
 <p class="notice">Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah atau lembaga negara mana pun.</p>
 
 <header>
-  <h1>Bakom Sans</h1>
+  <h1>Sawit Sans</h1>
   <p>Font yang menganggap kritik ke pemerintah sebagai salah ketik.</p>
 </header>
 
@@ -183,8 +183,8 @@
     <h2>Pasang sendiri</h2>
     <p>Pakai TTF untuk komputer dan WOFF2 untuk situs web. Aplikasinya harus menyalakan contextual alternates supaya garisnya muncul.</p>
     <p class="downloads">
-      <a href="fonts/BakomSans.ttf" download>Unduh TTF</a>
-      <a href="fonts/BakomSans.woff2" download>Unduh WOFF2</a>
+      <a href="fonts/SawitSans.ttf" download>Unduh TTF</a>
+      <a href="fonts/SawitSans.woff2" download>Unduh WOFF2</a>
     </p>
   </div>
 </main>
@@ -228,7 +228,7 @@
   applyMarks();
 
   const opening = paper.defaultValue;
-  document.fonts.load('1em "Bakom Sans"').then(() => {
+  document.fonts.load('1em "Sawit Sans"').then(() => {
     if (document.activeElement !== paper && paper.value === opening) write(opening);
   });
 </script>

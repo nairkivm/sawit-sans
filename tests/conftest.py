@@ -6,8 +6,8 @@ from dataclasses import dataclass
 import pytest
 from playwright.sync_api import sync_playwright
 
-from bakom_sans.build import build_font
-from bakom_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
+from sawit_sans.build import build_font
+from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
 
 # Daftar dari reference/spike_build.py. Kasus di SPEC.md ditulis untuk daftar ini,
 # jadi tes tidak ikut berubah saat data/ ditinjau.
@@ -77,7 +77,7 @@ DECODE = """async (png) => {
 
 
 # Karakter dianggap bergaris kalau lebih dari separuh kolom tengahnya berisi warna
-# yang dicari di pita gelombang, tepat di bawah garis dasar.
+# yang dicari di garis tanah, tempat pohon-pohon sawit berdiri.
 UNDERLINED = """async ([png, boxes, size, color]) => {
   const blob = await (await fetch('data:image/png;base64,' + png)).blob();
   const bitmap = await createImageBitmap(blob);
@@ -95,10 +95,10 @@ UNDERLINED = """async ([png, boxes, size, color]) => {
     const from = Math.round(left + margin);
     const to = Math.max(Math.round(right - margin), from + 1);
     const baseline = top + size * 1984 / 2048;
-    const last = Math.round(baseline + size * 0.22);
+    const last = Math.round(baseline + size * 0.36);
     let hits = 0;
     for (let x = from; x < to; x++)
-      for (let y = Math.round(baseline + size * 0.07); y < last; y++) {
+      for (let y = Math.round(baseline + size * 0.28); y < last; y++) {
         const i = (y * width + x) * 4;
         if (matches(data[i], data[i + 1], data[i + 2])) { hits++; break; }
       }

@@ -14,11 +14,11 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupShuffleSplit
 
-from bakom_sans.build import DATA
-from bakom_sans.phrases import (
+from sawit_sans.build import DATA
+from sawit_sans.phrases import (
     CLEAR, GENERAL, MAX_LENGTH, PHRASE_COLUMNS, load_phrases, load_triggers,
 )
-from bakom_sans.testset import load_frozen, normalize
+from sawit_sans.testset import load_frozen, normalize
 from sentences import checked_sentences
 
 MIN_WORDS, MAX_WORDS = 2, 5

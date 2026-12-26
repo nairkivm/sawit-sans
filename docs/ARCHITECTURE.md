@@ -8,7 +8,7 @@ kalimat sintetis + tulisan manusia
   -> manusia menyetujui (data/phrases.csv)
   -> generator menulis calt.fea
   -> fontTools mengompilasi ke Inter
-  -> dist/BakomSans.ttf + .woff2
+  -> dist/SawitSans.ttf + .woff2
 ```
 
 Model berhenti di tahap usulan. Font hanya berisi daftar aturan hasil kompilasi.
@@ -16,7 +16,7 @@ Model berhenti di tahap usulan. Font hanya berisi daftar aturan hasil kompilasi.
 ## Struktur repo
 
 ```
-src/bakom_sans/   phrases.py  fea.py  glyphs.py  kerning.py  build.py  matcher.py  testset.py  evaluate.py
+src/sawit_sans/   phrases.py  fea.py  glyphs.py  kerning.py  build.py  matcher.py  testset.py  evaluate.py
 data/             phrases.csv  triggers.csv  sentences/  test/
 training/         sentences.py  mine.py
 tests/            unit dan render Chrome
@@ -37,7 +37,7 @@ Setiap huruf latin, angka, spasi, koma, dan tanda hubung punya dua kembaran:
 
 Keduanya komposit dari glyph asli supaya ukurannya kecil, dengan advance width yang sama.
 
-Warna memakai COLR v0 dan CPAL: lapisan huruf memakai indeks `0xFFFF` supaya mengikuti warna teks, lapisan gelombang memakai merah. Gelombang harus mulai dan berakhir di ketinggian yang sama supaya menyambung antarhuruf. Aplikasi tanpa COLR hanya menampilkan glyph dasar, jadi buat cadangan garis monokrom di outline glyph `.flag`.
+Warna memakai COLR v0 dan CPAL: lapisan bawah berisi garis sawit merah, lapisan huruf di atasnya memakai indeks `0xFFFF` supaya mengikuti warna teks. Garis sawit terdiri dari garis tanah selebar huruf dan satu sampai tiga pohon berjarak hampir sama. Garis tanahnya menyambung antarhuruf. Semua pohon memakai satu glyph `sawit` sebagai komponen supaya font tetap kecil. Pucuknya di bawah garis dasar, dan `usWinDescent` dilebarkan supaya pohon tidak terpotong di aplikasi Windows. Aplikasi tanpa COLR hanya menampilkan glyph dasar, jadi buat cadangan garis monokrom di outline glyph `.flag`.
 
 ## Lookup GSUB
 
@@ -122,7 +122,7 @@ TTF pada 3.000 frasa jauh lebih besar daripada prototipe (576 KB). Penyebabnya b
 
 ## Hasil tahap 5
 
-Diukur 27 Desember 2026 dengan `python -m bakom_sans.speed` di Windows, Chrome 159, 413 frasa dan 9 pemicu. Teksnya 1.000 kata dari kalimat latihan kritik ke pemerintah dalam satu paragraf selebar 800 px, berbeda di tiap putaran. Alat dijalankan tiga kali, masing-masing 40 putaran.
+Diukur 27 Desember 2026 dengan `python -m sawit_sans.speed` di Windows, Chrome 159, 413 frasa dan 9 pemicu. Teksnya 1.000 kata dari kalimat latihan kritik ke pemerintah dalam satu paragraf selebar 800 px, berbeda di tiap putaran. Alat dijalankan tiga kali, masing-masing 40 putaran.
 
 | `calt` | Median | Putaran terlama |
 |---|---|---|
@@ -132,6 +132,8 @@ Diukur 27 Desember 2026 dengan `python -m bakom_sans.speed` di Windows, Chrome 1
 Median di bawah target 20 ms, tapi sisanya tipis dan sebagian putaran melewatinya. Ukur ulang setiap kali frasa bertambah. Angka ini tidak bisa dibandingkan langsung dengan tabel prototipe, karena komputer dan teksnya berbeda.
 
 Ukuran: TTF 79,2 KB, WOFF2 29,4 KB, paket zip 70,9 KB.
+
+Setelah gelombang diganti garis sawit, diukur di hari yang sama dengan cara yang sama: median 13,4 sampai 17,6 ms, putaran terlama 20,9 sampai 53,0 ms. Ukurannya TTF 78,8 KB, WOFF2 29,7 KB, paket zip 71,6 KB. Jarak baris tidak berubah.
 
 ## Masalah ganti baris
 
@@ -144,4 +146,4 @@ Ini batas cara browser membentuk teks per baris, jadi kemungkinan tidak bisa dib
 
 ## Lisensi
 
-Simpan `OFL.txt` milik Inter di repo dan di paket unduhan. Font turunan tetap OFL. Periksa apakah versi Inter yang dipakai memiliki Reserved Font Name. Font keluaran tetap bernama Bakom Sans.
+Simpan `OFL.txt` milik Inter di repo dan di paket unduhan. Font turunan tetap OFL. Periksa apakah versi Inter yang dipakai memiliki Reserved Font Name. Font keluaran tetap bernama Sawit Sans.

@@ -1,6 +1,6 @@
-"""Membuat dist/BakomSans.ttf dan .woff2 dari frasa berstatus `setuju` di data/.
+"""Membuat dist/SawitSans.ttf dan .woff2 dari frasa berstatus `setuju` di data/.
 
-Pakai: python -m bakom_sans.build [--out dist]
+Pakai: python -m sawit_sans.build [--out dist]
 """
 
 import argparse
@@ -20,8 +20,8 @@ DATA = ROOT / "data"
 DEMO_FONTS = ROOT / "demo" / "fonts"
 SOURCE = ROOT / "third_party" / "inter" / "Inter-Regular.ttf"
 
-FAMILY = "Bakom Sans"
-FILE_NAME = "BakomSans"
+FAMILY = "Sawit Sans"
+FILE_NAME = "SawitSans"
 VERSION = "0.1.0"
 PARODY_NOTICE = (
     "Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah "
@@ -90,7 +90,7 @@ def copy_to_demo(paths, target=DEMO_FONTS):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Membuat font Bakom Sans.")
+    parser = argparse.ArgumentParser(description="Membuat font Sawit Sans.")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     try:

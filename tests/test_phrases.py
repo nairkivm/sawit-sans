@@ -1,7 +1,7 @@
 import pytest
 
-from bakom_sans.build import DATA
-from bakom_sans.phrases import CLEAR, Phrase, check_trigger, load_phrases, load_triggers
+from sawit_sans.build import DATA
+from sawit_sans.phrases import CLEAR, Phrase, check_trigger, load_phrases, load_triggers
 
 HEADER = "id,frasa,kelas,topik,sumber,induk,status\n"
 GOOD = "1,tidak becus,umum,layanan,manual,,setuju\n"

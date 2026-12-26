@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 
-from bakom_sans.phrases import load_phrases
+from sawit_sans.phrases import load_phrases
 from mine import append_candidates, mine, ngrams, split
 from sentences import QUOTA, load_sentences, make_prompts
 

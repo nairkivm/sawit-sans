@@ -106,8 +106,8 @@ Cara mengisi:
 
 1. Tulis kritik di `data/test/kritik.txt` dan sisanya di `data/test/bukan.txt`, satu kalimat per baris. Kalau kehabisan ide, topik pemancing ada di `data/test/topik.md`.
 2. Di `kritik.txt`, apit bagian yang seharusnya ditandai dengan kurung siku. `rentang` dihitung dari situ.
-3. `python -m bakom_sans.testset` memeriksa isinya dan menunjukkan jumlahnya.
-4. `python -m bakom_sans.testset --bekukan` menulis `data/test/uji.jsonl`. Berkas ini tidak bisa ditimpa, dan hanya berkas ini yang dibaca `make eval`.
+3. `python -m sawit_sans.testset` memeriksa isinya dan menunjukkan jumlahnya.
+4. `python -m sawit_sans.testset --bekukan` menulis `data/test/uji.jsonl`. Berkas ini tidak bisa ditimpa, dan hanya berkas ini yang dibaca `make eval`.
 
 Label di `uji.jsonl` hanya `kritik` (ke pemerintah) dan `bukan`.
 

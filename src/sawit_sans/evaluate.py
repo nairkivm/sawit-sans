@@ -1,6 +1,6 @@
 """Presisi dan recall pada data uji. Laporan disimpan di reports/.
 
-Pakai: python -m bakom_sans.evaluate
+Pakai: python -m sawit_sans.evaluate
 """
 
 from collections import Counter

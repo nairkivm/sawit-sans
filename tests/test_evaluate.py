@@ -1,8 +1,8 @@
 import pytest
 
-from bakom_sans.evaluate import evaluate, report
-from bakom_sans.matcher import Matcher
-from bakom_sans.testset import (
+from sawit_sans.evaluate import evaluate, report
+from sawit_sans.matcher import Matcher
+from sawit_sans.testset import (
     CRITIC, FOLDER, OTHER, Sample, freeze, load_frozen, parse_line, read_drafts,
 )
 from conftest import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS

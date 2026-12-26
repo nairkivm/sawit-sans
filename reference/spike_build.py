@@ -1,4 +1,4 @@
-"""Prototipe mekanisme bakom-sans. Contoh, bukan kode produksi.
+"""Prototipe mekanisme sawit-sans. Contoh, bukan kode produksi.
 
 Pakai: python3 spike_build.py JUMLAH_FRASA KELUARAN.ttf [Inter-Regular.otf]
 Frasa di atas empat pertama dibuat acak, hanya untuk mengukur ukuran font.

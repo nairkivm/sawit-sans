@@ -4,9 +4,9 @@ import random
 
 import pytest
 
-from bakom_sans.build import DATA, build_font
-from bakom_sans.matcher import Matcher
-from bakom_sans.phrases import load_phrases, load_triggers
+from sawit_sans.build import DATA, build_font
+from sawit_sans.matcher import Matcher
+from sawit_sans.phrases import load_phrases, load_triggers
 from conftest import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
 from test_render import spec_cases
 

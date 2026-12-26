@@ -1,6 +1,6 @@
 # AGENTS.md
 
-bakom-sans adalah font OpenType parodi. Saat orang mengetik bahasa Indonesia, frasa bernada kritik ke pemerintah diberi garis bawah merah bergelombang, seolah-olah salah ketik. Semua deteksi berjalan di dalam font, tanpa JavaScript.
+sawit-sans adalah font OpenType parodi. Saat orang mengetik bahasa Indonesia, frasa bernada kritik ke pemerintah diberi garis bawah merah bergambar barisan pohon sawit, seolah-olah salah ketik. Semua deteksi berjalan di dalam font, tanpa JavaScript.
 
 ## Baca sesuai tugas
 
@@ -33,12 +33,12 @@ Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya ber
 - `make test`: menjalankan tes unit dan tes render di Chrome
 - `make eval`: menghitung presisi dan recall dari data uji
 - `make speed`: mengukur waktu layout 1.000 kata di Chrome
-- `make package`: membuat font, lalu `dist/BakomSans-<versi>.zip` berisi font, `OFL.txt`, dan `package/README.txt`
+- `make package`: membuat font, lalu `dist/SawitSans-<versi>.zip` berisi font, `OFL.txt`, dan `package/README.txt`
 - `make demo`: menjalankan build, lalu menyajikan `demo/` di http://127.0.0.1:8000
 
 `make eval` butuh data uji yang sudah dibekukan, dan menyimpan laporan ke `reports/`. Alat tahap 4 dijelaskan di `docs/DATA.md`. `make build` juga menyalin font dan `OFL.txt` ke `demo/fonts/`, yang tidak ikut di-commit.
 
-Persiapan sekali: `python -m venv .venv`, lalu `pip install -e ".[dev]"` di dalamnya. Tes butuh Google Chrome terpasang. Di Windows tanpa `make`, jalankan langsung `.venv\Scripts\python -m bakom_sans.build` dan `.venv\Scripts\python -m pytest`. Untuk demo: `.venv\Scripts\python -m http.server 8000 --bind 127.0.0.1 --directory demo`.
+Persiapan sekali: `python -m venv .venv`, lalu `pip install -e ".[dev]"` di dalamnya. Tes butuh Google Chrome terpasang. Di Windows tanpa `make`, jalankan langsung `.venv\Scripts\python -m sawit_sans.build` dan `.venv\Scripts\python -m pytest`. Untuk demo: `.venv\Scripts\python -m http.server 8000 --bind 127.0.0.1 --directory demo`.
 
 ## Selesai berarti
 

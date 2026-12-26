@@ -14,9 +14,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from bakom_sans.build import DATA, ROOT
-from bakom_sans.phrases import TOPICS
-from bakom_sans.testset import normalize
+from sawit_sans.build import DATA, ROOT
+from sawit_sans.phrases import TOPICS
+from sawit_sans.testset import normalize
 
 SENTENCES = DATA / "sentences"
 PROMPTS = ROOT / "training" / "prompts"
