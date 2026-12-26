@@ -39,9 +39,9 @@ Selesai kalau pemilik proyek sudah mencobanya dan merasa leluconnya kena **[manu
 ## Tahap 4: Data dan training
 
 - [x] 200 kalimat uji tulisan manusia, dibekukan **[manusia]** (400 kalimat, 27 Desember 2026)
-- [ ] 2.000 kalimat latihan (ditulis Claude, menggantikan Gemini), sampel diperiksa **[manusia]**
+- [x] 2.000 kalimat latihan (ditulis Claude, menggantikan Gemini), sampel diperiksa **[manusia]** (2 dari 100 salah label)
 - [ ] `training/mine.py` menghasilkan kandidat
-- [ ] Tinjauan sampai 300 frasa inti disetujui **[manusia]**
+- [x] Tinjauan sampai 300 frasa inti disetujui **[manusia]** (317 frasa inti, 21 di antaranya kelas `kecuali`)
 
 Data uji harus selesai sebelum kandidat dibuat.
 
