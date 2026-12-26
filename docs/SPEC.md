@@ -1,0 +1,100 @@
+# Spesifikasi
+
+## Tujuan
+
+Font iseng yang ringan, mengenali frasa kritik ke pemerintah dalam bahasa Indonesia, dan memberinya garis bawah seperti pemeriksa ejaan. Leluconnya: kritik dianggap typo.
+
+## Yang tidak dibuat
+
+- Mengubah kritik menjadi pujian atau dalih.
+- Memahami makna kalimat secara penuh.
+- Menilai apakah sebuah kritik benar, sopan, atau melanggar hukum.
+- Memindai tulisan orang lain.
+
+## Perilaku
+
+Ada tiga kelas frasa.
+
+| Kelas | Aturan | Contoh |
+|---|---|---|
+| `jelas` | Selalu ditandai | cuma pencitraan, janji palsu |
+| `umum` | Ditandai hanya kalau ada pemicu sebelumnya di kalimat yang sama | tidak becus, lambat |
+| `kecuali` | Tidak pernah ditandai, menang atas dua kelas lain | tidak lambat |
+
+Aturan tambahan:
+
+- **Pemicu** adalah kata sasaran seperti pemerintah, menteri, DPR. Akhiran boleh menempel: "pemerintahan", "menterinya".
+- **Batas kalimat** adalah titik, tanda tanya, tanda seru, dan baris baru. Koma, spasi, angka, dan tanda hubung meneruskan konteks. Karakter lain, termasuk tanda kurung dan kutip, memutus konteks di v1.
+- **Batas kata** wajib di kedua sisi frasa. "Percuma pencitraan" tidak memicu "cuma pencitraan".
+- Huruf besar dan kecil dianggap sama.
+- Seluruh frasa ditandai, termasuk spasi di dalamnya.
+- Kalau beberapa frasa cocok di titik awal yang sama, yang terpanjang menang.
+
+## Kasus uji wajib
+
+Kolom Prototipe menunjukkan hasil `reference/spike_build.py` di Chrome 159 Linux pada 26 Desember 2026.
+
+| Teks | Ditandai | Prototipe |
+|---|---|---|
+| Ini cuma pencitraan. | cuma pencitraan | lolos |
+| INI CUMA PENCITRAAN! | CUMA PENCITRAAN | lolos |
+| cuma pencitraannya | tidak ada | lolos |
+| Percuma pencitraan | tidak ada | lolos |
+| Pemerintah tidak becus mengurus banjir. | tidak becus | lolos |
+| Kurirnya tidak becus. | tidak ada | lolos |
+| Pemerintah hadir. Kurirnya tidak becus. | tidak ada | lolos |
+| Menteri itu, kata warga, sangat lambat | lambat | lolos |
+| Pemerintah tidak lambat | tidak ada | lolos |
+| Pemerintah gagal total | gagal total | lolos |
+| DPR 2026 lambat | lambat | lolos |
+| Pemerintah memberantas korupsi | tidak ada | lolos |
+
+"cuma pencitraannya" lolos tanpa tanda karena akhiran belum didaftarkan. Kalau varian "-nya" ditambahkan ke data, ubah kasus ini dan catat di Keputusan.
+
+Keterbatasan yang diterima di v1:
+
+- Sasaran di belakang, misalnya "Tidak becus pemerintah ini", tidak terdeteksi.
+- Pemicu yang salah sasaran tetap menandai, misalnya "Pemerintah menegur kurir yang tidak becus".
+- Sarkasme, misalnya "Hebat, banjir lagi", tidak terdeteksi.
+
+## Target v1
+
+Angka berikut adalah target awal, bukan hasil pengukuran.
+
+| Ukuran | Target |
+|---|---|
+| Frasa inti, sebelum varian | 300 |
+| WOFF2 | di bawah 150 KB, batas mutlak 697 KB (ukuran Slop Sans) |
+| Presisi pada data uji tulisan manusia | minimal 90% |
+| Recall | dilaporkan, tanpa target |
+| Layout 1.000 kata di Chrome | di bawah 20 ms |
+
+Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lolos tidak terasa.
+
+## Halaman demo
+
+- Kotak ketik besar dengan contoh kalimat yang bisa diklik.
+- Sakelar tanda aktif/nonaktif lewat `font-feature-settings`.
+- Tautan unduh font dan penjelasan singkat cara kerjanya.
+- Tidak ada penyimpanan, analitik isi teks, atau pengiriman teks.
+- Nada visual bercanda. Tidak menyerupai situs pemerintah.
+- Teks wajib, selalu terlihat tanpa scroll: "Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah atau lembaga negara mana pun."
+
+## Keputusan
+
+| Tanggal | Keputusan | Alasan |
+|---|---|---|
+| 2026-12-26 | Hanya menandai, tidak mengganti kata | Keputusan pemilik proyek |
+| 2026-12-26 | Ukuran harus ringan seperti Slop Sans | Keputusan pemilik proyek |
+| 2026-12-26 | Aturan OpenType, bukan WASM | WASM mati secara default di HarfBuzz |
+
+## Belum diputuskan
+
+Tanyakan ke pemilik proyek saat tahapnya tiba. Pakai usulan sebagai nilai sementara.
+
+| Pertanyaan | Usulan | Diperlukan di |
+|---|---|---|
+| Lisensi kode | MIT; font wajib tetap OFL | Tahap 1 |
+| Apakah "presiden" jadi pemicu | Tidak di v1, karena pasalnya diatur terpisah dari lembaga negara | Tahap 2 |
+| Pemda, BUMN, polisi, TNI jadi pemicu | Pemda ya, sisanya nanti | Tahap 2 |
+| Skor "tingkat kritik" | Tunda ke v2 | Tahap 6 |

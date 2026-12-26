@@ -1,0 +1,36 @@
+# bakom-sans
+
+Font yang menganggap kritik ke pemerintah sebagai salah ketik.
+
+Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan garis merah bergelombang. Teksnya tidak berubah, dan tidak ada data yang dikirim ke mana pun.
+
+> **Parodi.** Proyek iseng ini tidak berafiliasi dengan Badan Komunikasi Pemerintah atau lembaga negara mana pun. Garis merah bukan penilaian benar atau salah, dan font ini bukan alat sensor.
+
+## Status
+
+Tahap perencanaan. Mekanismenya sudah diuji lewat prototipe. Lihat `docs/PLAN.md`.
+
+## Cara pakai (setelah v1 jadi)
+
+```css
+@font-face {
+  font-family: "Bakom Sans";
+  src: url("BakomSans.woff2") format("woff2");
+}
+.demo {
+  font-family: "Bakom Sans", sans-serif;
+  font-feature-settings: "calt" 1;
+}
+```
+
+## Keterbatasan
+
+- Banyak kritik halus, sarkasme, dan slang akan lolos.
+- Tanda bisa terpotong atau hilang kalau kalimat terbagi ke dua baris.
+- Aplikasi yang mematikan contextual alternates tidak akan menampilkan tanda.
+
+## Kredit
+
+- Ide: [Slop Sans](https://github.com/context-dot-dev/slopsans) dari Context.dev
+- Pendahulu: [Sans Bullshit Sans](https://pixelambacht.nl/2015/sans-bullshit-sans)
+- Bentuk huruf: Inter, SIL Open Font License

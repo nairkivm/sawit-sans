@@ -1,0 +1,46 @@
+# AGENTS.md
+
+bakom-sans adalah font OpenType parodi. Saat orang mengetik bahasa Indonesia, frasa bernada kritik ke pemerintah diberi garis bawah merah bergelombang, seolah-olah salah ketik. Semua deteksi berjalan di dalam font, tanpa JavaScript.
+
+## Baca sesuai tugas
+
+- `docs/SPEC.md`: perilaku yang wajib, kasus uji, keputusan. Baca sebelum mengubah perilaku apa pun.
+- `docs/ARCHITECTURE.md`: tabel font, urutan lookup, batas teknis. Baca sebelum menyentuh `src/`.
+- `docs/DATA.md`: format data, prompt Gemini, training, evaluasi. Baca sebelum menyentuh `data/` atau `training/`.
+- `docs/PLAN.md`: tahap kerja. Kerjakan satu tahap sampai syarat selesainya terpenuhi, lalu centang.
+- `reference/spike_build.py`: prototipe yang sudah lolos uji. Contoh mekanisme, bukan kode produksi.
+
+## Aturan keras
+
+1. Teks tidak pernah berubah. Font hanya menambah garis bawah. Jangan mengganti, menyensor, menyisipkan, atau menyembunyikan huruf.
+2. Lebar huruf bertanda harus sama persis dengan huruf biasa.
+3. Font akhir tidak memuat WASM, model yang berjalan live, atau akses jaringan.
+4. Model hanya mengusulkan frasa. Frasa masuk font setelah manusia mengisi `status=setuju`. Jangan mengisi status itu sendiri.
+5. Tidak ada nama orang di daftar frasa atau pemicu. Jabatan dan lembaga boleh.
+6. Jangan membuat ekstensi browser, scraper, atau fitur yang memindai, menilai, atau mendata tulisan orang lain.
+7. Jangan memakai logo Bakom, lambang Garuda, atau tampilan yang menyerupai situs resmi. Halaman demo selalu memuat teks parodi dari `docs/SPEC.md`.
+8. Jangan mengubah data uji atau menurunkan target supaya tes lolos. Laporkan angkanya apa adanya.
+
+## Stack
+
+Python 3.11+, `fonttools[woff]`, `scikit-learn`, `pytest`, Playwright dengan Chrome. Demo berupa satu file HTML statis tanpa framework. Tanya dulu sebelum menambah dependensi.
+
+## Perintah
+
+Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya berubah.
+
+- `make build`: membuat font ke `dist/`
+- `make test`: menjalankan tes unit dan tes render di Chrome
+- `make eval`: menghitung presisi dan recall dari data uji
+- `make demo`: menyajikan `demo/` secara lokal
+
+## Selesai berarti
+
+- `make test` lolos, termasuk semua kasus di `docs/SPEC.md`.
+- Ukuran WOFF2 dilaporkan dan di bawah batas.
+- Perubahan tampilan sudah dilihat lewat screenshot Chrome, bukan hanya dari kode.
+- Keputusan baru dicatat di bagian Keputusan pada `docs/SPEC.md`.
+
+## Bahasa
+
+Dokumen, teks demo, dan pesan ke pengguna memakai bahasa Indonesia santai. Nama variabel dan fungsi memakai bahasa Inggris.
