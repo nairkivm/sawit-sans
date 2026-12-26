@@ -42,7 +42,7 @@ YANG PERLU DIKETAHUI
 - Font ini tidak mengubah tulisanmu dan tidak mengirim data ke mana pun.
 - Banyak kritik halus, sarkasme, dan slang akan lolos.
 - Garis bisa terpotong atau hilang kalau kalimat terbagi ke dua baris.
-- Baru diuji di Google Chrome.
+- Sudah diuji di Chrome dan Firefox di Windows. Safari dan Android belum.
 
 
 LISENSI

@@ -23,6 +23,15 @@ Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat ini ada 413 fr
 }
 ```
 
+## Uji browser
+
+| Browser | Hasil |
+|---|---|
+| Chrome 159, Windows | Lolos tes otomatis |
+| Firefox 156, Windows | Benar, diuji manual di halaman demo 27 Desember 2026 |
+| Safari | Belum diuji |
+| Chrome Android | Belum diuji |
+
 ## Keterbatasan
 
 - Banyak kritik halus, sarkasme, dan slang akan lolos.

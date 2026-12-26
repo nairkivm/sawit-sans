@@ -49,7 +49,7 @@ Data uji harus selesai sebelum kandidat dibuat.
 
 - [x] `make eval` memenuhi target presisi (92,9%, dari 14 kalimat yang ditandai)
 - [x] Ukuran dan kecepatan di bawah batas (WOFF2 29,4 KB; median 15 sampai 17 ms, sebagian putaran lewat 20 ms)
-- [ ] Uji manual di Firefox, Safari, dan Chrome Android, lalu catat hasilnya di README
+- [ ] Uji manual di Firefox, Safari, dan Chrome Android, lalu catat hasilnya di README (Firefox sudah, 27 Desember 2026; Safari dan Chrome Android belum)
 - [x] Paket unduhan memuat font, `OFL.txt`, dan README (`make package`)
 - [ ] Periksa ulang teks parodi dan aturan hukum terbaru **[manusia]**
 
