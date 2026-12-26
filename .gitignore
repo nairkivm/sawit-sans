@@ -4,4 +4,6 @@ __pycache__/
 .pytest_cache/
 dist/
 demo/fonts/
+training/prompts/
+reports/sampel.csv
 bakom-sans-docs.zip

@@ -16,9 +16,9 @@ Model berhenti di tahap usulan. Font hanya berisi daftar aturan hasil kompilasi.
 ## Struktur repo
 
 ```
-src/bakom_sans/   phrases.py  fea.py  glyphs.py  kerning.py  build.py  matcher.py
+src/bakom_sans/   phrases.py  fea.py  glyphs.py  kerning.py  build.py  matcher.py  testset.py  evaluate.py
 data/             phrases.csv  triggers.csv  sentences/  test/
-training/         mine.py  notebook Colab
+training/         sentences.py  mine.py
 tests/            unit dan render Chrome
 demo/             index.html
 reference/        spike_build.py

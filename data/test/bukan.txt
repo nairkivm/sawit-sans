@@ -1,0 +1,8 @@
+# Kalimat uji: BUKAN KRITIK KE PEMERINTAH. Target minimal 100 baris.
+#
+# - Satu kalimat per baris, tanpa kurung siku.
+# - Campur: berita netral tentang pemerintah, pujian ke pemerintah, dan keluhan
+#   ke pihak lain seperti kurir, toko, atau klub bola.
+# - Jangan pakai keluaran AI atau menyalin postingan orang.
+# - Baris berawalan # diabaikan.
+

@@ -1,0 +1,10 @@
+# Kalimat uji: KRITIK KE PEMERINTAH. Target minimal 100 baris.
+#
+# - Satu kalimat per baris, ditulis sendiri atau oleh teman yang setuju.
+# - Apit bagian yang seharusnya bergaris merah dengan [kurung siku].
+#   Setiap baris di sini harus punya minimal satu kurung siku.
+# - Tulis senatural mungkin, termasuk slang dan salah ketik. Jangan mencontek
+#   data/phrases.csv, karena yang diuji justru apa yang belum kita pikirkan.
+# - Jangan pakai keluaran AI atau menyalin postingan orang.
+# - Baris berawalan # diabaikan.
+

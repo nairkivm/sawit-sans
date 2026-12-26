@@ -85,6 +85,8 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-26 | Data uji hanya bisa dibekukan sekali, dan `mine.py` menolak jalan sebelum itu | Data uji tidak bisa disesuaikan dengan kandidat |
+| 2026-12-26 | Tanda di kalimat kritik tetap dihitung salah kalau mengenai bagian yang keliru | Presisi per kalimat saja bisa menutupi salah tanda; keduanya dilaporkan |
 | 2026-12-26 | Hanya menandai, tidak mengganti kata | Keputusan pemilik proyek |
 | 2026-12-26 | Ukuran harus ringan seperti Slop Sans | Keputusan pemilik proyek |
 | 2026-12-26 | Aturan OpenType, bukan WASM | WASM mati secara default di HarfBuzz |

@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = ["fonttools[woff]"]
 
 [project.optional-dependencies]
-dev = ["pytest", "playwright"]
+dev = ["pytest", "playwright", "scikit-learn"]
 training = ["scikit-learn"]
 
 [tool.setuptools.packages.find]
@@ -21,3 +21,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["training"]

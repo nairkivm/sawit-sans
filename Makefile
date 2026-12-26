@@ -10,7 +10,7 @@ test:
 	$(PYTHON) -m pytest
 
 eval:
-	$(error make eval baru tersedia di tahap 4, karena data uji belum ada)
+	$(PYTHON) -m bakom_sans.evaluate
 
 demo: build
 	$(PYTHON) -m http.server 8000 --bind 127.0.0.1 --directory demo

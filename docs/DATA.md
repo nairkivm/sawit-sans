@@ -49,6 +49,13 @@ Target awal 2.000 kalimat, kira-kira:
 
 Baris terakhir penting supaya model tidak menganggap semua keluhan sebagai kritik ke pemerintah.
 
+Cara mengumpulkan:
+
+1. `python training/sentences.py prompt` menulis 40 prompt siap tempel ke `training/prompts/`, sesuai jumlah di tabel.
+2. Simpan jawaban setiap prompt ke `data/sentences/` dengan nama yang sama dan akhiran `.jsonl`. `id` dan `sumber` diisi otomatis saat dibaca.
+3. `python training/sentences.py periksa` melaporkan baris rusak dan jumlah per label.
+4. `python training/sentences.py sampel` menulis 100 kalimat acak ke `reports/sampel.csv` untuk diperiksa manusia.
+
 ## Prompt Gemini
 
 Jalankan per topik, 50 kalimat sekali jalan.
@@ -93,6 +100,15 @@ Data uji harus tulisan manusia, bukan keluaran Gemini. Kalau sumbernya sama deng
 - Kolom tambahan `rentang` berisi posisi karakter yang seharusnya ditandai.
 - Dibekukan setelah selesai. Jangan dipakai untuk memilih frasa.
 
+Cara mengisi:
+
+1. Tulis kritik di `data/test/kritik.txt` dan sisanya di `data/test/bukan.txt`, satu kalimat per baris. Kalau kehabisan ide, topik pemancing ada di `data/test/topik.md`.
+2. Di `kritik.txt`, apit bagian yang seharusnya ditandai dengan kurung siku. `rentang` dihitung dari situ.
+3. `python -m bakom_sans.testset` memeriksa isinya dan menunjukkan jumlahnya.
+4. `python -m bakom_sans.testset --bekukan` menulis `data/test/uji.jsonl`. Berkas ini tidak bisa ditimpa, dan hanya berkas ini yang dibaca `make eval`.
+
+Label di `uji.jsonl` hanya `kritik` (ke pemerintah) dan `bukan`.
+
 Dataset publik seperti SmSA dari IndoNLU bisa menjadi tambahan data non-politik. Isinya komentar dan ulasan umum, bukan kritik pemerintah. Periksa lisensinya sebelum dipakai.
 
 ## Mencari frasa
@@ -108,6 +124,8 @@ Semua cukup di CPU.
 5. Buang kandidat yang juga sering muncul di netral, pujian, atau sasaran lain.
 6. Tulis kandidat teratas ke `phrases.csv` dengan `status=usulan`.
 7. Manusia meninjau.
+
+`python training/mine.py` menampilkan kandidat, dan `--tulis` menambahkannya ke `phrases.csv`. Skrip ini menolak jalan sebelum data uji dibekukan, dan melewati kalimat latihan yang sama dengan data uji. Kandidat dibuang kalau lebih dari 10% kelompoknya bukan kritik, atau lebih dari 50% bersasaran lain. Batas kedua longgar karena frasa `umum` memang juga dipakai untuk pihak lain.
 
 IndoBERT hanya layak dicoba kalau kandidat dari cara ini buruk. Fungsinya menyaring kandidat di Colab dan tidak pernah masuk font.
 
