@@ -30,11 +30,11 @@ Selesai kalau font dari 50 frasa terbentuk hanya dari CSV, tanpa frasa di dalam 
 
 ## Tahap 3: Demo
 
-- [ ] Halaman statis sesuai `SPEC.md`
-- [ ] Tampil baik di layar 375 px dan desktop
-- [ ] Teks parodi terlihat tanpa scroll
+- [x] Halaman statis sesuai `SPEC.md`
+- [x] Tampil baik di layar 375 px dan desktop
+- [x] Teks parodi terlihat tanpa scroll
 
-Selesai kalau pemilik proyek sudah mencobanya dan merasa leluconnya kena **[manusia]**. Kalau belum lucu, perbaiki frasanya dulu sebelum masuk tahap 4.
+Selesai kalau pemilik proyek sudah mencobanya dan merasa leluconnya kena **[manusia]** (sudah, 26 Desember 2026). Kalau belum lucu, perbaiki frasanya dulu sebelum masuk tahap 4.
 
 ## Tahap 4: Data dan training
 

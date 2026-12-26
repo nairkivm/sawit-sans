@@ -32,11 +32,11 @@ Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya ber
 - `make build`: memeriksa `data/`, lalu membuat font ke `dist/` dari baris `setuju`. Berhenti kalau CSV salah atau belum ada frasa `setuju`
 - `make test`: menjalankan tes unit dan tes render di Chrome
 - `make eval`: menghitung presisi dan recall dari data uji
-- `make demo`: menyajikan `demo/` secara lokal
+- `make demo`: menjalankan build, lalu menyajikan `demo/` di http://127.0.0.1:8000
 
-`make eval` dan `make demo` masih berhenti dengan pesan, sampai data uji (tahap 4) dan halaman demo (tahap 3) ada.
+`make eval` masih berhenti dengan pesan sampai data uji (tahap 4) ada. `make build` juga menyalin font dan `OFL.txt` ke `demo/fonts/`, yang tidak ikut di-commit.
 
-Persiapan sekali: `python -m venv .venv`, lalu `pip install -e ".[dev]"` di dalamnya. Tes butuh Google Chrome terpasang. Di Windows tanpa `make`, jalankan langsung `.venv\Scripts\python -m bakom_sans.build` dan `.venv\Scripts\python -m pytest`.
+Persiapan sekali: `python -m venv .venv`, lalu `pip install -e ".[dev]"` di dalamnya. Tes butuh Google Chrome terpasang. Di Windows tanpa `make`, jalankan langsung `.venv\Scripts\python -m bakom_sans.build` dan `.venv\Scripts\python -m pytest`. Untuk demo: `.venv\Scripts\python -m http.server 8000 --bind 127.0.0.1 --directory demo`.
 
 ## Selesai berarti
 

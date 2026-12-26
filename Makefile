@@ -12,6 +12,5 @@ test:
 eval:
 	$(error make eval baru tersedia di tahap 4, karena data uji belum ada)
 
-demo:
-	$(if $(wildcard demo/index.html),,$(error demo/index.html baru dibuat di tahap 3))
+demo: build
 	$(PYTHON) -m http.server 8000 --bind 127.0.0.1 --directory demo

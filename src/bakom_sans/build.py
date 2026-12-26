@@ -4,6 +4,7 @@ Pakai: python -m bakom_sans.build [--out dist]
 """
 
 import argparse
+import shutil
 from pathlib import Path
 
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -16,6 +17,7 @@ from .phrases import GENERAL, load_phrases, load_triggers
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
+DEMO_FONTS = ROOT / "demo" / "fonts"
 SOURCE = ROOT / "third_party" / "inter" / "Inter-Regular.ttf"
 
 FAMILY = "Bakom Sans"
@@ -80,6 +82,13 @@ def save(font, fea, out):
     return paths
 
 
+def copy_to_demo(paths, target=DEMO_FONTS):
+    """Halaman demo butuh font dan lisensinya di folder yang sama."""
+    target.mkdir(parents=True, exist_ok=True)
+    for path in (*paths, SOURCE.parent / "OFL.txt"):
+        shutil.copyfile(path, target / path.name)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Membuat font Bakom Sans.")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
@@ -95,7 +104,9 @@ def main():
         print("Peringatan: belum ada pemicu setuju, jadi frasa kelas umum tidak akan ditandai.")
     font, fea = build_font(phrases, triggers)
     print(f"{len(phrases)} frasa, {len(triggers)} pemicu")
-    for path in save(font, fea, args.out):
+    paths = save(font, fea, args.out)
+    copy_to_demo(paths)
+    for path in paths:
         print(f"{path}: {path.stat().st_size / 1024:.1f} KB")
 
 

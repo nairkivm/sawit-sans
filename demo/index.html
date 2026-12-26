@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Halaman ini tidak bisa mengirim apa pun: semua koneksi selain font ditutup. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Bakom Sans: kritik dianggap typo</title>
+<meta name="description" content="Font parodi yang menganggap kritik ke pemerintah sebagai salah ketik.">
+<link rel="icon" href="data:,">
+<style>
+  @font-face {
+    font-family: "Bakom Sans";
+    src: url("fonts/BakomSans.woff2") format("woff2");
+  }
+
+  :root {
+    --paper: #fafcff;
+    --ink: #1c2f8c;
+    --ink-soft: #4a5aa6;
+    --rule: #b7caf0;
+    --margin: #f2a0a8;
+    --highlighter: #ffe838;
+
+    --margin-x: clamp(18px, 9vw, 150px);
+    --content-x: calc(var(--margin-x) + clamp(12px, 2vw, 32px));
+    --write: clamp(24px, 3.9vw, 60px);
+    --row: calc(var(--write) * 1.6);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      linear-gradient(var(--margin), var(--margin)) var(--margin-x) 0 / 2px 100% no-repeat,
+      var(--paper);
+    font: 18px/1.6 "Bakom Sans", sans-serif;
+    font-synthesis: none;
+    font-feature-settings: "calt" 1;
+  }
+  body.unmarked { font-feature-settings: "calt" 0; }
+
+  .notice {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 8px 20px 8px var(--content-x);
+    color: #1a1a1a;
+    background: var(--highlighter);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  header, main, footer { padding: 0 20px 0 var(--content-x); }
+
+  header { padding-top: clamp(20px, 4vh, 44px); }
+  h1, h2 { margin: 0; font-weight: 400; line-height: 1.2; }
+  h1 { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.02em; }
+  header p { margin: 4px 0 0; color: var(--ink-soft); }
+
+  textarea, button, input { font: inherit; font-feature-settings: inherit; color: inherit; }
+
+  /* Garis buku tulis berada di bawah gelombang, jadi keduanya tidak bertabrakan. */
+  textarea {
+    display: block;
+    width: calc(100% + 30px);
+    height: calc(var(--row) * 3);
+    margin: clamp(14px, 3vh, 32px) 0 0 -10px;
+    padding: 0 20px 0 10px;
+    border: 0;
+    border-radius: 0;
+    resize: none;
+    background: repeating-linear-gradient(
+      transparent 0 calc(var(--row) * .925 - 1px),
+      var(--rule) calc(var(--row) * .925 - 1px) calc(var(--row) * .925 + 1px),
+      transparent calc(var(--row) * .925 + 1px) var(--row)
+    ) local;
+    font-size: var(--write);
+    line-height: var(--row);
+    letter-spacing: 0;
+    caret-color: var(--ink);
+  }
+  textarea:focus { outline: none; background-color: #fff; box-shadow: inset 4px 0 var(--ink); }
+  textarea::placeholder { color: var(--ink-soft); opacity: .6; }
+
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+  .examples { display: contents; }
+  /* Contoh tampil tanpa tanda, supaya tandanya baru muncul di kotak ketik. */
+  .tools button {
+    padding: 7px 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 1.4;
+    font-feature-settings: "calt" 0;
+    cursor: pointer;
+  }
+  .tools button:hover { background: #e6edff; }
+  .tools button:active { color: var(--paper); background: var(--ink); }
+
+  .switch { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; margin-left: 6px; cursor: pointer; }
+  .switch input {
+    appearance: none;
+    position: relative;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 13px;
+    background: var(--paper);
+    cursor: pointer;
+  }
+  .switch input::before {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: 17px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform .15s;
+  }
+  .switch input:checked { background: var(--ink); }
+  .switch input:checked::before { background: var(--paper); transform: translateX(20px); }
+
+  :is(button, input, a):focus-visible { outline: 3px solid var(--highlighter); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+
+  .notes { max-width: 62ch; margin-top: clamp(56px, 10vh, 110px); }
+  .notes h2 { margin-top: 48px; font-size: 26px; letter-spacing: -.015em; }
+  .notes p { margin: 10px 0 0; }
+  a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
+
+  .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .downloads a { padding: 11px 20px; border-radius: 6px; color: var(--paper); background: var(--ink); text-decoration: none; }
+  .downloads a:hover { background: #12206a; }
+
+  footer { max-width: calc(62ch + var(--content-x)); padding-block: 56px 48px; color: var(--ink-soft); font-size: 16px; }
+
+  @media (prefers-reduced-motion: reduce) { .switch input::before { transition: none; } }
+</style>
+</head>
+<body>
+
+<p class="notice">Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah atau lembaga negara mana pun.</p>
+
+<header>
+  <h1>Bakom Sans</h1>
+  <p>Font yang menganggap kritik ke pemerintah sebagai salah ketik.</p>
+</header>
+
+<main>
+  <textarea id="paper" aria-label="Kotak ketik" placeholder="Tulis keluhanmu di sini"
+    spellcheck="false" autocomplete="off" autocorrect="off">Pemerintah tidak becus mengurus banjir.</textarea>
+
+  <div class="tools">
+    <div class="examples" role="group" aria-label="Contoh kalimat">
+      <button type="button">Menteri cuma omon-omon.</button>
+      <button type="button">DPR isinya badut semua.</button>
+      <button type="button">Hukum tajam ke bawah.</button>
+      <button type="button">Pandji Pragiwaksono hadir.</button>
+      <button type="button">Kurirnya goblok.</button>
+      <button type="button">Pemerintah tidak lambat.</button>
+    </div>
+    <label class="switch"><input type="checkbox" role="switch" id="marks" checked> Garis merah</label>
+  </div>
+
+  <div class="notes">
+    <h2>Kok bisa?</h2>
+    <p>Semuanya terjadi di dalam file font. Isinya seratus lebih frasa yang disimpan sebagai aturan OpenType, fitur yang biasanya dipakai untuk merapikan sambungan huruf.</p>
+    <p>Tulis kata seperti pemerintah, menteri, atau DPR, dan font mengingatnya sampai kalimat selesai. Kalau sesudah kata pemerintah muncul tidak becus, garisnya keluar. Kurir yang tidak becus aman.</p>
+    <p>Hurufmu tidak diganti atau disensor. Tulisanmu juga tidak disimpan dan tidak dikirim ke mana pun.</p>
+
+    <h2>Kenapa ada nama orang?</h2>
+    <p>Beberapa tokoh yang dikenal sering mengkritik pemerintah ikut digarisbawahi. Yang disindir pemeriksa ejaannya, bukan orangnya.</p>
+
+    <h2>Yang masih lolos</h2>
+    <p>Sarkasme lolos, misalnya "Hebat, banjir lagi". Kritik yang ditulis sebelum sasarannya juga lolos. Kalau kalimat terpotong ke baris berikutnya, garisnya bisa hilang sebagian.</p>
+    <p>Garis merah tidak berarti kalimatmu salah, dan tanpa garis tidak berarti kalimatmu benar.</p>
+
+    <h2>Pasang sendiri</h2>
+    <p>Pakai TTF untuk komputer dan WOFF2 untuk situs web. Aplikasinya harus menyalakan contextual alternates supaya garisnya muncul.</p>
+    <p class="downloads">
+      <a href="fonts/BakomSans.ttf" download>Unduh TTF</a>
+      <a href="fonts/BakomSans.woff2" download>Unduh WOFF2</a>
+    </p>
+  </div>
+</main>
+
+<footer>
+  Idenya dari <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a> dan <a href="https://pixelambacht.nl/2015/sans-bullshit-sans">Sans Bullshit Sans</a>. Bentuk hurufnya dari Inter. Font ini memakai <a href="fonts/OFL.txt">SIL Open Font License</a>.
+</footer>
+
+<script>
+  // Skrip ini hanya mengisi kotak dan menyalakan sakelar. Penandaan sepenuhnya kerja font.
+  const paper = document.getElementById('paper');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer, pending = null;
+
+  function finish() {
+    clearInterval(timer);
+    if (pending !== null) paper.value = pending;
+    pending = null;
+  }
+
+  function write(text) {
+    finish();
+    if (calm.matches) { paper.value = text; return; }
+    pending = text;
+    paper.value = '';
+    let count = 0;
+    timer = setInterval(() => {
+      paper.value = text.slice(0, ++count);
+      if (count >= text.length) finish();
+    }, 32);
+  }
+
+  paper.addEventListener('focus', finish);
+  document.querySelector('.examples').addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button) write(button.textContent);
+  });
+  const marks = document.getElementById('marks');
+  const applyMarks = () => document.body.classList.toggle('unmarked', !marks.checked);
+  marks.addEventListener('change', applyMarks);
+  applyMarks();
+
+  const opening = paper.defaultValue;
+  document.fonts.load('1em "Bakom Sans"').then(() => {
+    if (document.activeElement !== paper && paper.value === opening) write(opening);
+  });
+</script>
+</body>
+</html>
