@@ -1,4 +1,4 @@
-"""Membuat dist/BakomSans.ttf dan .woff2.
+"""Membuat dist/BakomSans.ttf dan .woff2 dari frasa berstatus `setuju` di data/.
 
 Pakai: python -m bakom_sans.build [--out dist]
 """
@@ -12,9 +12,10 @@ from fontTools.ttLib import TTFont
 from .fea import build_fea
 from .glyphs import add_twins, body_glyphs, letter_glyphs, subset_inter
 from .kerning import extend_kerning
-from .phrases import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
+from .phrases import GENERAL, load_phrases, load_triggers
 
 ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
 SOURCE = ROOT / "third_party" / "inter" / "Inter-Regular.ttf"
 
 FAMILY = "Bakom Sans"
@@ -47,7 +48,7 @@ def _rename(font):
     font["OS/2"].achVendID = "NONE"
 
 
-def build_font(phrases=PROTOTYPE_PHRASES, triggers=PROTOTYPE_TRIGGERS, source=SOURCE):
+def build_font(phrases, triggers, source=SOURCE):
     # Tanpa cap waktu baru supaya hasil build selalu sama.
     font = TTFont(source, recalcTimestamp=False)
     subset_inter(font)
@@ -83,7 +84,17 @@ def main():
     parser = argparse.ArgumentParser(description="Membuat font Bakom Sans.")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
-    font, fea = build_font()
+    try:
+        phrases = load_phrases(DATA / "phrases.csv")
+        triggers = load_triggers(DATA / "triggers.csv")
+    except ValueError as problem:
+        raise SystemExit(str(problem))
+    if not phrases:
+        raise SystemExit("Belum ada frasa berstatus setuju di data/phrases.csv.")
+    if not triggers and any(p.kind == GENERAL for p in phrases):
+        print("Peringatan: belum ada pemicu setuju, jadi frasa kelas umum tidak akan ditandai.")
+    font, fea = build_font(phrases, triggers)
+    print(f"{len(phrases)} frasa, {len(triggers)} pemicu")
     for path in save(font, fea, args.out):
         print(f"{path}: {path.stat().st_size / 1024:.1f} KB")
 

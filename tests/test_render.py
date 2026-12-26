@@ -8,7 +8,7 @@ import pytest
 from bakom_sans.build import build_font
 from bakom_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
 from bakom_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
-from conftest import FONT_SIZE, is_dark
+from conftest import FONT_SIZE, build_prototype
 
 SPEC = Path(__file__).resolve().parents[1] / "docs" / "SPEC.md"
 
@@ -149,7 +149,7 @@ def test_kerning_applies_to_flags(renderer):
     Kodenya dari blok IPA karena harus beraksara Latin. Dengan kode Private Use,
     Chrome memecah teks per aksara dan kerning antarpasangan ikut hilang.
     """
-    font, _ = build_font()
+    font, _ = build_prototype()
     cmap = font.getBestCmap()
     chars = LOWERCASE + LOWERCASE.upper() + CONNECTORS
     twin = {c: chr(0x250 + i) for i, c in enumerate(chars)}
@@ -178,9 +178,9 @@ def test_kerning_applies_to_flags(renderer):
 
 def test_monochrome_fallback(renderer):
     """Tanpa COLR, garis tetap muncul dengan warna teks."""
-    font, _ = build_font()
+    font, _ = build_prototype()
     del font["COLR"], font["CPAL"]
     family = renderer.load(font)
     text = "Menteri itu lambat"
     assert renderer.marked(family, text) == []
-    assert renderer.marked(family, text, predicate=is_dark) == ["lambat"]
+    assert renderer.marked(family, text, color="dark") == ["lambat"]

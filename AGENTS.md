@@ -29,7 +29,7 @@ Python 3.11+, `fonttools[woff]`, `scikit-learn`, `pytest`, Playwright dengan Chr
 
 Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya berubah.
 
-- `make build`: membuat font ke `dist/`
+- `make build`: memeriksa `data/`, lalu membuat font ke `dist/` dari baris `setuju`. Berhenti kalau CSV salah atau belum ada frasa `setuju`
 - `make test`: menjalankan tes unit dan tes render di Chrome
 - `make eval`: menghitung presisi dan recall dari data uji
 - `make demo`: menyajikan `demo/` secara lokal

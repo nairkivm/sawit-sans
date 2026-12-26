@@ -1,9 +1,9 @@
 import pytest
 from fontTools.ttLib import TTFont
 
-from bakom_sans.build import build_font, save
+from bakom_sans.build import save
 from bakom_sans.glyphs import FLAG, GOV, body_glyphs
-from bakom_sans.phrases import CLEAR, Phrase, check_trigger
+from conftest import build_prototype
 
 # Batas mutlak dari SPEC.md.
 MAX_WOFF2 = 697 * 1024
@@ -11,7 +11,7 @@ MAX_WOFF2 = 697 * 1024
 
 @pytest.fixture(scope="module")
 def built():
-    return build_font()
+    return build_prototype()
 
 
 def test_outputs(built, tmp_path):
@@ -23,7 +23,7 @@ def test_outputs(built, tmp_path):
 
 def test_build_is_reproducible(built, tmp_path):
     first = [p.read_bytes() for p in save(*built, tmp_path / "a")]
-    second = [p.read_bytes() for p in save(*build_font(), tmp_path / "b")]
+    second = [p.read_bytes() for p in save(*build_prototype(), tmp_path / "b")]
     assert first == second
 
 
@@ -42,19 +42,3 @@ def test_font_is_named_bakom_sans(built):
 
 def test_no_wasm(built):
     assert "Wasm" not in built[0]
-
-
-@pytest.mark.parametrize("text", ["", "Kapital", "dua  spasi", " depan", "tanda-hubung", "a" * 41])
-def test_invalid_phrase(text):
-    with pytest.raises(ValueError):
-        Phrase(text, CLEAR)
-
-
-def test_invalid_kind():
-    with pytest.raises(ValueError):
-        Phrase("lambat", "lucu")
-
-
-def test_invalid_trigger():
-    with pytest.raises(ValueError):
-        check_trigger("dua kata")

@@ -1,13 +1,34 @@
 import base64
 import io
 import math
+from dataclasses import dataclass
 
 import pytest
 from playwright.sync_api import sync_playwright
 
 from bakom_sans.build import build_font
+from bakom_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
+
+# Daftar dari reference/spike_build.py. Kasus di SPEC.md ditulis untuk daftar ini,
+# jadi tes tidak ikut berubah saat data/ ditinjau.
+PROTOTYPE_PHRASES = [
+    Phrase("cuma pencitraan", CLEAR),
+    Phrase("janji palsu", CLEAR),
+    Phrase("omong doang", CLEAR),
+    Phrase("pajak naik terus", CLEAR),
+    Phrase("tidak becus", GENERAL),
+    Phrase("lambat", GENERAL),
+    Phrase("gagal total", GENERAL),
+    Phrase("tidak lambat", EXCEPT),
+]
+PROTOTYPE_TRIGGERS = ["pemerintah", "menteri", "dpr"]
 
 FONT_SIZE = 64
+
+
+def build_prototype():
+    return build_font(PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS)
+
 
 PAGE = """<!doctype html><meta charset="utf-8">
 <style>
@@ -55,22 +76,42 @@ DECODE = """async (png) => {
 }"""
 
 
+# Karakter dianggap bergaris kalau lebih dari separuh kolom tengahnya berisi warna
+# yang dicari di pita gelombang, tepat di bawah garis dasar.
+UNDERLINED = """async ([png, boxes, size, color]) => {
+  const blob = await (await fetch('data:image/png;base64,' + png)).blob();
+  const bitmap = await createImageBitmap(blob);
+  const { width } = bitmap;
+  const ctx = new OffscreenCanvas(width, bitmap.height).getContext('2d');
+  ctx.drawImage(bitmap, 0, 0);
+  const { data } = ctx.getImageData(0, 0, width, bitmap.height);
+  const matches = {
+    red: (r, g, b) => r > 180 && g < 110 && b < 110,
+    dark: (r, g, b) => Math.max(r, g, b) < 110,
+  }[color];
+  return boxes.map(([left, top, right]) => {
+    if (right - left < 1) return false;
+    const margin = (right - left) * 0.2;
+    const from = Math.round(left + margin);
+    const to = Math.max(Math.round(right - margin), from + 1);
+    const baseline = top + size * 1984 / 2048;
+    const last = Math.round(baseline + size * 0.22);
+    let hits = 0;
+    for (let x = from; x < to; x++)
+      for (let y = Math.round(baseline + size * 0.07); y < last; y++) {
+        const i = (y * width + x) * 4;
+        if (matches(data[i], data[i + 1], data[i + 2])) { hits++; break; }
+      }
+    return hits > (to - from) / 2;
+  });
+}"""
+
+
+@dataclass
 class Image:
-    def __init__(self, width, height, data):
-        self.width, self.height, self.data = width, height, data
-
-    def pixel(self, x, y):
-        i = (y * self.width + x) * 4
-        return tuple(self.data[i:i + 3])
-
-
-def is_red(pixel):
-    r, g, b = pixel
-    return r > 180 and g < 110 and b < 110
-
-
-def is_dark(pixel):
-    return max(pixel) < 110
+    width: int
+    height: int
+    data: bytes
 
 
 class Renderer:
@@ -96,7 +137,7 @@ class Renderer:
     def boxes(self):
         return self.page.evaluate(CHAR_BOXES)
 
-    def image(self):
+    def _screenshot(self):
         # Dipotong dari sudut kiri atas supaya koordinat tetap sama dengan boxes().
         box = self.page.locator("#text").bounding_box()
         clip = {
@@ -105,46 +146,37 @@ class Renderer:
             "width": math.ceil(box["x"] + box["width"]) + 10,
             "height": math.ceil(box["y"] + box["height"]) + 10,
         }
-        png = base64.b64encode(self.page.screenshot(clip=clip)).decode()
-        width, height, raw = self.page.evaluate(DECODE, png)
+        return base64.b64encode(self.page.screenshot(clip=clip)).decode()
+
+    def image(self):
+        width, height, raw = self.page.evaluate(DECODE, self._screenshot())
         return Image(width, height, base64.b64decode(raw))
 
-    def marked(self, family, text, calt=True, predicate=is_red):
+    def marked(self, family, text, calt=True, color="red"):
         """Potongan teks yang bergaris bawah menurut piksel di layar."""
         self.width(family, text, calt)
-        boxes, image = self.boxes(), self.image()
+        flags = self.page.evaluate(
+            UNDERLINED, [self._screenshot(), self.boxes(), FONT_SIZE, color]
+        )
         spans, current = [], ""
-        for char, box in zip(text, boxes):
-            if self._underlined(image, box, predicate):
+        for char, flag in zip(text, flags, strict=True):
+            if flag:
                 current += char
             elif current:
                 spans.append(current)
                 current = ""
         return spans + ([current] if current else [])
 
-    @staticmethod
-    def _underlined(image, box, predicate):
-        left, top, right, _ = box
-        if right - left < 1:
-            return False
-        margin = (right - left) * 0.2
-        columns = range(round(left + margin), max(round(right - margin), round(left + margin) + 1))
-        # Pita gelombang, tepat di bawah garis dasar.
-        baseline = top + FONT_SIZE * 1984 / 2048
-        rows = range(round(baseline + FONT_SIZE * 0.07), round(baseline + FONT_SIZE * 0.22))
-        hits = sum(any(predicate(image.pixel(x, y)) for y in rows) for x in columns)
-        return hits > len(columns) / 2
-
 
 @pytest.fixture(scope="session")
 def renderer():
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome")
-        page = browser.new_page(viewport={"width": 2400, "height": 300})
+        page = browser.new_page(viewport={"width": 2400, "height": 2000})
         yield Renderer(page)
         browser.close()
 
 
 @pytest.fixture(scope="session")
 def family(renderer):
-    return renderer.load(build_font()[0])
+    return renderer.load(build_prototype()[0])

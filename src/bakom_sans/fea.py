@@ -1,7 +1,7 @@
 """Menulis aturan `calt` dari daftar frasa dan pemicu. Lihat docs/ARCHITECTURE.md."""
 
 from .glyphs import FLAG, GOV
-from .phrases import CLEAR, EXCEPT, GENERAL, check_trigger
+from .phrases import EXCEPT, GENERAL, check_trigger, ordered_phrases
 
 
 def _cls(glyphs):
@@ -40,12 +40,7 @@ def phrase_rules(phrases):
     pendek yang mulai di titik yang sama ("gagal" di dalam "gagal totalnya"),
     frasa pendek itu dicoba dulu sebelum penjaga berlaku.
     """
-    # Untuk teks yang sama, `kecuali` menang, lalu `jelas`.
-    priority = {EXCEPT: 0, CLEAR: 1, GENERAL: 2}
-    ordered = sorted(phrases, key=lambda p: (-len(p.text), priority[p.kind], p.text))
-    by_text = {}
-    for p in ordered:
-        by_text.setdefault(p.text, p)
+    by_text = {p.text: p for p in ordered_phrases(phrases)}
 
     rules = []
     for text, phrase in by_text.items():
