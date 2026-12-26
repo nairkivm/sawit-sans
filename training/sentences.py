@@ -1,4 +1,4 @@
-"""Kalimat latihan dari Gemini: membuat prompt, memeriksa jawaban, mengambil sampel.
+"""Kalimat latihan buatan model: membuat prompt, memeriksa jawaban, mengambil sampel.
 
 Pakai:
   python training/sentences.py prompt   menulis 40 prompt ke training/prompts/
@@ -59,13 +59,14 @@ def load_sentences(folder=SENTENCES):
     for path in sorted(Path(folder).glob("*.jsonl")):
         for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
             line = line.strip()
-            # Gemini sering membungkus jawabannya dengan pagar kode.
+            # Model sering membungkus jawabannya dengan pagar kode.
             if not line or line.startswith("```"):
                 continue
             place = f"{path.name} baris {number}"
             try:
-                row = json.loads(line)
-                row = {key: str(row[key]).strip() for key in KEYS}
+                raw = json.loads(line)
+                row = {key: str(raw[key]).strip() for key in KEYS}
+                row["sumber"] = str(raw.get("sumber", "gemini"))
             except (json.JSONDecodeError, KeyError, TypeError) as problem:
                 errors.append(f"{place}: bukan JSON lengkap ({problem!r})")
                 continue
@@ -80,7 +81,7 @@ def load_sentences(folder=SENTENCES):
             seen.add(key)
             # Kode kelompok hanya unik di dalam satu jawaban.
             row["kelompok"] = f"{path.stem}:{row['kelompok']}"
-            rows.append({"id": f"s{len(rows) + 1:04}", **row, "sumber": "gemini"})
+            rows.append({"id": f"s{len(rows) + 1:04}", **row})
     return rows, errors
 
 

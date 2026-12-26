@@ -19,13 +19,14 @@ def test_load_sentences(tmp_path):
     good = {"teks": "DPR payah", "label": "kritik", "sasaran": "pemerintah",
             "topik": "hukum", "kelompok": "t1"}
     lines = ["```jsonl", json.dumps(good), json.dumps({**good, "teks": "dpr  PAYAH"}),
-             json.dumps({**good, "teks": "Kurir payah", "sasaran": "lain (kurir)"}),
+             json.dumps({**good, "teks": "Kurir payah", "sasaran": "lain (kurir)", "sumber": "claude"}),
              json.dumps({**good, "teks": "x", "label": "marah"}), "{rusak", "```"]
     (tmp_path / "01.jsonl").write_text("\n".join(lines), encoding="utf-8")
     rows, errors = load_sentences(tmp_path)
     assert [r["teks"] for r in rows] == ["DPR payah", "Kurir payah", "x"]
     assert rows[1]["sasaran"] == "lain"
     assert rows[0]["kelompok"] == "01:t1"
+    assert [r["sumber"] for r in rows[:2]] == ["gemini", "claude"]
     assert len(errors) == 2
 
 

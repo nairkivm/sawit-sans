@@ -31,12 +31,14 @@ Hanya baris `setuju` yang masuk font. Semua baris tetap diperiksa saat build: ko
 `data/sentences/*.jsonl`, satu objek per baris:
 
 ```json
-{"id":"s001","teks":"Pemerintah tidak becus mengurus banjir.","label":"kritik","sasaran":"pemerintah","topik":"bencana","kelompok":"t014","sumber":"gemini"}
+{"id":"s001","teks":"Pemerintah tidak becus mengurus banjir.","label":"kritik","sasaran":"pemerintah","topik":"bencana","kelompok":"t014","sumber":"claude"}
 ```
 
 - `label`: `kritik`, `netral`, `pujian`
 - `sasaran`: `pemerintah`, `lain`
 - `kelompok`: pola kalimat asal. Kalimat dari pola yang sama harus berada di bagian data yang sama.
+
+Putaran pertama ditulis Claude, bukan Gemini (`sumber: claude`), tanpa membuka `phrases.csv` maupun data uji. Penulisnya pernah melihat daftar frasa saat Tahap 2, jadi kalimatnya bisa condong ke frasa yang sudah ada.
 
 Target awal 2.000 kalimat, kira-kira:
 
@@ -49,10 +51,10 @@ Target awal 2.000 kalimat, kira-kira:
 
 Baris terakhir penting supaya model tidak menganggap semua keluhan sebagai kritik ke pemerintah.
 
-Cara mengumpulkan:
+Cara mengumpulkan putaran berikutnya dengan Gemini:
 
 1. `python training/sentences.py prompt` menulis 40 prompt siap tempel ke `training/prompts/`, sesuai jumlah di tabel.
-2. Simpan jawaban setiap prompt ke `data/sentences/` dengan nama yang sama dan akhiran `.jsonl`. `id` dan `sumber` diisi otomatis saat dibaca.
+2. Simpan jawaban setiap prompt ke `data/sentences/` dengan nama yang sama dan akhiran `.jsonl`. `id` diisi otomatis saat dibaca, dan `sumber` dianggap `gemini` kalau tidak ditulis.
 3. `python training/sentences.py periksa` melaporkan baris rusak dan jumlah per label.
 4. `python training/sentences.py sampel` menulis 100 kalimat acak ke `reports/sampel.csv` untuk diperiksa manusia.
 
@@ -92,7 +94,7 @@ Simpan API key di Colab Secrets, jangan di notebook atau repo. Langganan Google 
 
 ## Data uji
 
-Data uji harus tulisan manusia, bukan keluaran Gemini. Kalau sumbernya sama dengan data latihan, skornya akan terlihat lebih bagus dari kenyataan.
+Data uji harus tulisan manusia, bukan keluaran model apa pun. Kalau sumbernya sama dengan data latihan, skornya akan terlihat lebih bagus dari kenyataan.
 
 - Minimal 200 kalimat: 100 kritik ke pemerintah, 100 bukan.
 - Ditulis sendiri atau oleh teman yang setuju.

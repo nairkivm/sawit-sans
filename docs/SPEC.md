@@ -85,6 +85,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | 2.000 kalimat latihan pertama ditulis Claude, bukan Gemini | Keputusan pemilik proyek; data uji tetap tulisan manusia |
 | 2026-12-26 | Data uji hanya bisa dibekukan sekali, dan `mine.py` menolak jalan sebelum itu | Data uji tidak bisa disesuaikan dengan kandidat |
 | 2026-12-26 | Tanda di kalimat kritik tetap dihitung salah kalau mengenai bagian yang keliru | Presisi per kalimat saja bisa menutupi salah tanda; keduanya dilaporkan |
 | 2026-12-26 | Hanya menandai, tidak mengganti kata | Keputusan pemilik proyek |
