@@ -52,7 +52,7 @@ Semua ada di fitur `calt`, dengan urutan berikut.
 
 `PROP` bekerja karena GSUB memproses dari kiri ke kanan, dan konteks belakang melihat glyph yang sudah diganti. Satu aturan cukup untuk satu kalimat penuh.
 
-Potongan yang sudah diuji (`@L_x` berisi huruf kecil, besar, dan versi `.gov` dari huruf x):
+Potongan yang sudah diuji (`@L_x` berisi huruf kecil, besar, dan versi `.gov` dari huruf x; spasi di dalam frasa menjadi `@GAP`, yaitu spasi atau tanda hubung):
 
 ```fea
 lookup TOGOV { sub @B by @G; } TOGOV;

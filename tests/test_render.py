@@ -85,6 +85,34 @@ def test_overlapping_phrases(renderer, nested_family, text, expected):
     assert renderer.marked(nested_family, text) == expected
 
 
+@pytest.fixture(scope="module")
+def hyphen_family(renderer):
+    phrases = [
+        Phrase("omon omon", GENERAL),
+        Phrase("bagi bagi jabatan", CLEAR),
+        Phrase("bukan omon omon", EXCEPT),
+    ]
+    return renderer.load(build_font(phrases, ["pemerintah"])[0])
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Pemerintah cuma omon-omon", ["omon-omon"]),
+    ("Pemerintah cuma omon omon", ["omon omon"]),
+    ("PEMERINTAH OMON-OMON!", ["OMON-OMON"]),
+    ("Sibuk bagi-bagi jabatan", ["bagi-bagi jabatan"]),
+    ("Sibuk bagi bagi jabatan", ["bagi bagi jabatan"]),
+    ("Kurirnya omon-omon", []),
+    ("Pemerintah bukan omon-omon", []),
+    ("Pemerintah omon-omonan", []),
+    # Hanya satu tanda hubung tanpa spasi yang dianggap penyambung kata.
+    ("Pemerintah omon - omon", []),
+    ("Pemerintah omon--omon", []),
+])
+def test_hyphenated_phrases(renderer, hyphen_family, text, expected):
+    assert renderer.marked(hyphen_family, text) == expected
+    assert renderer.width(hyphen_family, text, True) == renderer.width(hyphen_family, text, False)
+
+
 def test_no_marks_without_calt(renderer, family):
     assert renderer.marked(family, "Pemerintah gagal total", calt=False) == []
 

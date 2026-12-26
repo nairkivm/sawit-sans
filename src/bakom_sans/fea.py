@@ -9,7 +9,8 @@ def _cls(glyphs):
 
 
 def _char(c):
-    return "@SPACE" if c == " " else f"@L_{c}"
+    # Spasi di dalam frasa juga cocok dengan tanda hubung: "omon omon", "omon-omon".
+    return "@GAP" if c == " " else f"@L_{c}"
 
 
 def _marked(text, lookup=""):
@@ -67,7 +68,7 @@ def build_fea(phrases, triggers, letters, body):
     for c, pair in letters.items():
         lines.append(f"@L_{c} = {_cls([*pair, *(n + GOV for n in pair)])};")
     lines += [
-        f"@SPACE = [space space{GOV}];",
+        f"@GAP = [space space{GOV} hyphen hyphen{GOV}];",
         f"@LETTER = {_cls([*all_letters, *(n + GOV for n in all_letters)])};",
         f"@B = {_cls(body)};",
         f"@G = {_cls(n + GOV for n in body)};",
