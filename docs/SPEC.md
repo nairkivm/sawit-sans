@@ -85,6 +85,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | Usulan frasa dipilih Claude dari kalimat latihan, bukan dari keluaran `mine.py` | Kandidat `mine.py` kebanyakan tidak layak; disetujui pemilik proyek |
 | 2026-12-27 | 259 dari 264 usulan disetujui; "mercusuar", "ada main", "gagap", "pasal karet", dan "uang pelicin" ditolak | Keputusan pemilik proyek; lima frasa itu gampang muncul di kalimat biasa |
 | 2026-12-27 | 2.000 kalimat latihan pertama ditulis Claude, bukan Gemini | Keputusan pemilik proyek; data uji tetap tulisan manusia |
 | 2026-12-26 | Data uji hanya bisa dibekukan sekali, dan `mine.py` menolak jalan sebelum itu | Data uji tidak bisa disesuaikan dengan kandidat |
