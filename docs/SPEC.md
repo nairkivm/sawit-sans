@@ -90,6 +90,8 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 | 2026-12-26 | Aturan OpenType, bukan WASM | WASM mati secara default di HarfBuzz |
 | 2026-12-26 | Nama tokoh publik terkenal yang mengkritik pemerintah boleh masuk daftar frasa | Keputusan pemilik proyek supaya lebih lucu; pemilik proyek meninjau sendiri setiap nama dan bertanggung jawab atasnya |
 | 2026-12-26 | Kalau frasa panjang gugur di batas kata kanan, frasa lebih pendek di titik awal yang sama tetap dicoba | Di prototipe, "gagal totalnya" ikut menghilangkan tanda untuk "gagal" |
+| 2026-12-26 | 154 frasa setuju dianggap cukup untuk Tahap 2, menggantikan 50 frasa tulisan tangan | Keputusan pemilik proyek; frasa tulisannya bisa menyusul |
+| 2026-12-26 | Pemicu: pemerintah, pemprov, pemkot, pemkab, pemda, menteri, kementerian, dpr, pejabat | Disetujui pemilik proyek |
 | 2026-12-26 | Makian, ejekan, dan kata kotor boleh masuk daftar frasa; SARA dan hinaan fisik tetap tidak | Permintaan pemilik proyek |
 | 2026-12-26 | Spasi di dalam frasa juga cocok dengan tanda hubung | Permintaan pemilik proyek; kata ulang seperti "omon-omon" dan "bagi-bagi" biasa ditulis dengan tanda hubung |
 | 2026-12-26 | Kode berlisensi MIT, font tetap OFL | Keputusan pemilik proyek; OFL wajib untuk turunan Inter |
@@ -102,5 +104,5 @@ Tanyakan ke pemilik proyek saat tahapnya tiba. Pakai usulan sebagai nilai sement
 | Pertanyaan | Usulan | Diperlukan di |
 |---|---|---|
 | Apakah "presiden" jadi pemicu | Tidak di v1, karena pasalnya diatur terpisah dari lembaga negara | Tahap 2 |
-| Pemda, BUMN, polisi, TNI jadi pemicu | Pemda ya, sisanya nanti | Tahap 2 |
+| BUMN, polisi, TNI jadi pemicu | Nanti | Setelah v1 |
 | Skor "tingkat kritik" | Tunda ke v2 | Tahap 6 |

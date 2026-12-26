@@ -1,152 +1,159 @@
 id,frasa,kelas,topik,sumber,induk,status
-1,pandji pragiwaksono,jelas,lainnya,manual,,usulan
-2,panji pragiwaksono,jelas,lainnya,model,1,usulan
-3,pandji,jelas,lainnya,model,1,usulan
-4,zainal arifin mochtar,jelas,lainnya,manual,,usulan
-5,zainal arifin muchtar,jelas,lainnya,model,4,usulan
-6,zainal mochtar,jelas,lainnya,model,4,usulan
-7,feri amsari,jelas,lainnya,manual,,usulan
-8,ferry amsari,jelas,lainnya,model,7,usulan
-9,fery amsari,jelas,lainnya,model,7,usulan
-10,bivitri susanti,jelas,lainnya,model,,usulan
-11,bivitri,jelas,lainnya,model,10,usulan
-12,rocky gerung,jelas,lainnya,model,,usulan
-13,roky gerung,jelas,lainnya,model,12,usulan
-14,haris azhar,jelas,lainnya,model,,usulan
-15,haris azar,jelas,lainnya,model,14,usulan
-16,usman hamid,jelas,lainnya,model,,usulan
-17,dandhy laksono,jelas,lainnya,model,,usulan
-18,dandhy dwi laksono,jelas,lainnya,model,17,usulan
-19,dandi laksono,jelas,lainnya,model,17,usulan
-20,refly harun,jelas,lainnya,model,,usulan
-21,refli harun,jelas,lainnya,model,20,usulan
-22,said didu,jelas,lainnya,model,,usulan
-23,tidak becus,umum,layanan,medsos,,usulan
-24,gak becus,umum,layanan,medsos,23,usulan
-25,ga becus,umum,layanan,medsos,23,usulan
-26,nggak becus,umum,layanan,medsos,23,usulan
-27,unbecus,umum,layanan,medsos,23,usulan
-28,omon omon,umum,komunikasi,medsos,,usulan
-29,omong kosong,umum,komunikasi,medsos,,usulan
-30,asal bunyi,umum,komunikasi,medsos,,usulan
-31,asbun,umum,komunikasi,medsos,30,usulan
-32,asal ngomong,umum,komunikasi,medsos,,usulan
-33,bicara sembarangan,umum,komunikasi,medsos,,usulan
-34,sekadar pencitraan,jelas,komunikasi,medsos,,usulan
-35,janji muluk muluk,umum,komunikasi,medsos,,usulan
-36,asal bapak senang,jelas,komunikasi,medsos,,usulan
-37,tone deaf,umum,komunikasi,medsos,,usulan
-38,tidak peka,umum,komunikasi,medsos,,usulan
-39,gak peka,umum,komunikasi,medsos,38,usulan
-40,menye menye,umum,komunikasi,medsos,,usulan
-41,pemerintah pembohong,jelas,komunikasi,medsos,,usulan
-42,ngawur,umum,lainnya,medsos,,usulan
-43,amburadul,umum,lainnya,medsos,,usulan
-44,salah urus,umum,lainnya,medsos,,usulan
-45,arogan,umum,lainnya,medsos,,usulan
-46,tidak punya malu,umum,lainnya,medsos,,usulan
-47,gak tau malu,umum,lainnya,medsos,46,usulan
-48,gila jabatan,umum,lainnya,medsos,,usulan
-49,gila hormat,umum,lainnya,medsos,,usulan
-50,kabinet gemuk,jelas,lainnya,medsos,,usulan
-51,minim dampak,umum,lainnya,medsos,,usulan
-52,apa gunanya ada pemerintah,jelas,lainnya,medsos,,usulan
-53,tidak kompeten,umum,layanan,medsos,,usulan
-54,gak kompeten,umum,layanan,medsos,53,usulan
-55,makan gaji buta,umum,layanan,medsos,,usulan
-56,tutup mata,umum,layanan,medsos,,usulan
-57,lamban,umum,bencana,medsos,,usulan
-58,lambat penanganan,umum,bencana,medsos,,usulan
-59,tebang pilih,umum,hukum,medsos,,usulan
-60,tajam ke bawah,jelas,hukum,medsos,,usulan
-61,tumpul ke atas,jelas,hukum,medsos,,usulan
-62,merasa kebal hukum,umum,hukum,medsos,,usulan
-63,bagi bagi jabatan,jelas,hukum,medsos,,usulan
-64,mencekik,umum,ekonomi,medsos,,usulan
-65,pajak mencekik,jelas,ekonomi,medsos,,usulan
-66,pajak yang mencekik,jelas,ekonomi,medsos,65,usulan
-67,pajak yg mencekik,jelas,ekonomi,medsos,65,usulan
-68,memeras pajak rakyat,jelas,ekonomi,medsos,,usulan
-69,ekonomi ancur,jelas,ekonomi,medsos,,usulan
-70,tidak boleh tebang pilih,kecuali,hukum,medsos,,usulan
-71,bukan omon omon,kecuali,komunikasi,medsos,,usulan
-72,tidak mencekik,kecuali,ekonomi,medsos,,usulan
-73,goblok,umum,lainnya,medsos,,usulan
-74,goblog,umum,lainnya,model,73,usulan
-75,gblk,umum,lainnya,model,73,usulan
-76,guoblok,umum,lainnya,model,73,usulan
-77,tolol,umum,lainnya,medsos,,usulan
-78,bego,umum,lainnya,medsos,,usulan
-79,begok,umum,lainnya,model,78,usulan
-80,bodoh,umum,lainnya,medsos,,usulan
-81,dungu,umum,lainnya,model,,usulan
-82,idiot,umum,lainnya,model,,usulan
-83,bebal,umum,lainnya,model,,usulan
-84,bajingan,umum,lainnya,medsos,,usulan
-85,bajingan tengik,umum,lainnya,model,84,usulan
-86,sialan,umum,lainnya,medsos,,usulan
-87,bangsat,umum,lainnya,model,,usulan
-88,bgst,umum,lainnya,model,87,usulan
-89,bangsad,umum,lainnya,model,87,usulan
-90,brengsek,umum,lainnya,model,,usulan
-91,berengsek,umum,lainnya,model,90,usulan
-92,keparat,umum,lainnya,model,,usulan
-93,kampret,umum,lainnya,model,,usulan
-94,begundal,umum,lainnya,model,,usulan
-95,anjing,umum,lainnya,medsos,,usulan
-96,anjir,umum,lainnya,model,95,usulan
-97,anjeng,umum,lainnya,model,95,usulan
-98,anjg,umum,lainnya,model,95,usulan
-99,anying,umum,lainnya,model,95,usulan
-100,babi,umum,lainnya,model,,usulan
-101,asu,umum,lainnya,model,,usulan
-102,tai,umum,lainnya,medsos,,usulan
-103,taik,umum,lainnya,model,102,usulan
-104,taek,umum,lainnya,model,102,usulan
-105,jancok,umum,lainnya,model,,usulan
-106,jancuk,umum,lainnya,model,105,usulan
-107,pantek,umum,lainnya,model,,usulan
-108,kimak,umum,lainnya,model,,usulan
-109,kontol,umum,lainnya,model,,usulan
-110,kntl,umum,lainnya,model,109,usulan
-111,memek,umum,lainnya,model,,usulan
-112,ngentot,umum,lainnya,model,,usulan
-113,ngentod,umum,lainnya,model,112,usulan
-114,ndasmu,umum,lainnya,medsos,,usulan
-115,matamu,umum,lainnya,model,,usulan
-116,bacot,umum,lainnya,model,,usulan
-117,banyak bacot,umum,lainnya,model,116,usulan
-118,songong,umum,lainnya,medsos,,usulan
-119,badut,umum,lainnya,model,,usulan
-120,pembohong,umum,lainnya,medsos,,usulan
-121,tukang bohong,umum,lainnya,model,120,usulan
-122,pendusta,umum,lainnya,medsos,,usulan
-123,penipu,umum,lainnya,model,,usulan
-124,tukang tipu,umum,lainnya,model,123,usulan
-125,penjilat,umum,lainnya,model,,usulan
-126,munafik,umum,lainnya,model,,usulan
-127,hipokrit,umum,lainnya,model,126,usulan
-128,rakus,umum,lainnya,medsos,,usulan
-129,serakah,umum,lainnya,medsos,,usulan
-130,muka tembok,umum,lainnya,model,,usulan
-131,muka dua,umum,lainnya,model,,usulan
-132,bermuka dua,umum,lainnya,model,131,usulan
-133,otak udang,umum,lainnya,model,,usulan
-134,otak kosong,umum,lainnya,model,,usulan
-135,tidak punya otak,umum,lainnya,model,,usulan
-136,gak punya otak,umum,lainnya,model,135,usulan
-137,gak ada otak,umum,lainnya,model,135,usulan
-138,plonga plongo,umum,lainnya,model,,usulan
-139,tikus berdasi,jelas,lainnya,model,,usulan
-140,maling uang rakyat,jelas,lainnya,model,,usulan
-141,pengkhianat rakyat,jelas,lainnya,model,,usulan
-142,boneka oligarki,jelas,lainnya,model,,usulan
-143,kacung oligarki,jelas,lainnya,model,,usulan
-144,anjing liar,kecuali,lainnya,model,,usulan
-145,anjing pelacak,kecuali,lainnya,model,,usulan
-146,vaksinasi anjing,kecuali,lainnya,model,,usulan
-147,daging babi,kecuali,lainnya,model,,usulan
-148,flu babi,kecuali,lainnya,model,,usulan
-149,peternak babi,kecuali,lainnya,model,,usulan
-150,tidak bodoh,kecuali,lainnya,model,,usulan
-151,bukan pembohong,kecuali,lainnya,model,,usulan
+1,pandji pragiwaksono,jelas,lainnya,manual,,setuju
+2,panji pragiwaksono,jelas,lainnya,model,1,setuju
+3,pandji,jelas,lainnya,model,1,setuju
+4,zainal arifin mochtar,jelas,lainnya,manual,,setuju
+5,zainal arifin muchtar,jelas,lainnya,model,4,setuju
+6,zainal mochtar,jelas,lainnya,model,4,setuju
+7,feri amsari,jelas,lainnya,manual,,setuju
+8,ferry amsari,jelas,lainnya,model,7,setuju
+9,fery amsari,jelas,lainnya,model,7,setuju
+10,bivitri susanti,jelas,lainnya,model,,setuju
+11,bivitri,jelas,lainnya,model,10,setuju
+12,rocky gerung,jelas,lainnya,model,,setuju
+13,roky gerung,jelas,lainnya,model,12,setuju
+14,haris azhar,jelas,lainnya,model,,setuju
+15,haris azar,jelas,lainnya,model,14,setuju
+16,usman hamid,jelas,lainnya,model,,setuju
+17,dandhy laksono,jelas,lainnya,model,,setuju
+18,dandhy dwi laksono,jelas,lainnya,model,17,setuju
+19,dandi laksono,jelas,lainnya,model,17,setuju
+20,refly harun,jelas,lainnya,model,,setuju
+21,refli harun,jelas,lainnya,model,20,setuju
+22,said didu,jelas,lainnya,model,,setuju
+23,tidak becus,umum,layanan,medsos,,setuju
+24,gak becus,umum,layanan,medsos,23,setuju
+25,ga becus,umum,layanan,medsos,23,setuju
+26,nggak becus,umum,layanan,medsos,23,setuju
+27,unbecus,umum,layanan,medsos,23,setuju
+28,omon omon,umum,komunikasi,medsos,,setuju
+29,omong kosong,umum,komunikasi,medsos,,setuju
+30,asal bunyi,umum,komunikasi,medsos,,setuju
+31,asbun,umum,komunikasi,medsos,30,setuju
+32,asal ngomong,umum,komunikasi,medsos,,setuju
+33,bicara sembarangan,umum,komunikasi,medsos,,setuju
+34,sekadar pencitraan,jelas,komunikasi,medsos,,setuju
+35,janji muluk muluk,umum,komunikasi,medsos,,setuju
+36,asal bapak senang,jelas,komunikasi,medsos,,setuju
+37,tone deaf,umum,komunikasi,medsos,,setuju
+38,tidak peka,umum,komunikasi,medsos,,setuju
+39,gak peka,umum,komunikasi,medsos,38,setuju
+40,menye menye,umum,komunikasi,medsos,,setuju
+41,pemerintah pembohong,jelas,komunikasi,medsos,,setuju
+42,ngawur,umum,lainnya,medsos,,setuju
+43,amburadul,umum,lainnya,medsos,,setuju
+44,salah urus,umum,lainnya,medsos,,setuju
+45,arogan,umum,lainnya,medsos,,setuju
+46,tidak punya malu,umum,lainnya,medsos,,setuju
+47,gak tau malu,umum,lainnya,medsos,46,setuju
+48,gila jabatan,umum,lainnya,medsos,,setuju
+49,gila hormat,umum,lainnya,medsos,,setuju
+50,kabinet gemuk,jelas,lainnya,medsos,,setuju
+51,minim dampak,umum,lainnya,medsos,,setuju
+52,apa gunanya ada pemerintah,jelas,lainnya,medsos,,setuju
+53,tidak kompeten,umum,layanan,medsos,,setuju
+54,gak kompeten,umum,layanan,medsos,53,setuju
+55,makan gaji buta,umum,layanan,medsos,,setuju
+56,tutup mata,umum,layanan,medsos,,setuju
+57,lamban,umum,bencana,medsos,,setuju
+58,lambat penanganan,umum,bencana,medsos,,setuju
+59,tebang pilih,umum,hukum,medsos,,setuju
+60,tajam ke bawah,jelas,hukum,medsos,,setuju
+61,tumpul ke atas,jelas,hukum,medsos,,setuju
+62,merasa kebal hukum,umum,hukum,medsos,,setuju
+63,bagi bagi jabatan,jelas,hukum,medsos,,setuju
+64,mencekik,umum,ekonomi,medsos,,tolak
+65,pajak mencekik,jelas,ekonomi,medsos,,setuju
+66,pajak yang mencekik,jelas,ekonomi,medsos,65,setuju
+67,pajak yg mencekik,jelas,ekonomi,medsos,65,setuju
+68,memeras pajak rakyat,jelas,ekonomi,medsos,,setuju
+69,ekonomi ancur,jelas,ekonomi,medsos,,setuju
+70,tidak boleh tebang pilih,kecuali,hukum,medsos,,setuju
+71,bukan omon omon,kecuali,komunikasi,medsos,,setuju
+72,tidak mencekik,kecuali,ekonomi,medsos,,setuju
+73,goblok,umum,lainnya,medsos,,setuju
+74,goblog,umum,lainnya,model,73,setuju
+75,gblk,umum,lainnya,model,73,setuju
+76,guoblok,umum,lainnya,model,73,setuju
+77,tolol,umum,lainnya,medsos,,setuju
+78,bego,umum,lainnya,medsos,,setuju
+79,begok,umum,lainnya,model,78,setuju
+80,bodoh,umum,lainnya,medsos,,setuju
+81,dungu,umum,lainnya,model,,setuju
+82,idiot,umum,lainnya,model,,setuju
+83,bebal,umum,lainnya,model,,setuju
+84,bajingan,umum,lainnya,medsos,,setuju
+85,bajingan tengik,umum,lainnya,model,84,setuju
+86,sialan,umum,lainnya,medsos,,setuju
+87,bangsat,umum,lainnya,model,,setuju
+88,bgst,umum,lainnya,model,87,setuju
+89,bangsad,umum,lainnya,model,87,setuju
+90,brengsek,umum,lainnya,model,,setuju
+91,berengsek,umum,lainnya,model,90,setuju
+92,keparat,umum,lainnya,model,,setuju
+93,kampret,umum,lainnya,model,,setuju
+94,begundal,umum,lainnya,model,,setuju
+95,anjing,umum,lainnya,medsos,,setuju
+96,anjir,umum,lainnya,model,95,tolak
+97,anjeng,umum,lainnya,model,95,setuju
+98,anjg,umum,lainnya,model,95,setuju
+99,anying,umum,lainnya,model,95,setuju
+100,babi,umum,lainnya,model,,tolak
+101,asu,umum,lainnya,model,,setuju
+102,tai,umum,lainnya,medsos,,setuju
+103,taik,umum,lainnya,model,102,setuju
+104,taek,umum,lainnya,model,102,setuju
+105,jancok,umum,lainnya,model,,setuju
+106,jancuk,umum,lainnya,model,105,setuju
+107,pantek,umum,lainnya,model,,setuju
+108,kimak,umum,lainnya,model,,setuju
+109,kontol,umum,lainnya,model,,setuju
+110,kntl,umum,lainnya,model,109,setuju
+111,memek,umum,lainnya,model,,setuju
+112,ngentot,umum,lainnya,model,,setuju
+113,ngentod,umum,lainnya,model,112,setuju
+114,ndasmu,umum,lainnya,medsos,,setuju
+115,matamu,umum,lainnya,model,,setuju
+116,bacot,umum,lainnya,model,,setuju
+117,banyak bacot,umum,lainnya,model,116,setuju
+118,songong,umum,lainnya,medsos,,setuju
+119,badut,umum,lainnya,model,,setuju
+120,pembohong,umum,lainnya,medsos,,setuju
+121,tukang bohong,umum,lainnya,model,120,setuju
+122,pendusta,umum,lainnya,medsos,,setuju
+123,penipu,umum,lainnya,model,,tolak
+124,tukang tipu,umum,lainnya,model,123,setuju
+125,penjilat,umum,lainnya,model,,setuju
+126,munafik,umum,lainnya,model,,setuju
+127,hipokrit,umum,lainnya,model,126,setuju
+128,rakus,umum,lainnya,medsos,,setuju
+129,serakah,umum,lainnya,medsos,,setuju
+130,muka tembok,umum,lainnya,model,,setuju
+131,muka dua,umum,lainnya,model,,setuju
+132,bermuka dua,umum,lainnya,model,131,setuju
+133,otak udang,umum,lainnya,model,,setuju
+134,otak kosong,umum,lainnya,model,,setuju
+135,tidak punya otak,umum,lainnya,model,,setuju
+136,gak punya otak,umum,lainnya,model,135,setuju
+137,gak ada otak,umum,lainnya,model,135,setuju
+138,plonga plongo,umum,lainnya,model,,setuju
+139,tikus berdasi,jelas,lainnya,model,,setuju
+140,maling uang rakyat,jelas,lainnya,model,,setuju
+141,pengkhianat rakyat,jelas,lainnya,model,,setuju
+142,boneka oligarki,jelas,lainnya,model,,setuju
+143,kacung oligarki,jelas,lainnya,model,,setuju
+144,anjing liar,kecuali,lainnya,model,,setuju
+145,anjing pelacak,kecuali,lainnya,model,,setuju
+146,vaksinasi anjing,kecuali,lainnya,model,,setuju
+147,daging babi,kecuali,lainnya,model,,setuju
+148,flu babi,kecuali,lainnya,model,,setuju
+149,peternak babi,kecuali,lainnya,model,,setuju
+150,tidak bodoh,kecuali,lainnya,model,,setuju
+151,bukan pembohong,kecuali,lainnya,model,,setuju
+152,cuma pencitraan,jelas,komunikasi,manual,,setuju
+153,janji palsu,jelas,komunikasi,manual,,setuju
+154,omong doang,jelas,komunikasi,manual,,setuju
+155,pajak naik terus,jelas,ekonomi,manual,,setuju
+156,lambat,umum,layanan,manual,,setuju
+157,gagal total,umum,lainnya,manual,,setuju
+158,tidak lambat,kecuali,layanan,manual,,setuju

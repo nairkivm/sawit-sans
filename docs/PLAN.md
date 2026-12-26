@@ -21,10 +21,10 @@ Selesai kalau semua kasus uji di `SPEC.md` lolos lewat tes Chrome, dan lebar tek
 
 ## Tahap 2: Frasa awal
 
-- [ ] 50 frasa tulisan tangan **[manusia]**
-- [ ] Daftar pemicu final **[manusia]**
-- [ ] Validasi CSV: duplikat, panjang, karakter yang tidak didukung
-- [ ] `matcher.py` dan tes kesamaan dengan font
+- [x] 50 frasa tulisan tangan **[manusia]** (diganti 154 frasa usulan yang disetujui pemilik proyek; tulisan tangan menyusul)
+- [x] Daftar pemicu final **[manusia]**
+- [x] Validasi CSV: duplikat, panjang, karakter yang tidak didukung
+- [x] `matcher.py` dan tes kesamaan dengan font
 
 Selesai kalau font dari 50 frasa terbentuk hanya dari CSV, tanpa frasa di dalam kode.
 

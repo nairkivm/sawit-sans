@@ -24,7 +24,7 @@ id,frasa,kelas,topik,sumber,induk,status
 
 `data/triggers.csv` berisi `kata,status`. Awali dengan pemerintah, pemprov, pemkot, pemkab, menteri, kementerian, dpr, pejabat.
 
-Hanya baris `setuju` yang masuk font.
+Hanya baris `setuju` yang masuk font. Semua baris tetap diperiksa saat build: kolom, id dan frasa ganda, panjang, karakter, serta nilai yang tidak dikenal.
 
 ## Kalimat latihan
 
