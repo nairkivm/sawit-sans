@@ -1,0 +1,92 @@
+"""Membuat dist/BakomSans.ttf dan .woff2.
+
+Pakai: python -m bakom_sans.build [--out dist]
+"""
+
+import argparse
+from pathlib import Path
+
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.ttLib import TTFont
+
+from .fea import build_fea
+from .glyphs import add_twins, body_glyphs, letter_glyphs, subset_inter
+from .kerning import extend_kerning
+from .phrases import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / "third_party" / "inter" / "Inter-Regular.ttf"
+
+FAMILY = "Bakom Sans"
+FILE_NAME = "BakomSans"
+VERSION = "0.1.0"
+PARODY_NOTICE = (
+    "Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah "
+    "atau lembaga negara mana pun."
+)
+
+
+def _rename(font):
+    name = font["name"]
+    copyright_notice = name.getDebugName(0)
+    name.names = []
+    for name_id, text in {
+        0: f"{copyright_notice}. Font turunan: {FAMILY}.",
+        1: FAMILY,
+        2: "Regular",
+        3: f"{VERSION};{FILE_NAME}-Regular",
+        4: FAMILY,
+        5: f"Version {VERSION}",
+        6: f"{FILE_NAME}-Regular",
+        10: PARODY_NOTICE,
+        13: "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        14: "https://openfontlicense.org",
+    }.items():
+        name.setName(text, name_id, 3, 1, 0x409)
+    font["head"].fontRevision = 0.1
+    font["OS/2"].achVendID = "NONE"
+
+
+def build_font(phrases=PROTOTYPE_PHRASES, triggers=PROTOTYPE_TRIGGERS, source=SOURCE):
+    # Tanpa cap waktu baru supaya hasil build selalu sama.
+    font = TTFont(source, recalcTimestamp=False)
+    subset_inter(font)
+    # GSUB bawaan Inter dibuang supaya `calt` hanya berisi aturan kita.
+    for tag in ("GSUB", "STAT", "DSIG"):
+        if tag in font:
+            del font[tag]
+
+    cmap = font.getBestCmap()
+    body = body_glyphs(cmap)
+    add_twins(font, body)
+    extend_kerning(font, body)
+    fea = build_fea(phrases, triggers, letter_glyphs(cmap), body)
+    addOpenTypeFeaturesFromString(font, fea, tables=["GSUB"])
+    _rename(font)
+    font["post"].formatType = 3.0
+    return font, fea
+
+
+def save(font, fea, out):
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "calt.fea").write_text(fea, encoding="utf-8")
+    paths = []
+    for flavor, suffix in ((None, ".ttf"), ("woff2", ".woff2")):
+        path = out / (FILE_NAME + suffix)
+        font.flavor = flavor
+        font.save(path)
+        paths.append(path)
+    return paths
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Membuat font Bakom Sans.")
+    parser.add_argument("--out", type=Path, default=ROOT / "dist")
+    args = parser.parse_args()
+    font, fea = build_font()
+    for path in save(font, fea, args.out):
+        print(f"{path}: {path.stat().st_size / 1024:.1f} KB")
+
+
+if __name__ == "__main__":
+    main()

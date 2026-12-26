@@ -87,6 +87,10 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 | 2026-12-26 | Hanya menandai, tidak mengganti kata | Keputusan pemilik proyek |
 | 2026-12-26 | Ukuran harus ringan seperti Slop Sans | Keputusan pemilik proyek |
 | 2026-12-26 | Aturan OpenType, bukan WASM | WASM mati secara default di HarfBuzz |
+| 2026-12-26 | Nama tokoh publik terkenal yang mengkritik pemerintah boleh masuk daftar frasa | Keputusan pemilik proyek supaya lebih lucu; pemilik proyek meninjau sendiri setiap nama dan bertanggung jawab atasnya |
+| 2026-12-26 | Kalau frasa panjang gugur di batas kata kanan, frasa lebih pendek di titik awal yang sama tetap dicoba | Di prototipe, "gagal totalnya" ikut menghilangkan tanda untuk "gagal" |
+| 2026-12-26 | Kode berlisensi MIT, font tetap OFL | Keputusan pemilik proyek; OFL wajib untuk turunan Inter |
+| 2026-12-26 | Sumber font Inter 4.1 versi TTF statis | Kurvanya sudah kuadratik, jadi tidak perlu konversi |
 
 ## Belum diputuskan
 
@@ -94,7 +98,6 @@ Tanyakan ke pemilik proyek saat tahapnya tiba. Pakai usulan sebagai nilai sement
 
 | Pertanyaan | Usulan | Diperlukan di |
 |---|---|---|
-| Lisensi kode | MIT; font wajib tetap OFL | Tahap 1 |
 | Apakah "presiden" jadi pemicu | Tidak di v1, karena pasalnya diatur terpisah dari lembaga negara | Tahap 2 |
 | Pemda, BUMN, polisi, TNI jadi pemicu | Pemda ya, sisanya nanti | Tahap 2 |
 | Skor "tingkat kritik" | Tunda ke v2 | Tahap 6 |

@@ -119,7 +119,7 @@ Setujui frasa kalau:
 - wajar diketik orang;
 - lucu atau pas ketika diberi garis merah.
 
-Tolak kalau frasa memuat nama orang, SARA, atau hinaan fisik, atau sering dipakai dalam berita netral. "Kasus korupsi" ditolak karena berita penangkapan pun memakainya.
+Tolak kalau frasa memuat SARA atau hinaan fisik, memuat nama orang selain tokoh publik yang diizinkan aturan 5 di `AGENTS.md`, atau sering dipakai dalam berita netral. "Kasus korupsi" ditolak karena berita penangkapan pun memakainya.
 
 ## Evaluasi
 

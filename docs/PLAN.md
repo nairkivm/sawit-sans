@@ -9,13 +9,13 @@ Kerjakan berurutan. Satu tahap satu branch. Tahap bertanda **[manusia]** butuh k
 
 ## Tahap 1: Kerangka dan build
 
-- [ ] Struktur repo, `pyproject.toml`, `Makefile`
-- [ ] Inter dan `OFL.txt` di `third_party/`
-- [ ] Pecah `reference/spike_build.py` menjadi modul di `src/`
-- [ ] Kerning berlaku pada `.flag`
-- [ ] Cadangan garis monokrom
-- [ ] Keluaran TTF dan WOFF2
-- [ ] Lisensi kode **[manusia]**
+- [x] Struktur repo, `pyproject.toml`, `Makefile`
+- [x] Inter dan `OFL.txt` di `third_party/`
+- [x] Pecah `reference/spike_build.py` menjadi modul di `src/`
+- [x] Kerning berlaku pada `.flag`
+- [x] Cadangan garis monokrom
+- [x] Keluaran TTF dan WOFF2
+- [x] Lisensi kode **[manusia]**
 
 Selesai kalau semua kasus uji di `SPEC.md` lolos lewat tes Chrome, dan lebar teks sama saat `calt` aktif dan mati.
 

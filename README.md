@@ -8,7 +8,7 @@ Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan
 
 ## Status
 
-Tahap perencanaan. Mekanismenya sudah diuji lewat prototipe. Lihat `docs/PLAN.md`.
+Font sudah bisa dibuat dari kode, dengan daftar frasa kecil dari prototipe. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
 
 ## Cara pakai (setelah v1 jadi)
 
@@ -34,3 +34,8 @@ Tahap perencanaan. Mekanismenya sudah diuji lewat prototipe. Lihat `docs/PLAN.md
 - Ide: [Slop Sans](https://github.com/context-dot-dev/slopsans) dari Context.dev
 - Pendahulu: [Sans Bullshit Sans](https://pixelambacht.nl/2015/sans-bullshit-sans)
 - Bentuk huruf: Inter, SIL Open Font License
+
+## Lisensi
+
+- Kode: MIT, lihat `LICENSE`.
+- Font (`third_party/inter/` dan hasil build di `dist/`): SIL Open Font License 1.1, lihat `third_party/inter/OFL.txt`.

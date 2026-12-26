@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bakom-sans"
+version = "0.1.0"
+description = "Font parodi yang menganggap kritik ke pemerintah sebagai salah ketik."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["fonttools[woff]"]
+
+[project.optional-dependencies]
+dev = ["pytest", "playwright"]
+training = ["scikit-learn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

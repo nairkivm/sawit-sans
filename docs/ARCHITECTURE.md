@@ -16,13 +16,13 @@ Model berhenti di tahap usulan. Font hanya berisi daftar aturan hasil kompilasi.
 ## Struktur repo
 
 ```
-src/bakom_sans/   phrases.py  fea.py  glyphs.py  build.py  matcher.py
+src/bakom_sans/   phrases.py  fea.py  glyphs.py  kerning.py  build.py  matcher.py
 data/             phrases.csv  triggers.csv  sentences/  test/
 training/         mine.py  notebook Colab
 tests/            unit dan render Chrome
 demo/             index.html
 reference/        spike_build.py
-third_party/      Inter + OFL.txt
+third_party/inter/  Inter-Regular.ttf + OFL.txt
 dist/             hasil build
 ```
 
@@ -69,7 +69,8 @@ lookup PHR {
   ignore sub @LET @LET';              # batas kata kiri, cukup sekali
   # kecuali: ignore sub <frasa>;
   # setiap frasa, dari yang terpanjang:
-  #   ignore sub <frasa> @LET;        # batas kata kanan
+  #   sub <frasa pendek lookup FLAG> <sisa> @LET;  # kalau ada yang berawalan sama
+  #   ignore sub <huruf pertama>' <sisa> @LET;     # batas kata kanan
   #   sub <frasa lookup FLAG>;        # kelas jelas
   #   sub @G <frasa lookup FLAG>;     # kelas umum
 } PHR;
@@ -81,6 +82,8 @@ feature calt {
 } calt;
 ```
 
+Penjaga batas kanan hanya melewati satu glyph. Kalau seluruh frasa yang dilewati, seperti di prototipe, frasa lain di dalamnya ikut hilang.
+
 Pengecualian harus berada sebelum frasa yang lebih pendek. Urutan terpanjang lebih dulu sudah menjaminnya.
 
 HarfBuzz membatasi panjang konteks. Batasi frasa di 40 karakter dan beri error saat build kalau lewat.
@@ -89,7 +92,7 @@ Jangan mengandalkan `aalt`, `liga`, atau JavaScript untuk penandaan.
 
 ## GPOS
 
-Kerning Inter harus berlaku pada `.flag`. Tambahkan `.flag` ke kelas kerning yang sama dengan glyph dasarnya. Prototipe belum memuat kerning, jadi bagian ini belum teruji.
+Kerning Inter harus berlaku pada `.flag`. Tambahkan `.flag` ke kelas kerning yang sama dengan glyph dasarnya. `kerning.py` mengerjakannya untuk PairPos format 1 dan 2. Tes Chrome membandingkan jarak semua pasangan huruf, angka, spasi, koma, dan tanda hubung, bertanda maupun tidak.
 
 ## Hasil prototipe
 
@@ -104,6 +107,18 @@ Diukur 26 Desember 2026 di Chrome 159, Linux, Inter Regular subset Basic Latin. 
 WOFF2 belum diukur. Pada 3.000 frasa, fontTools memberi peringatan overflow lalu menyelesaikannya sendiri, dengan waktu build sekitar 19 detik.
 
 Lebar teks dengan `calt` aktif dan mati sama persis: 578,19 px pada kalimat uji.
+
+## Hasil tahap 1
+
+Diukur 26 Desember 2026 di Windows dengan Inter 4.1, sudah termasuk kerning. Frasa tambahan dibuat dari suku kata acak.
+
+| Frasa | TTF | WOFF2 | Waktu build |
+|---|---|---|---|
+| 4 jelas + 3 umum | 30 KB | 11 KB | di bawah 5 detik |
+| 300 + 3 umum | 75 KB | 26 KB | 5 detik |
+| 3.000 + 3 umum | 1.902 KB | 124 KB | 88 detik, bersamaan dengan proses lain |
+
+TTF pada 3.000 frasa jauh lebih besar daripada prototipe (576 KB). Penyebabnya belum diselidiki. WOFF2-nya masih di bawah target 150 KB.
 
 ## Masalah ganti baris
 

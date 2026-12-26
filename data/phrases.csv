@@ -1,0 +1,23 @@
+id,frasa,kelas,topik,sumber,induk,status
+1,pandji pragiwaksono,jelas,lainnya,manual,,usulan
+2,panji pragiwaksono,jelas,lainnya,model,1,usulan
+3,pandji,jelas,lainnya,model,1,usulan
+4,zainal arifin mochtar,jelas,lainnya,manual,,usulan
+5,zainal arifin muchtar,jelas,lainnya,model,4,usulan
+6,zainal mochtar,jelas,lainnya,model,4,usulan
+7,feri amsari,jelas,lainnya,manual,,usulan
+8,ferry amsari,jelas,lainnya,model,7,usulan
+9,fery amsari,jelas,lainnya,model,7,usulan
+10,bivitri susanti,jelas,lainnya,model,,usulan
+11,bivitri,jelas,lainnya,model,10,usulan
+12,rocky gerung,jelas,lainnya,model,,usulan
+13,roky gerung,jelas,lainnya,model,12,usulan
+14,haris azhar,jelas,lainnya,model,,usulan
+15,haris azar,jelas,lainnya,model,14,usulan
+16,usman hamid,jelas,lainnya,model,,usulan
+17,dandhy laksono,jelas,lainnya,model,,usulan
+18,dandhy dwi laksono,jelas,lainnya,model,17,usulan
+19,dandi laksono,jelas,lainnya,model,17,usulan
+20,refly harun,jelas,lainnya,model,,usulan
+21,refli harun,jelas,lainnya,model,20,usulan
+22,said didu,jelas,lainnya,model,,usulan

@@ -16,7 +16,7 @@ bakom-sans adalah font OpenType parodi. Saat orang mengetik bahasa Indonesia, fr
 2. Lebar huruf bertanda harus sama persis dengan huruf biasa.
 3. Font akhir tidak memuat WASM, model yang berjalan live, atau akses jaringan.
 4. Model hanya mengusulkan frasa. Frasa masuk font setelah manusia mengisi `status=setuju`. Jangan mengisi status itu sendiri.
-5. Tidak ada nama orang di daftar frasa atau pemicu. Jabatan dan lembaga boleh.
+5. Nama orang di daftar frasa hanya boleh untuk tokoh publik terkenal yang dikenal mengkritik kebijakan pemerintah, dan tetap menunggu `status=setuju` dari pemilik proyek. Nama orang lain tidak boleh. Pemicu tidak memuat nama orang; jabatan dan lembaga boleh.
 6. Jangan membuat ekstensi browser, scraper, atau fitur yang memindai, menilai, atau mendata tulisan orang lain.
 7. Jangan memakai logo Bakom, lambang Garuda, atau tampilan yang menyerupai situs resmi. Halaman demo selalu memuat teks parodi dari `docs/SPEC.md`.
 8. Jangan mengubah data uji atau menurunkan target supaya tes lolos. Laporkan angkanya apa adanya.
@@ -33,6 +33,10 @@ Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya ber
 - `make test`: menjalankan tes unit dan tes render di Chrome
 - `make eval`: menghitung presisi dan recall dari data uji
 - `make demo`: menyajikan `demo/` secara lokal
+
+`make eval` dan `make demo` masih berhenti dengan pesan, sampai data uji (tahap 4) dan halaman demo (tahap 3) ada.
+
+Persiapan sekali: `python -m venv .venv`, lalu `pip install -e ".[dev]"` di dalamnya. Tes butuh Google Chrome terpasang. Di Windows tanpa `make`, jalankan langsung `.venv\Scripts\python -m bakom_sans.build` dan `.venv\Scripts\python -m pytest`.
 
 ## Selesai berarti
 

@@ -1,0 +1,158 @@
+"""Tes di Chrome. Hasil dibaca dari piksel, bukan dari isi tabel font."""
+
+import re
+from pathlib import Path
+
+import pytest
+
+from bakom_sans.build import build_font
+from bakom_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
+from bakom_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
+from conftest import FONT_SIZE, is_dark
+
+SPEC = Path(__file__).resolve().parents[1] / "docs" / "SPEC.md"
+
+
+def spec_cases():
+    """Kasus uji dibaca langsung dari tabel di SPEC.md."""
+    section = SPEC.read_text(encoding="utf-8").split("## Kasus uji wajib")[1].split("\n## ")[0]
+    rows = re.findall(r"^\| (.+?) \| (.+?) \| .+? \|$", section, re.M)
+    return [(text, [] if mark == "tidak ada" else [mark]) for text, mark in rows if text != "Teks"]
+
+
+def test_spec_table_is_read():
+    assert len(spec_cases()) >= 12
+
+
+@pytest.mark.parametrize("text,expected", spec_cases())
+def test_spec(renderer, family, text, expected):
+    assert renderer.marked(family, text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    # Akhiran boleh menempel pada pemicu, awalan tidak.
+    ("Pemerintahan ini lambat", ["lambat"]),
+    ("Menterinya lambat", ["lambat"]),
+    ("Xpemerintah lambat", []),
+    # Batas kalimat.
+    ("Pemerintah hadir? Kurirnya lambat", []),
+    ("Pemerintah hadir! Kurirnya lambat", []),
+    ("Pemerintah hadir\nKurirnya lambat", []),
+    # Penerus dan pemutus konteks.
+    ("Pemerintah - 3 kota, 20 desa - lambat", ["lambat"]),
+    ("Pemerintah (pusat) lambat", []),
+    ('Pemerintah "pusat" lambat', []),
+    # Batas kata.
+    ("Pemerintah melambat", []),
+    ("Pemerintah lambatnya", []),
+    ("(cuma pencitraan)", ["cuma pencitraan"]),
+    # Lebih dari satu tanda.
+    ("Pemerintah lambat, tidak becus, gagal total.", ["lambat", "tidak becus", "gagal total"]),
+    ("cuma pencitraan, janji palsu", ["cuma pencitraan", "janji palsu"]),
+    # Urutan terbalik adalah keterbatasan v1 yang diterima.
+    ("Tidak becus pemerintah ini", []),
+])
+def test_rules(renderer, family, text, expected):
+    assert renderer.marked(family, text) == expected
+
+
+@pytest.fixture(scope="module")
+def nested_family(renderer):
+    phrases = [
+        Phrase("gagal", CLEAR),
+        Phrase("gagal total", CLEAR),
+        Phrase("gagal total parah", CLEAR),
+        Phrase("tidak gagal", EXCEPT),
+        Phrase("lambat", GENERAL),
+        Phrase("lambat sekali", CLEAR),
+    ]
+    return renderer.load(build_font(phrases, ["dpr"])[0])
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("gagal total parah", ["gagal total parah"]),
+    ("gagal total", ["gagal total"]),
+    # Frasa panjang gugur karena akhiran, frasa pendek tetap berlaku.
+    ("gagal totalnya", ["gagal"]),
+    ("gagal total parahnya", ["gagal total"]),
+    ("tidak gagal totalnya", []),
+    ("tidak gagalnya", []),
+    ("lambat sekalipun", []),
+    ("DPR lambat sekalipun", ["lambat"]),
+    ("lambat sekali", ["lambat sekali"]),
+])
+def test_overlapping_phrases(renderer, nested_family, text, expected):
+    assert renderer.marked(nested_family, text) == expected
+
+
+def test_no_marks_without_calt(renderer, family):
+    assert renderer.marked(family, "Pemerintah gagal total", calt=False) == []
+
+
+@pytest.mark.parametrize("text", [t for t, _ in spec_cases()])
+def test_width_unchanged(renderer, family, text):
+    on, on_boxes = renderer.width(family, text, True), renderer.boxes()
+    off, off_boxes = renderer.width(family, text, False), renderer.boxes()
+    assert on == off
+    assert on_boxes == off_boxes
+
+
+def test_letters_unchanged(renderer, family):
+    """Bentuk huruf di atas gelombang sama saat `calt` aktif dan mati.
+
+    Chrome menghaluskan tepi glyph berwarna dengan cara sedikit berbeda, jadi
+    selisih abu-abu ditoleransi. Huruf yang berubah atau bergeser satu piksel
+    menghasilkan selisih penuh, dari hitam ke putih.
+    """
+    images = []
+    for calt in (True, False):
+        renderer.width(family, "Pemerintah GAGAL TOTAL, tidak becus", calt)
+        images.append(renderer.image())
+    top = renderer.boxes()[0][1]
+    last_row = int(top + FONT_SIZE * (1984 / 2048 + 0.06))
+    end = last_row * images[0].width * 4
+    assert max(abs(a - b) for a, b in zip(images[0].data[:end], images[1].data[:end])) < 128
+
+
+def test_kerning_applies_to_flags(renderer):
+    """Setiap pasangan huruf berjarak sama, bertanda maupun tidak.
+
+    Glyph `.flag` diberi kode sementara supaya bisa dipanggil tanpa lewat `calt`.
+    Kodenya dari blok IPA karena harus beraksara Latin. Dengan kode Private Use,
+    Chrome memecah teks per aksara dan kerning antarpasangan ikut hilang.
+    """
+    font, _ = build_font()
+    cmap = font.getBestCmap()
+    chars = LOWERCASE + LOWERCASE.upper() + CONNECTORS
+    twin = {c: chr(0x250 + i) for i, c in enumerate(chars)}
+    for table in font["cmap"].tables:
+        for c, code in twin.items():
+            table.cmap[ord(code)] = cmap[ord(c)] + FLAG
+    family = renderer.load(font)
+
+    kerned, mismatches = renderer.page.evaluate("""([family, chars, twin, size]) => {
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `${size}px "${family}"`;
+      const w = (s) => ctx.measureText(s).width;
+      const mismatches = [];
+      let kerned = 0;
+      for (const a of chars) for (const b of chars) {
+        const plain = w(a + b);
+        if (Math.abs(plain - w(a) - w(b)) > 0.01) kerned++;
+        for (const s of [twin[a] + b, a + twin[b], twin[a] + twin[b]])
+          if (Math.abs(w(s) - plain) > 0.01) mismatches.push(a + b);
+      }
+      return [kerned, mismatches];
+    }""", [family, list(chars), twin, 1000])
+    assert kerned > 100, "Kerning Inter tidak terbaca"
+    assert mismatches == []
+
+
+def test_monochrome_fallback(renderer):
+    """Tanpa COLR, garis tetap muncul dengan warna teks."""
+    font, _ = build_font()
+    del font["COLR"], font["CPAL"]
+    family = renderer.load(font)
+    text = "Menteri itu lambat"
+    assert renderer.marked(family, text) == []
+    assert renderer.marked(family, text, predicate=is_dark) == ["lambat"]
