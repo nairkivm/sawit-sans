@@ -7,10 +7,10 @@
 | Kolom | Isi |
 |---|---|
 | `id` | nomor unik |
-| `frasa` | huruf kecil, spasi tunggal, maksimal 40 karakter |
+| `frasa` | huruf kecil, spasi tunggal, maksimal 40 karakter. Kata ulang ditulis dengan spasi; versi bertanda hubung otomatis dikenali |
 | `kelas` | `jelas`, `umum`, `kecuali` |
 | `topik` | ekonomi, infrastruktur, layanan, hukum, bencana, komunikasi, lainnya |
-| `sumber` | `manual`, `gemini`, `model` |
+| `sumber` | `manual`, `gemini`, `model`, `medsos` (ide frasa dari postingan publik, tanpa menyimpan teks atau nama akun) |
 | `induk` | `id` frasa inti kalau ini varian |
 | `status` | `usulan`, `setuju`, `tolak` |
 
@@ -118,6 +118,8 @@ Setujui frasa kalau:
 - hampir selalu berarti kritik, atau menjadi kritik saat ada pemicu;
 - wajar diketik orang;
 - lucu atau pas ketika diberi garis merah.
+
+Makian, ejekan, dan kata kotor boleh masuk, biasanya sebagai kelas `umum` supaya hanya ditandai kalau ada pemicu.
 
 Tolak kalau frasa memuat SARA atau hinaan fisik, memuat nama orang selain tokoh publik yang diizinkan aturan 5 di `AGENTS.md`, atau sering dipakai dalam berita netral. "Kasus korupsi" ditolak karena berita penangkapan pun memakainya.
 
