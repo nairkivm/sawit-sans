@@ -51,7 +51,7 @@ Data uji harus selesai sebelum kandidat dibuat.
 - [x] Ukuran dan kecepatan di bawah batas (WOFF2 29,7 KB; median 13 sampai 18 ms, sebagian putaran lewat 20 ms)
 - [x] Uji manual di Firefox, Safari, dan Chrome Android, lalu catat hasilnya di README (Firefox benar lewat screenshot; Safari dan Chrome Android belum diuji, dilewati atas keputusan pemilik proyek)
 - [x] Paket unduhan memuat font, `OFL.txt`, dan README (`make package`)
-- [ ] Periksa ulang teks parodi dan aturan hukum terbaru **[manusia]**
+- [x] Periksa ulang teks parodi dan aturan hukum terbaru **[manusia]** (dinyatakan selesai oleh pemilik proyek, 27 Desember 2026)
 
 ## Tahap 6: Ide v2
 

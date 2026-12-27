@@ -22,7 +22,7 @@ SOURCE = ROOT / "third_party" / "inter" / "Inter-Regular.ttf"
 
 FAMILY = "Sawit Sans"
 FILE_NAME = "SawitSans"
-VERSION = "0.1.0"
+VERSION = "1.0.0"
 PARODY_NOTICE = (
     "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, "
     "atau perusahaan sawit mana pun."
@@ -46,7 +46,7 @@ def _rename(font):
         14: "https://openfontlicense.org",
     }.items():
         name.setName(text, name_id, 3, 1, 0x409)
-    font["head"].fontRevision = 0.1
+    font["head"].fontRevision = float(VERSION.rpartition(".")[0])
     font["OS/2"].achVendID = "NONE"
 
 

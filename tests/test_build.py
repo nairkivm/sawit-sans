@@ -1,7 +1,7 @@
 import pytest
 from fontTools.ttLib import TTFont
 
-from sawit_sans.build import save
+from sawit_sans.build import VERSION, save
 from sawit_sans.glyphs import FLAG, GOV, PALM, body_glyphs
 from conftest import build_prototype
 
@@ -38,6 +38,13 @@ def test_font_is_named_sawit_sans(built):
     font, _ = built
     assert font["name"].getDebugName(1) == "Sawit Sans"
     assert font["name"].getDebugName(6) == "SawitSans-Regular"
+
+
+def test_version_is_the_same_everywhere(built):
+    font, _ = built
+    major, minor, _ = VERSION.split(".")
+    assert font["name"].getDebugName(5) == f"Version {VERSION}"
+    assert round(font["head"].fontRevision, 3) == float(f"{major}.{minor}")
 
 
 def test_no_wasm(built):
