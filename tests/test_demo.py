@@ -9,7 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 from playwright.sync_api import expect
 
-from sawit_sans.build import DATA, ROOT, build_font, copy_to_demo, save
+from sawit_sans.build import DATA, ROOT, VERSION, build_font, copy_to_demo, save
 from sawit_sans.phrases import load_phrases, load_triggers
 from conftest import DECODE
 
@@ -130,3 +130,11 @@ def test_downloads(demo, url):
     assert len(links) == 3
     for link in links:
         assert demo.request.get(link).status == 200
+
+
+def test_version_and_release_link(demo):
+    """Nomor versi di halaman ditulis tangan, jadi harus ikut naik bersama font."""
+    note = demo.locator("#versi")
+    assert note.inner_text().startswith(f"Versi {VERSION}. ")
+    link = note.get_by_role("link").get_attribute("href")
+    assert link == "https://github.com/nairkivm/sawit-sans/releases/latest"

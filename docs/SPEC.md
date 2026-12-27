@@ -79,7 +79,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 - Kotak ketik besar dengan contoh kalimat yang bisa diklik.
 - Sakelar tanda aktif/nonaktif lewat `font-feature-settings`.
-- Tautan unduh font dan penjelasan singkat cara kerjanya.
+- Tautan unduh font, nomor versi, tautan ke rilis GitHub terbaru, dan penjelasan singkat cara kerjanya.
 - Tidak ada penyimpanan, analitik isi teks, atau pengiriman teks.
 - Nada visual bercanda. Tidak menyerupai situs pemerintah.
 - Teks wajib, selalu terlihat tanpa scroll: "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, atau perusahaan sawit mana pun."
