@@ -149,7 +149,55 @@
   .downloads a { padding: 11px 20px; border-radius: 6px; color: var(--paper); background: var(--ink); text-decoration: none; }
   .downloads a:hover { background: #12206a; }
 
-  footer { max-width: calc(62ch + var(--content-x)); padding-block: 56px 48px; color: var(--ink-soft); font-size: 16px; }
+  /* Ruang di bawah supaya baris terakhir tidak tertutup tombol dukungan. */
+  footer { max-width: calc(62ch + var(--content-x)); padding-block: 56px 96px; color: var(--ink-soft); font-size: 16px; }
+
+  #dukung {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #e61a1a;
+    font-size: 26px;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 4px 12px #0004;
+  }
+  #dukung:hover { background: #c41212; }
+
+  #makasih {
+    position: fixed;
+    right: 16px;
+    bottom: 84px;
+    z-index: 2;
+    width: min(300px, calc(100vw - 32px));
+    padding: 16px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #makasih[hidden] { display: none; }
+  #makasih p { margin: 0 0 8px; }
+  #makasih div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  #makasih :is(a, button) {
+    padding: 7px 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  #makasih a { color: var(--paper); background: var(--ink); }
+  #makasih a:hover { background: #12206a; }
+  #makasih button:hover { background: #e6edff; }
 
   @media (prefers-reduced-motion: reduce) { .switch input::before { transition: none; } }
 </style>
@@ -206,8 +254,19 @@
   Idenya dari <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a> dan <a href="https://pixelambacht.nl/2015/sans-bullshit-sans">Sans Bullshit Sans</a>. Bentuk hurufnya dari Inter. Font ini memakai <a href="fonts/OFL.txt">SIL Open Font License</a>. Kodenya ada di <a href="https://github.com/nairkivm/sawit-sans">GitHub</a>.
 </footer>
 
+<a id="dukung" href="https://mayar.gg/fikri-aulyanor" target="_blank" rel="noopener" aria-label="Dukung Sawit Sans lewat Mayar" title="Dukung Sawit Sans">🌴</a>
+
+<div id="makasih" role="status" hidden>
+  <p>Makasih sudah unduh Sawit Sans! 🌴</p>
+  <p>Kalau suka, boleh bantu siram kebunnya.</p>
+  <div>
+    <a href="https://mayar.gg/fikri-aulyanor" target="_blank" rel="noopener">Dukung lewat Mayar</a>
+    <button type="button">Tutup</button>
+  </div>
+</div>
+
 <script>
-  // Skrip ini hanya mengisi kotak dan menyalakan sakelar. Penandaan sepenuhnya kerja font.
+  // Skrip ini hanya mengisi kotak, menyalakan sakelar, dan memunculkan ucapan makasih. Penandaan sepenuhnya kerja font.
   const paper = document.getElementById('paper');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let timer, pending = null;
@@ -239,6 +298,12 @@
   const applyMarks = () => document.body.classList.toggle('unmarked', !marks.checked);
   marks.addEventListener('change', applyMarks);
   applyMarks();
+
+  const thanks = document.getElementById('makasih');
+  document.querySelector('.downloads').addEventListener('click', (event) => {
+    if (event.target.closest('a[download]')) thanks.hidden = false;
+  });
+  thanks.querySelector('button').addEventListener('click', () => { thanks.hidden = true; });
 
   const opening = paper.defaultValue;
   document.fonts.load('1em "Sawit Sans"').then(() => {

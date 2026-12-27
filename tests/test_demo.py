@@ -138,3 +138,20 @@ def test_version_and_release_link(demo):
     assert note.inner_text().startswith(f"Versi {VERSION}. ")
     link = note.get_by_role("link").get_attribute("href")
     assert link == "https://github.com/nairkivm/sawit-sans/releases/latest"
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_support_link_and_thanks(demo, width, height):
+    demo.set_viewport_size({"width": width, "height": height})
+    links = demo.locator('a[href="https://mayar.gg/fikri-aulyanor"]')
+    assert links.count() == 2
+    thanks = demo.locator("#makasih")
+    expect(demo.locator("#dukung")).to_be_visible()
+    expect(thanks).to_be_hidden()
+    with demo.expect_download():
+        demo.get_by_role("link", name="Unduh TTF").click()
+    expect(thanks).to_be_visible()
+    box = thanks.bounding_box()
+    assert box["x"] >= 0 and box["x"] + box["width"] <= width
+    thanks.get_by_role("button", name="Tutup").click()
+    expect(thanks).to_be_hidden()

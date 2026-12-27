@@ -80,6 +80,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 - Kotak ketik besar dengan contoh kalimat yang bisa diklik.
 - Sakelar tanda aktif/nonaktif lewat `font-feature-settings`.
 - Tautan unduh font, nomor versi, tautan ke rilis GitHub terbaru, dan penjelasan singkat cara kerjanya.
+- Tombol dukungan ke Mayar di pojok kanan bawah. Setelah tautan unduh diklik, muncul ucapan makasih yang bisa ditutup.
 - Tidak ada penyimpanan, analitik isi teks, atau pengiriman teks.
 - Nada visual bercanda. Tidak menyerupai situs pemerintah.
 - Teks wajib, selalu terlihat tanpa scroll: "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, atau perusahaan sawit mana pun."
@@ -88,6 +89,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | Halaman demo memuat tautan dukungan ke Mayar | Permintaan pemilik proyek; hanya tautan biasa, jadi CSP tetap menutup semua koneksi selain font |
 | 2026-12-27 | Versi naik ke 1.1.0 | Frasa bertambah dari 413 ke 620 dan pemicu dari 9 ke 99, jadi hasilnya berbeda dari paket 1.0.0 |
 | 2026-12-27 | Aturan font dipadatkan setelah kompilasi | TTF turun dari 438 ke 120 KB tanpa mengubah aturan; WOFF2 naik 5 KB, masih jauh di bawah batas |
 | 2026-12-27 | Pemicu bertambah dari 9 menjadi 99, termasuk kata topik seperti proyek, kebijakan, dan bansos | Keputusan pemilik proyek; banyak kritik tidak menyebut pemerintah secara langsung |
