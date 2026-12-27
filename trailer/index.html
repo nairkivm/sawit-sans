@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Trailer Sawit Sans</title>
+<style>
+  @font-face { font-family: "Sawit Sans"; src: url("../dist/SawitSans.woff2") format("woff2"); }
+  body { margin: 0; background: #333; }
+  canvas { display: block; width: 100%; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Setiap frame murni fungsi dari waktu: draw(t). render.py memanggilnya per frame,
+// dan membuka file ini langsung di Chrome memutar pratinjaunya tanpa suara.
+const W = 1920, H = 1080, DURATION = 26;
+const RED = '#e61a1a', INK = '#0e0e0c', PAPER = '#f6f5ec';
+const SAWIT = '"Sawit Sans"';
+let ctx = document.getElementById('c').getContext('2d');
+
+const S_NAME = 5.5, S_EDITOR = 8.5, S_STATS = 13, S_TYPING = 16.5, S_END = 21.5;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const outCubic = (p) => 1 - (1 - p) ** 3;
+const inOut = (p) => (p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+const outBack = (p) => (p <= 0 ? 0 : 1 + 2.4 * (p - 1) ** 3 + 1.4 * (p - 1) ** 2);
+const mix = (a, b, p) => {
+  const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [n(a), n(b)];
+  return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], p))).join()})`;
+};
+
+// ---------- Pohon sawit: bentuk yang sama dengan src/sawit_sans/glyphs.py ----------
+const FRONDS = [
+  [[0, .46], [.34, .66], [.50, .20], .042],
+  [[0, .48], [.46, .86], [.64, .42], .042],
+  [[0, .50], [.38, 1.02], [.62, .74], .042],
+  [[0, .50], [.14, 1.04], [.36, 1.00], .042],
+];
+const PALM = (() => {
+  const path = new Path2D('M-.11 0L-.085 .5L.085 .5L.11 0Z');
+  for (const side of [1, -1]) {
+    for (const [[x0, y0], [cx, cy], [x1, y1], half] of FRONDS) {
+      const length = Math.hypot(cx - x0, cy - y0);
+      const nx = -(cy - y0) / length * half, ny = (cx - x0) / length * half;
+      const a = [side * (x0 + nx), y0 + ny, side * (cx + nx), cy + ny];
+      const b = [side * (x0 - nx), y0 - ny, side * (cx - nx), cy - ny];
+      // Arah kontur kiri dan kanan disamakan supaya tumpukannya tidak berlubang.
+      const [p, q] = side > 0 ? [a, b] : [b, a];
+      path.moveTo(p[0], p[1]);
+      path.quadraticCurveTo(p[2], p[3], side * x1, y1);
+      path.quadraticCurveTo(q[2], q[3], q[0], q[1]);
+      path.closePath();
+    }
+  }
+  return path;
+})();
+
+function palm(x, y, size, grow = 1, lean = 0, angle = 0) {
+  if (grow <= .01) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.transform(1, 0, lean, 1, 0, 0);
+  ctx.scale(size * lerp(.5, 1, clamp(grow)), -size * grow);
+  ctx.fill(PALM);
+  ctx.restore();
+}
+
+// Kebun: beberapa bukit dari belakang ke depan, tiap bukit dipagari barisan sawit.
+function plantation(t, { top, colors, grounds, grow, rows = 7, rise = 1 }) {
+  for (let i = 0; i < rows; i++) {
+    const d = i / (rows - 1);
+    const size = lerp(34, 150, d ** 1.35), gap = size * 1.12;
+    const base = lerp(top, H + 14, d ** 1.25) + (1 - rise) * (H - top + 160);
+    const amp = lerp(34, 16, d);
+    const ridge = (x) => base
+      + Math.sin(x * .0031 + i * 1.9 + t * .12) * amp
+      + Math.sin(x * .0067 + i * 4.1 - t * .09) * amp * .4;
+    ctx.fillStyle = grounds(d);
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 16) ctx.lineTo(x, ridge(x));
+    ctx.lineTo(W, H);
+    ctx.fill();
+    ctx.fillStyle = colors(d);
+    const shift = (t * lerp(9, 42, d) + i * gap * .5) % gap;
+    for (let x = -gap - shift; x < W + gap; x += gap) {
+      const lean = Math.sin(t * 1.7 + x * .006 + i) * .05;
+      palm(x, ridge(clamp(x, 0, W)) + 3, size, grow(x, d), lean);
+    }
+  }
+}
+
+// ---------- Teks ----------
+// Judul ditebalkan dengan garis tepi karena Sawit Sans baru punya Regular.
+const layer = new OffscreenCanvas(W, H).getContext('2d');
+
+function heading(text, x, y, size, { align = 'left', bold = .022, tight = -.035, alpha = 1, color = INK } = {}) {
+  alpha *= ctx.globalAlpha;
+  if (alpha <= 0) return;
+  // Saat memudar, isi dan garis tepi digabung dulu supaya tumpukannya tidak terlihat dobel.
+  const target = ctx;
+  if (alpha < 1) {
+    layer.reset();
+    layer.setTransform(target.getTransform());
+    layer.textRendering = target.textRendering;
+    ctx = layer;
+  }
+  ctx.save();
+  ctx.font = `${size}px ${SAWIT}`;
+  ctx.letterSpacing = `${size * tight}px`;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = ctx.strokeStyle = color;
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = size * bold;
+  ctx.lineJoin = 'round';
+  const width = ctx.measureText(text).width - size * tight;
+  const left = align === 'center' ? x - width / 2 : x;
+  ctx.fillText(text, left, y);
+  if (bold) ctx.strokeText(text, left, y);
+  ctx.restore();
+  if (alpha < 1) {
+    ctx = target;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(layer.canvas, 0, 0);
+    ctx.restore();
+  }
+}
+
+function measure(text, font, spacing = 0) {
+  ctx.save();
+  ctx.font = font;
+  ctx.letterSpacing = `${spacing}px`;
+  const width = ctx.measureText(text).width;
+  ctx.restore();
+  return width;
+}
+
+// Muncul dari bawah sambil memudar masuk.
+function appear(t, at, fn, distance = 26, length = .45) {
+  const p = outCubic(seg(t, at, at + length));
+  if (p <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= p;
+  ctx.translate(0, (1 - p) * distance);
+  fn();
+  ctx.restore();
+}
+
+function fill(color) { ctx.fillStyle = color; ctx.fillRect(0, 0, W, H); }
+
+// ---------- 1. Pembuka ----------
+const OPEN_SIZE = 168, OPEN_PALM = 78, OPEN_X = 265;
+const OPEN_LINES = [['Kami bikin font', 0, 370], ['yang menganggap', 1.4, 560], ['kritik itu typo.', 2.3, 750]];
+const ROW_AT = 3.05;
+
+function opening(t) {
+  fill(PAPER);
+  const lineWidth = measure('kritik', `${OPEN_SIZE}px ${SAWIT}`, OPEN_SIZE * -.035);
+  const count = 6, gap = lineWidth / count;
+  const ground = 750 + 128;
+  const target = [OPEN_X + gap * 3.5, ground - OPEN_PALM * .24];
+
+  const p = seg(t, 4.75, S_NAME);
+  const zoom = Math.exp(Math.log(230) * p ** 2.2);
+  const center = inOut(clamp(p * 1.5));
+  ctx.save();
+  ctx.translate(lerp(target[0], W / 2, center), lerp(target[1], H / 2, center));
+  ctx.scale(zoom, zoom);
+  ctx.translate(-target[0], -target[1]);
+
+  if (zoom < 30) {
+    // Baris-baris awal digeser supaya blok teks selalu di tengah layar.
+    const lift = 190 - 95 * outCubic(seg(t, 1.4, 1.9)) - 95 * outCubic(seg(t, 2.3, 2.8));
+    ctx.save();
+    ctx.translate(0, lift);
+    for (const [text, at, y] of OPEN_LINES) {
+      if (at === 0) heading(text, OPEN_X, y, OPEN_SIZE, { alpha: outCubic(seg(t, 0, .35)) });
+      else appear(t, at, () => heading(text, OPEN_X, y, OPEN_SIZE));
+    }
+    ctx.restore();
+  }
+
+  ctx.fillStyle = RED;
+  const drawn = outCubic(seg(t, ROW_AT, ROW_AT + .6));
+  ctx.fillRect(OPEN_X, ground - 5, lineWidth * drawn, 11);
+  for (let i = 0; i < count; i++) {
+    const at = ROW_AT + .1 + i * .1;
+    palm(OPEN_X + gap * (i + .5), ground, OPEN_PALM, outBack(seg(t, at, at + .4)), Math.sin(t * 2.2 + i) * .04 * (1 - p));
+  }
+  ctx.restore();
+}
+
+// ---------- 2. Nama ----------
+function nameCard(t, dark) {
+  fill(dark ? INK : RED);
+  const color = dark ? PAPER : INK;
+  plantation(t + (dark ? 40 : 0), {
+    top: 760,
+    colors: (d) => (dark ? mix('#4a1210', RED, d) : mix('#a81313', INK, d)),
+    grounds: (d) => (dark ? mix('#1c0d0b', INK, d) : mix('#d81818', '#7d0f0f', d)),
+    grow: (x, d) => outBack(seg(t, .15 + d * .35 + (x / W) * .3, .65 + d * .35 + (x / W) * .3)),
+    rise: outCubic(seg(t, 0, .7)),
+  });
+  const pop = outBack(seg(t, .2, .7));
+  if (pop > 0) {
+    ctx.save();
+    ctx.translate(W / 2, 400);
+    ctx.scale(lerp(.82, 1, pop) + t * .006, lerp(.82, 1, pop) + t * .006);
+    heading('Sawit Sans', 0, 0, 290, { align: 'center', color, alpha: seg(t, .2, .4), tight: -.045 });
+    ctx.restore();
+  }
+  if (dark) {
+    appear(t, .8, () => heading('Kritik dianggap typo.', W / 2, 512, 56, { align: 'center', color, bold: .012, tight: -.015 }));
+    appear(t, 1.3, () => heading('Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, atau perusahaan sawit mana pun.',
+      W / 2, 604, 36, { align: 'center', color: '#c9c7ba', bold: 0, tight: 0 }));
+  } else {
+    appear(t, .8, () => heading('Font yang menganggap kritik ke pemerintah sebagai salah ketik.',
+      W / 2, 505, 50, { align: 'center', color, bold: .014, tight: -.015 }));
+  }
+}
+
+// ---------- 3. Ganti font ----------
+const EDIT_LINES = ['Pemerintah tidak becus,', 'menteri cuma omon-omon.'];
+const FONTS = ['Arial', 'Sawit Sans', 'Times New Roman'];
+const CLICK_OPEN = 1.45, CLICK_PICK = 2.45;
+
+function arrow(x, y, press) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(2.5 - press * .3, 2.5 - press * .3);
+  ctx.beginPath();
+  for (const [px, py] of [[0, 0], [0, 21], [5, 16.5], [8.6, 24.5], [12.4, 22.8], [8.9, 15], [15.4, 14.8]]) ctx.lineTo(px, py);
+  ctx.closePath();
+  ctx.fillStyle = INK;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.fill();
+  ctx.restore();
+}
+
+function box(x, y, w, h, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
+}
+
+function editor(t) {
+  fill(INK);
+  const picked = t >= CLICK_PICK;
+  const zoomed = inOut(seg(t, 1.3, 1.8)) - inOut(seg(t, CLICK_PICK, CLICK_PICK + .4));
+  const scale = lerp(.95, 1, outCubic(seg(t, 0, .4))) + zoomed * .16 + Math.max(0, t - CLICK_PICK) * .012;
+  const [ox, oy] = [lerp(W / 2, 560, clamp(zoomed)), lerp(500, 330, clamp(zoomed))];
+  ctx.save();
+  ctx.globalAlpha = seg(t, 0, .15);
+  ctx.translate(ox, oy);
+  ctx.scale(scale, scale);
+  ctx.translate(-ox, -oy);
+
+  box(210, 130, 1500, 730, 22, '#fff');
+  box(300, 205, 400, 78, 12, '#eceef1');
+  ctx.font = `38px ${SAWIT}`;
+  ctx.fillStyle = '#8a8d93';
+  ctx.fillText('Aa', 322, 257);
+  ctx.fillStyle = INK;
+  ctx.font = picked ? `38px ${SAWIT}` : '38px Arial';
+  ctx.fillText(picked ? 'Sawit Sans' : 'Arial', 392, 257);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(652, 239); ctx.lineTo(662, 250); ctx.lineTo(672, 239);
+  ctx.stroke();
+
+  const font = picked ? `100px ${SAWIT}` : '100px Arial';
+  const drag = seg(t, .35, .95);
+  EDIT_LINES.forEach((line, i) => {
+    const y = 500 + i * 170;
+    ctx.font = font;
+    const width = ctx.measureText(line).width;
+    const selected = picked ? 0 : clamp(drag * 2 - i);
+    if (selected) { ctx.fillStyle = '#bcd0ff'; ctx.fillRect(300, y - 108, width * selected, 170); }
+    ctx.fillStyle = INK;
+    ctx.fillText(line, 300, y);
+  });
+
+  if (t >= CLICK_OPEN && !picked) {
+    const open = outCubic(seg(t, CLICK_OPEN, CLICK_OPEN + .15));
+    ctx.save();
+    ctx.globalAlpha = open;
+    ctx.shadowColor = 'rgba(0,0,0,.28)';
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 14;
+    box(300, 295, 520, 270, 16, '#fff');
+    ctx.shadowColor = 'transparent';
+    FONTS.forEach((name, i) => {
+      const y = 308 + i * 82;
+      const hover = i === 1 && t > 2.05;
+      if (hover) box(312, y, 496, 80, 10, '#1557ff');
+      ctx.fillStyle = hover ? '#fff' : INK;
+      ctx.font = `40px ${i === 1 ? SAWIT : `"${name}"`}`;
+      ctx.fillText(name, 338, y + 54);
+    });
+    ctx.restore();
+  }
+
+  // Lintasan kursor: seret teks, naik ke menu, pilih Sawit Sans, lalu keluar.
+  const end = 300 + measure(EDIT_LINES[1], '100px Arial');
+  const stops = [[0, 330, 470], [.35, 300, 450], [.65, 1250, 520], [.95, end, 660], [1.35, 560, 245], [1.75, 560, 245], [2.15, 610, 430], [2.6, 610, 430], [3.2, 1500, 1200]];
+  const next = stops.findIndex(([at]) => at > t);
+  const [a, b] = next < 0 ? [stops.at(-1), stops.at(-1)] : [stops[next - 1], stops[next]];
+  const p = a === b ? 1 : inOut(seg(t, a[0], b[0]));
+  const press = Math.max(...[CLICK_OPEN, CLICK_PICK].map((at) => 1 - clamp(Math.abs(t - at) / .1)));
+  arrow(lerp(a[1], b[1], p), lerp(a[2], b[2], p), press);
+  ctx.restore();
+
+  appear(t, CLICK_PICK + .35, () => heading('Pilih Sawit Sans.', W / 2, 975, 54, { align: 'center', color: PAPER, bold: .014, tight: -.015 }));
+}
+
+// ---------- 4. Angka ----------
+// Dari hasil build v1.0.0: 413 frasa disetujui, WOFF2 30.444 byte.
+const STATS = [['413', '', 'frasa kritik', RED], ['29,7', ' KB', 'ukuran font', INK], ['0', '', 'data dikirim', INK]];
+
+function stats(t) {
+  fill(PAPER);
+  const scale = 1 + t * .008;
+  ctx.setTransform(scale, 0, 0, scale, W / 2 * (1 - scale), H / 2 * (1 - scale));
+  appear(t, .05, () => heading('Semuanya di dalam font.', W / 2, 260, 88, { align: 'center' }));
+  STATS.forEach(([value, unit, label, color], i) => {
+    const x = [390, 960, 1530][i];
+    appear(t, .4 + i * .3, () => {
+      heading(label, x, 460, 50, { align: 'center', bold: .014, tight: -.015 });
+      const big = measure(value, `210px ${SAWIT}`, 210 * -.045);
+      const small = unit ? measure(unit, `84px ${SAWIT}`) : 0;
+      const left = x - (big + small) / 2;
+      heading(value, left, 670, 210, { color, tight: -.045 });
+      if (unit) heading(unit, left + big, 670, 84, { color, tight: 0 });
+    });
+  });
+  appear(t, 1.4, () => heading('Tanpa JavaScript. Tanpa internet.', W / 2, 870, 50, { align: 'center', bold: .01, tight: -.01 }));
+}
+
+// ---------- 5. Mengetik ----------
+const TYPED = 'Pemerintah lambat.', CARET_AT = 'Pemerintah'.length, INSERTED = ' tidak';
+const TYPE_SIZE = 138, TYPE_Y = 400;
+const TYPE_TIMES = [...TYPED].map((_, i) => .2 + i * .055 + (i % 3) * .008);
+const MOVE_AT = 1.95;
+const INSERT_TIMES = [...INSERTED].map((_, i) => 2.25 + i * .1 + (i % 2) * .015);
+const FIXED_AT = INSERT_TIMES.at(-1);
+
+const typedText = (n, m) => (n < TYPED.length ? TYPED.slice(0, n) : TYPED.slice(0, CARET_AT) + INSERTED.slice(0, m) + TYPED.slice(CARET_AT));
+
+function typing(t) {
+  fill(PAPER);
+  const font = `${TYPE_SIZE}px ${SAWIT}`;
+  const n = TYPE_TIMES.filter((at) => at <= t).length;
+  const m = INSERT_TIMES.filter((at) => at <= t).length;
+  const text = typedText(n, m);
+
+  const fallen = t - FIXED_AT;
+  if (fallen > .3) {
+    plantation(t, {
+      top: 740,
+      colors: (d) => mix('#a9c48a', '#174d2a', d),
+      grounds: (d) => mix('#d9e2b4', '#3d6b2f', d),
+      grow: (x, d) => {
+        const at = .55 + Math.abs(x - 1190) / W * .7 + d * .25;
+        return outBack(seg(fallen, at, at + .5));
+      },
+      rise: outCubic(seg(fallen, .3, .95)),
+    });
+  }
+
+  // Blok teks tetap di tengah dan bergeser halus setiap kali hurufnya bertambah.
+  const full = measure(TYPED, font), fixed = measure(typedText(TYPED.length, INSERTED.length), font);
+  const left = W / 2 - lerp(full, fixed, inOut(seg(t, INSERT_TIMES[0] - .05, FIXED_AT + .1))) / 2;
+  ctx.font = font;
+  ctx.fillStyle = INK;
+  ctx.fillText(text, left, TYPE_Y);
+
+  const caretIndex = t < MOVE_AT ? n : CARET_AT + m;
+  const lastKey = Math.max(-1, ...[...TYPE_TIMES, ...INSERT_TIMES, MOVE_AT].filter((at) => at <= t));
+  if ((t - lastKey < .45 || Math.floor((t - lastKey) / .45) % 2 === 0) && fallen < 1) {
+    ctx.fillRect(left + measure(text.slice(0, caretIndex), font) + 3, TYPE_Y - 116, 6, 150);
+  }
+
+  // Begitu "tidak" lengkap, font mencabut garisnya. Sawit yang tercabut jatuh dan jadi bibit.
+  if (fallen >= 0 && fallen < 1.1) {
+    ctx.fillStyle = RED;
+    const y0 = TYPE_Y + TYPE_SIZE * .322;
+    let x = left + measure('Pemerintah tidak ', font);
+    [...'lambat'].forEach((letter, i) => {
+      const width = measure(letter, font);
+      const count = Math.max(1, Math.round(width / (TYPE_SIZE * .31)));
+      const p = Math.max(0, fallen - i * .035);
+      const drop = 1500 * p * p, spin = (i % 2 ? 1 : -1) * p * (1.2 + i * .3), drift = (i - 2.5) * 90 * p;
+      ctx.save();
+      ctx.translate(x + width / 2 + drift, y0 + drop);
+      ctx.rotate(spin);
+      ctx.fillRect(-width / 2, -TYPE_SIZE * .017, width, TYPE_SIZE * .034);
+      for (let k = 0; k < count; k++) palm(width * ((k + .5) / count - .5), 0, TYPE_SIZE * .235);
+      ctx.restore();
+      x += width;
+    });
+  }
+}
+
+// ---------- Garis waktu ----------
+function draw(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  // Tanpa ini Chrome memproses teks canvas per kata, jadi garis sawit dari font tidak keluar.
+  ctx.textRendering = 'geometricPrecision';
+  if (t < S_NAME) opening(t);
+  else if (t < S_EDITOR) nameCard(t - S_NAME, false);
+  else if (t < S_STATS) editor(t - S_EDITOR);
+  else if (t < S_TYPING) stats(t - S_STATS);
+  else if (t < S_END) typing(t - S_TYPING);
+  else nameCard(t - S_END, true);
+}
+
+// Waktu bunyi untuk music.py, supaya suara selalu ikut gambar.
+const CUES = {
+  duration: DURATION,
+  drop: S_NAME,
+  cuts: [S_EDITOR, S_STATS, S_TYPING, S_END],
+  pops: [...Array(6)].map((_, i) => ROW_AT + .1 + i * .1),
+  clicks: [CLICK_OPEN, CLICK_PICK].map((at) => S_EDITOR + at),
+  keys: [...TYPE_TIMES, ...INSERT_TIMES].map((at) => S_TYPING + at),
+  grow: S_TYPING + FIXED_AT,
+};
+
+const ready = Promise.all([document.fonts.load(`40px ${SAWIT}`)]).then(([faces]) => {
+  if (!faces.length) throw new Error('Font belum ada. Jalankan python -m sawit_sans.build dulu.');
+});
+if (!location.hash.includes('render')) {
+  ready.then(() => requestAnimationFrame(function loop(now) {
+    draw((now / 1000) % DURATION);
+    requestAnimationFrame(loop);
+  }));
+}
+</script>
+</body>
+</html>
