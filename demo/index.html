@@ -33,7 +33,9 @@
 
     --margin-x: clamp(18px, 9vw, 150px);
     --content-x: calc(var(--margin-x) + clamp(12px, 2vw, 32px));
-    --write: clamp(24px, 3.9vw, 60px);
+    /* Di HP hurufnya mengecil supaya setiap contoh muat satu baris. Frasa yang
+       terpotong ke baris berikutnya kehilangan garisnya. */
+    --write: max(min(24px, 5.9vw), min(3.9vw, 60px));
     --row: calc(var(--write) * 1.6);
   }
 

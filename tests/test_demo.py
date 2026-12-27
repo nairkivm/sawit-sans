@@ -17,7 +17,7 @@ NOTICE = (
     "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, "
     "atau perusahaan sawit mana pun."
 )
-SIZES = [(375, 667), (1280, 720)]
+SIZES = [(320, 568), (360, 640), (375, 667), (1280, 720)]
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -54,6 +54,8 @@ def demo(renderer, url):
 @pytest.fixture
 def red_pixels(renderer, demo):
     def count():
+        # Di layar kecil, klik tombol menggulir halaman sampai kotaknya tertutup teks parodi.
+        demo.evaluate("scrollTo(0, 0)")
         png = base64.b64encode(demo.locator("#paper").screenshot()).decode()
         # Didekode di halaman tes, karena CSP demo melarang fetch.
         data = base64.b64decode(renderer.page.evaluate(DECODE, png)[2])
