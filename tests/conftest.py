@@ -24,6 +24,8 @@ PROTOTYPE_PHRASES = [
 PROTOTYPE_TRIGGERS = ["pemerintah", "menteri", "dpr"]
 
 FONT_SIZE = 64
+# Teks yang lebih lebar dari jendela terpotong di foto dan pikselnya salah terbaca.
+VIEWPORT = {"width": 3600, "height": 2000}
 
 
 def build_prototype():
@@ -155,8 +157,10 @@ class Renderer:
     def marked(self, family, text, calt=True, color="red"):
         """Potongan teks yang bergaris bawah menurut piksel di layar."""
         self.width(family, text, calt)
+        boxes = self.boxes()
+        assert max(box[2] for box in boxes) <= VIEWPORT["width"], "Teks melewati tepi jendela"
         flags = self.page.evaluate(
-            UNDERLINED, [self._screenshot(), self.boxes(), FONT_SIZE, color]
+            UNDERLINED, [self._screenshot(), boxes, FONT_SIZE, color]
         )
         spans, current = [], ""
         for char, flag in zip(text, flags, strict=True):
@@ -172,7 +176,7 @@ class Renderer:
 def renderer():
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome")
-        page = browser.new_page(viewport={"width": 2400, "height": 2000})
+        page = browser.new_page(viewport=VIEWPORT)
         yield Renderer(page)
         browser.close()
 

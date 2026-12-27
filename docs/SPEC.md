@@ -49,6 +49,9 @@ Kolom Prototipe menunjukkan hasil `reference/spike_build.py` di Chrome 159 Linux
 | Pemerintah gagal total | gagal total | lolos |
 | DPR 2026 lambat | lambat | lolos |
 | Pemerintah memberantas korupsi | tidak ada | lolos |
+| Pemerintah tidak becus mengedepankan substansi dalam visi-misinya memperbaiki negara Indonesia ini | tidak becus | belum dicoba |
+
+Orang juga sering mencoba font ini dengan artikel Wikipedia Indonesia "Dirty Vote". `tests/test_render.py` memakai kalimat buatan sendiri bertema sama, dengan frasa `setuju` di `data/`: nama tokoh yang ada di daftar ditandai, sedangkan judul film dan kalimat netral tentang pemilu tidak. Teks artikelnya tidak disalin, karena isinya bisa berubah kapan saja.
 
 "cuma pencitraannya" lolos tanpa tanda karena akhiran belum didaftarkan. Kalau varian "-nya" ditambahkan ke data, ubah kasus ini dan catat di Keputusan.
 

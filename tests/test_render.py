@@ -5,9 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from sawit_sans.build import build_font
+from sawit_sans.build import DATA, build_font
 from sawit_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
-from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase
+from sawit_sans.matcher import Matcher
+from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase, load_phrases, load_triggers
 from conftest import FONT_SIZE, build_prototype
 
 SPEC = Path(__file__).resolve().parents[1] / "docs" / "SPEC.md"
@@ -111,6 +112,36 @@ def hyphen_family(renderer):
 def test_hyphenated_phrases(renderer, hyphen_family, text, expected):
     assert renderer.marked(hyphen_family, text) == expected
     assert renderer.width(hyphen_family, text, True) == renderer.width(hyphen_family, text, False)
+
+
+@pytest.fixture(scope="module")
+def release():
+    """Frasa dan pemicu yang benar-benar masuk font rilis."""
+    return load_phrases(DATA / "phrases.csv"), load_triggers(DATA / "triggers.csv")
+
+
+@pytest.fixture(scope="module")
+def release_family(renderer, release):
+    return renderer.load(build_font(*release)[0])
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Pemerintah tidak becus mengedepankan substansi dalam visi-misinya "
+     "memperbaiki negara Indonesia ini", ["tidak becus"]),
+    # Orang sering mencoba font ini dengan artikel Wikipedia "Dirty Vote".
+    # Kalimatnya buatan sendiri, bukan salinan artikel.
+    ("Dirty Vote", []),
+    ("Dandhy Dwi Laksono menyutradarai Dirty Vote (2024).", ["Dandhy Dwi Laksono"]),
+    ("Film Dandhy Laksono itu tayang menjelang pemilu.", ["Dandhy Laksono"]),
+    ("Ada Bivitri Susanti, Feri Amsari,\ndan Zainal Arifin Mochtar.",
+     ["Bivitri Susanti", "Feri Amsari", "Zainal Arifin Mochtar"]),
+    ("Film itu membahas presiden, menteri,\ndan Mahkamah Konstitusi.", []),
+])
+def test_popular_examples(renderer, release, release_family, text, expected):
+    """Contoh yang banyak dicoba orang, dengan font rilis."""
+    assert renderer.marked(release_family, text) == expected
+    assert renderer.width(release_family, text, True) == renderer.width(release_family, text, False)
+    assert [text[m.start:m.end] for m in Matcher(*release).find(text)] == expected
 
 
 def test_no_marks_without_calt(renderer, family):
