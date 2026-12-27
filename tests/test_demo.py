@@ -143,7 +143,7 @@ def test_version_and_release_link(demo):
 @pytest.mark.parametrize("width,height", SIZES)
 def test_support_link_and_thanks(demo, width, height):
     demo.set_viewport_size({"width": width, "height": height})
-    links = demo.locator('a[href="https://trakteer.id/fikri_aulyanor/gift"]')
+    links = demo.locator('a[href="https://trakteer.id/fikri_aulyanor/support"]')
     assert links.count() == 2
     thanks = demo.locator("#makasih")
     expect(demo.locator("#dukung")).to_be_visible()
