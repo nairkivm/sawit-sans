@@ -23,7 +23,7 @@ Ada tiga kelas frasa.
 
 Aturan tambahan:
 
-- **Pemicu** adalah kata sasaran seperti pemerintah, menteri, DPR. Akhiran boleh menempel: "pemerintahan", "menterinya".
+- **Pemicu** adalah kata sasaran seperti pemerintah, menteri, DPR, atau topik yang dekat dengan pemerintah seperti bansos, proyek, kebijakan. Akhiran boleh menempel: "pemerintahan", "menterinya".
 - **Batas kalimat** adalah titik, tanda tanya, tanda seru, dan baris baru. Koma, spasi, angka, dan tanda hubung meneruskan konteks. Karakter lain, termasuk tanda kurung dan kutip, memutus konteks di v1.
 - **Batas kata** wajib di kedua sisi frasa. "Percuma pencitraan" tidak memicu "cuma pencitraan".
 - Huruf besar dan kecil dianggap sama.
@@ -85,6 +85,10 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | Pemicu bertambah dari 9 menjadi 99, termasuk kata topik seperti proyek, kebijakan, dan bansos | Keputusan pemilik proyek; banyak kritik tidak menyebut pemerintah secara langsung |
+| 2026-12-27 | Nama dan julukan orang tidak dipakai sebagai pemicu, dan barisnya dihapus dari `data/` | Aturan 5 di `AGENTS.md`; repo ini publik, jadi baris `tolak` pun terlihat |
+| 2026-12-27 | "mayor" ditolak sebagai pemicu | Ikut mengenali "mayoritas" |
+| 2026-12-27 | Font dibuat dari frasa sampai id 622; frasa setelahnya kembali ke `usulan` | Dengan semua frasa, median layout 22 sampai 25 ms dan hanya menambah 3 tangkapan dari 800 kalimat latihan |
 | 2026-12-27 | Repo dibuka ke publik dan demo diterbitkan di GitHub Pages lewat Actions | Keputusan pemilik proyek; gratis, dan font selalu dibuat ulang dari `data/` |
 | 2026-12-27 | v1 dirilis tanpa uji di Safari dan Chrome Android | Keputusan pemilik proyek; README menulis keduanya "Belum diuji" |
 | 2026-12-27 | Teks parodi menyebut pemerintah, lembaga negara, dan perusahaan sawit, bukan lagi Badan Komunikasi Pemerintah | Disetujui pemilik proyek; nama font tidak lagi merujuk ke Bakom |
@@ -118,3 +122,4 @@ Tanyakan ke pemilik proyek saat tahapnya tiba. Pakai usulan sebagai nilai sement
 | Apakah "presiden" jadi pemicu | Tidak di v1, karena pasalnya diatur terpisah dari lembaga negara | Tahap 2 |
 | BUMN, polisi, TNI jadi pemicu | Nanti | Setelah v1 |
 | Skor "tingkat kritik" | Tunda ke v2 | Tahap 6 |
+| Angka dan simbol di frasa atau pemicu: "11 + 6 = 17", "8 + 2 = 11", "warga penghasilan 22 ribu", "warga penghasilan 22000", "voter 02" | Belum didukung, jadi tidak ada di `data/` | Setelah v1 |

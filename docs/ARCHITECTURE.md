@@ -135,6 +135,8 @@ Ukuran: TTF 79,2 KB, WOFF2 29,4 KB, paket zip 70,9 KB.
 
 Setelah gelombang diganti garis sawit, diukur di hari yang sama dengan cara yang sama: median 13,4 sampai 17,6 ms, putaran terlama 20,9 sampai 53,0 ms. Ukurannya TTF 78,8 KB, WOFF2 29,7 KB, paket zip 71,6 KB. Jarak baris tidak berubah.
 
+Setelah data bertambah menjadi 620 frasa dan 99 pemicu, diukur di hari yang sama dengan cara yang sama: median 16,8 sampai 17,6 ms, putaran terlama 20,7 sampai 21,5 ms. Ukurannya TTF 438,4 KB dan WOFF2 33,9 KB. TTF melonjak dan fontTools memberi peringatan overflow saat build; penyebab lonjakannya belum diselidiki.
+
 ## Masalah ganti baris
 
 Prototipe membuktikan tanda rusak saat Chrome memotong baris di tengah konteks. Pada kalimat "Pemerintah kota ini tidak becus mengurus banjir":
