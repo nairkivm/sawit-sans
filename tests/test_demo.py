@@ -14,8 +14,8 @@ from sawit_sans.phrases import load_phrases, load_triggers
 from conftest import DECODE
 
 NOTICE = (
-    "Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah "
-    "atau lembaga negara mana pun."
+    "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, "
+    "atau perusahaan sawit mana pun."
 )
 SIZES = [(375, 667), (1280, 720)]
 

@@ -79,12 +79,13 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 - Tautan unduh font dan penjelasan singkat cara kerjanya.
 - Tidak ada penyimpanan, analitik isi teks, atau pengiriman teks.
 - Nada visual bercanda. Tidak menyerupai situs pemerintah.
-- Teks wajib, selalu terlihat tanpa scroll: "Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah atau lembaga negara mana pun."
+- Teks wajib, selalu terlihat tanpa scroll: "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, atau perusahaan sawit mana pun."
 
 ## Keputusan
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | Teks parodi menyebut pemerintah, lembaga negara, dan perusahaan sawit, bukan lagi Badan Komunikasi Pemerintah | Disetujui pemilik proyek; nama font tidak lagi merujuk ke Bakom |
 | 2026-12-27 | Nama berubah dari Bakom Sans ke Sawit Sans | Permintaan pemilik proyek: berawalan "s" seperti Slop Sans, dan lebih lucu |
 | 2026-12-27 | Garis bergelombang diganti barisan pohon sawit merah | Permintaan pemilik proyek; huruf digambar di atas pohon supaya tetap utuh |
 | 2026-12-27 | Target kecepatan dinilai dari median 40 putaran, dengan teks kritik yang berbeda tiap putaran | Satu putaran mudah terganggu proses lain; teks kritik paling berat bagi font. Putaran terlama tetap dilaporkan |

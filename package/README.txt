@@ -2,7 +2,7 @@ SAWIT SANS
 
 Font yang menganggap kritik ke pemerintah sebagai salah ketik.
 
-Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah atau lembaga negara mana pun.
+Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, atau perusahaan sawit mana pun.
 Garis merah bukan penilaian benar atau salah, dan font ini bukan alat sensor.
 
 

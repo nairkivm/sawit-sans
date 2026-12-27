@@ -24,8 +24,8 @@ FAMILY = "Sawit Sans"
 FILE_NAME = "SawitSans"
 VERSION = "0.1.0"
 PARODY_NOTICE = (
-    "Parodi. Tidak berafiliasi dengan Badan Komunikasi Pemerintah "
-    "atau lembaga negara mana pun."
+    "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, "
+    "atau perusahaan sawit mana pun."
 )
 
 
