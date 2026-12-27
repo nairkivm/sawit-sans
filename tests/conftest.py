@@ -25,7 +25,8 @@ PROTOTYPE_TRIGGERS = ["pemerintah", "menteri", "dpr"]
 
 FONT_SIZE = 64
 # Teks yang lebih lebar dari jendela terpotong di foto dan pikselnya salah terbaca.
-VIEWPORT = {"width": 3600, "height": 2000}
+# Tingginya secukupnya, supaya hemat memori saat memotret.
+VIEWPORT = {"width": 3600, "height": 600}
 
 
 def build_prototype():
@@ -68,9 +69,11 @@ DECODE = """async (png) => {
   const blob = await (await fetch('data:image/png;base64,' + png)).blob();
   const bitmap = await createImageBitmap(blob);
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(bitmap, 0, 0);
   const { data, width, height } = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+  bitmap.close();  // Tanpa ini, memori gambar menumpuk sampai Chrome sempat membersihkannya.
+  canvas.width = canvas.height = 0;
   let raw = '';
   for (let i = 0; i < data.length; i += 32768)
     raw += String.fromCharCode(...data.subarray(i, i + 32768));
@@ -83,10 +86,13 @@ DECODE = """async (png) => {
 UNDERLINED = """async ([png, boxes, size, color]) => {
   const blob = await (await fetch('data:image/png;base64,' + png)).blob();
   const bitmap = await createImageBitmap(blob);
-  const { width } = bitmap;
-  const ctx = new OffscreenCanvas(width, bitmap.height).getContext('2d');
+  const { width, height } = bitmap;
+  const canvas = new OffscreenCanvas(width, height);
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(bitmap, 0, 0);
-  const { data } = ctx.getImageData(0, 0, width, bitmap.height);
+  const { data } = ctx.getImageData(0, 0, width, height);
+  bitmap.close();
+  canvas.width = canvas.height = 0;
   const matches = {
     red: (r, g, b) => r > 180 && g < 110 && b < 110,
     dark: (r, g, b) => Math.max(r, g, b) < 110,
@@ -159,6 +165,7 @@ class Renderer:
         self.width(family, text, calt)
         boxes = self.boxes()
         assert max(box[2] for box in boxes) <= VIEWPORT["width"], "Teks melewati tepi jendela"
+        assert max(box[3] for box in boxes) <= VIEWPORT["height"], "Teks melewati bawah jendela"
         flags = self.page.evaluate(
             UNDERLINED, [self._screenshot(), boxes, FONT_SIZE, color]
         )

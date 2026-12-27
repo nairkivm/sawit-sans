@@ -11,7 +11,7 @@ from conftest import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
 from test_render import spec_cases
 
 SENTENCES = 300
-LINES_PER_SHOT = 20
+LINES_PER_SHOT = 5
 SEPARATORS = [" "] * 10 + [", ", ", ", "-", " - ", ". ", "? ", "! ", " (", ") ", ' "', "/", ": "]
 FILLERS = ["warga", "banjir", "itu", "sangat", "yang", "kurirnya", "2026", "di", "tidak", "bukan"]
 
