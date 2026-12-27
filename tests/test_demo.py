@@ -81,7 +81,7 @@ def test_layout(demo, width, height):
     ("DPR isinya badut semua.", True),
     ("Hukum tajam ke bawah.", True),
     ("Pandji Pragiwaksono hadir.", True),
-    ("Kurirnya goblok.", False),
+    ("Kurirnya telat banget.", False),
     ("Pemerintah tidak lambat.", False),
 ])
 def test_examples(demo, red_pixels, width, height, text, marked):
@@ -106,9 +106,9 @@ def test_opening_animation_ends_with_full_text(renderer, url):
     # Kosong dulu saat animasi mulai, lalu kembali ke kalimat lengkap.
     expect(paper).not_to_have_value("Pemerintah tidak becus mengurus banjir.")
     expect(paper).to_have_value("Pemerintah tidak becus mengurus banjir.")
-    page.get_by_role("button", name="Kurirnya goblok.").click()
+    page.get_by_role("button", name="Kurirnya telat banget.").click()
     paper.focus()
-    assert paper.input_value() == "Kurirnya goblok."
+    assert paper.input_value() == "Kurirnya telat banget."
     page.close()
 
 

@@ -138,7 +138,8 @@
   :is(button, input, a):focus-visible { outline: 3px solid var(--highlighter); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
 
   .notes { max-width: 62ch; margin-top: clamp(56px, 10vh, 110px); }
-  .notes h2 { margin-top: 48px; font-size: 26px; letter-spacing: -.015em; }
+  /* Jarak gulir supaya judul tidak tertutup teks parodi yang menempel di atas. */
+  .notes h2 { scroll-margin-top: 100px; margin-top: 48px; font-size: 26px; letter-spacing: -.015em; }
   .notes p { margin: 10px 0 0; }
   a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
 
@@ -157,7 +158,7 @@
 
 <header>
   <h1>Sawit Sans</h1>
-  <p>Font yang menganggap kritik ke pemerintah sebagai salah ketik.</p>
+  <p>Font yang menganggap kritik ke pemerintah sebagai salah ketik. <a href="#pasang">Unduh fontnya</a></p>
 </header>
 
 <main>
@@ -170,7 +171,7 @@
       <button type="button">DPR isinya badut semua.</button>
       <button type="button">Hukum tajam ke bawah.</button>
       <button type="button">Pandji Pragiwaksono hadir.</button>
-      <button type="button">Kurirnya goblok.</button>
+      <button type="button">Kurirnya telat banget.</button>
       <button type="button">Pemerintah tidak lambat.</button>
     </div>
     <label class="switch"><input type="checkbox" role="switch" id="marks" checked> Garis merah</label>
@@ -189,7 +190,7 @@
     <p>Sarkasme lolos, misalnya "Hebat, banjir lagi". Kritik yang ditulis sebelum sasarannya juga lolos. Kalau kalimat terpotong ke baris berikutnya, garisnya bisa hilang sebagian.</p>
     <p>Garis merah tidak berarti kalimatmu salah, dan tanpa garis tidak berarti kalimatmu benar.</p>
 
-    <h2>Pasang sendiri</h2>
+    <h2 id="pasang">Pasang sendiri</h2>
     <p>Pakai TTF untuk komputer dan WOFF2 untuk situs web. Aplikasinya harus menyalakan contextual alternates supaya garisnya muncul.</p>
     <p class="downloads">
       <a href="fonts/SawitSans.ttf" download>Unduh TTF</a>
