@@ -85,6 +85,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | Aturan font dipadatkan setelah kompilasi | TTF turun dari 438 ke 120 KB tanpa mengubah aturan; WOFF2 naik 5 KB, masih jauh di bawah batas |
 | 2026-12-27 | Pemicu bertambah dari 9 menjadi 99, termasuk kata topik seperti proyek, kebijakan, dan bansos | Keputusan pemilik proyek; banyak kritik tidak menyebut pemerintah secara langsung |
 | 2026-12-27 | Nama dan julukan orang tidak dipakai sebagai pemicu, dan barisnya dihapus dari `data/` | Aturan 5 di `AGENTS.md`; repo ini publik, jadi baris `tolak` pun terlihat |
 | 2026-12-27 | "mayor" ditolak sebagai pemicu | Ikut mengenali "mayoritas" |

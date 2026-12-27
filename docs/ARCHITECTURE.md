@@ -16,7 +16,7 @@ Model berhenti di tahap usulan. Font hanya berisi daftar aturan hasil kompilasi.
 ## Struktur repo
 
 ```
-src/sawit_sans/   phrases.py  fea.py  glyphs.py  kerning.py  build.py  matcher.py  testset.py  evaluate.py
+src/sawit_sans/   phrases.py  fea.py  compact.py  glyphs.py  kerning.py  build.py  matcher.py  testset.py  evaluate.py
 data/             phrases.csv  triggers.csv  sentences/  test/
 training/         sentences.py  mine.py
 tests/            unit dan render Chrome
@@ -88,6 +88,12 @@ Pengecualian harus berada sebelum frasa yang lebih pendek. Urutan terpanjang leb
 
 HarfBuzz membatasi panjang konteks. Batasi frasa di 40 karakter dan beri error saat build kalau lewat.
 
+### Pemadatan
+
+Offset di GSUB hanya 16 bit. Begitu isi lookup melewati 64 KB (dengan data sekarang, di antara 480 dan 560 frasa), fontTools memberi peringatan overflow dan memindahkan `PHR` ke lookup Extension. Di sana setiap aturan membawa salinan tabel Coverage sendiri, sehingga TTF melonjak. Peringatannya tidak berarti font rusak.
+
+`compact.py` menulis ulang isi Extension setelah kompilasi. Aturan dibagi ke kelompok di bawah 64 KB, dan tiap kelompok berbagi satu salinan Coverage. Isi dan urutan aturan tidak berubah; `tests/test_compact.py` membandingkannya. Font yang masih muat dalam 64 KB tidak disentuh. Modul ini hanya mengenal format yang dipakai `fea.py` sekarang, dan build berhenti kalau menemukan format lain.
+
 Jangan mengandalkan `aalt`, `liga`, atau JavaScript untuk penandaan.
 
 ## GPOS
@@ -118,7 +124,7 @@ Diukur 26 Desember 2026 di Windows dengan Inter 4.1, sudah termasuk kerning. Fra
 | 300 + 3 umum | 75 KB | 26 KB | 5 detik |
 | 3.000 + 3 umum | 1.902 KB | 124 KB | 88 detik, bersamaan dengan proses lain |
 
-TTF pada 3.000 frasa jauh lebih besar daripada prototipe (576 KB). Penyebabnya belum diselidiki. WOFF2-nya masih di bawah target 150 KB.
+TTF pada 3.000 frasa jauh lebih besar daripada prototipe (576 KB). Angka ini diukur sebelum ada pemadatan (lihat Pemadatan). WOFF2-nya masih di bawah target 150 KB.
 
 ## Hasil tahap 5
 
@@ -135,7 +141,9 @@ Ukuran: TTF 79,2 KB, WOFF2 29,4 KB, paket zip 70,9 KB.
 
 Setelah gelombang diganti garis sawit, diukur di hari yang sama dengan cara yang sama: median 13,4 sampai 17,6 ms, putaran terlama 20,9 sampai 53,0 ms. Ukurannya TTF 78,8 KB, WOFF2 29,7 KB, paket zip 71,6 KB. Jarak baris tidak berubah.
 
-Setelah data bertambah menjadi 620 frasa dan 99 pemicu, diukur di hari yang sama dengan cara yang sama: median 16,8 sampai 17,6 ms, putaran terlama 20,7 sampai 21,5 ms. Ukurannya TTF 438,4 KB dan WOFF2 33,9 KB. TTF melonjak dan fontTools memberi peringatan overflow saat build; penyebab lonjakannya belum diselidiki.
+Setelah data bertambah menjadi 620 frasa dan 99 pemicu, diukur di hari yang sama dengan cara yang sama: median 16,8 sampai 17,6 ms, putaran terlama 20,7 sampai 21,5 ms. Ukurannya TTF 438,4 KB dan WOFF2 33,9 KB. TTF melonjak karena salinan Coverage (lihat Pemadatan).
+
+Setelah pemadatan, dengan data yang sama: TTF 119,8 KB dan WOFF2 39,2 KB. WOFF2 naik 5,3 KB karena salinan yang berulang mudah dikompres. Alat ukur yang dijalankan tiga kali memberi median 18,4, 18,8, dan 21,2 ms, jadi satu kali melewati target. Komputer sedang sibuk saat itu, maka font lama dan baru diukur bergantian delapan kali: nilai tengah mediannya 21,6 ms untuk font lama dan 19,8 ms untuk font baru. Pemadatan tidak memperlambat layout, tetapi 620 frasa sudah mepet di batas 20 ms.
 
 ## Masalah ganti baris
 
