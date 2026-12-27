@@ -28,9 +28,11 @@ Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat ini ada 413 fr
 | Browser | Hasil |
 |---|---|
 | Chrome 159, Windows | Lolos tes otomatis |
-| Firefox 156, Windows | Benar dengan garis bergelombang yang lama, 27 Desember 2026. Garis sawit belum diuji ulang |
+| Firefox 156, Windows | 12 kasus uji wajib benar, dicek lewat screenshot, 27 Desember 2026 |
 | Safari | Belum diuji |
 | Chrome Android | Belum diuji |
+
+Versi 1 dirilis tanpa uji di Safari dan Chrome Android.
 
 ## Keterbatasan
 
