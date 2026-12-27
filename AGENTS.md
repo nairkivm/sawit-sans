@@ -36,6 +36,8 @@ Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya ber
 - `make package`: membuat font, lalu `dist/SawitSans-<versi>.zip` berisi font, `OFL.txt`, dan `package/README.txt`
 - `make demo`: menjalankan build, lalu menyajikan `demo/` di http://127.0.0.1:8000
 
+Setiap push ke `main` membuat font dan menerbitkan `demo/` ke https://nairkivm.github.io/sawit-sans/ lewat `.github/workflows/pages.yml`. Trailer dan gambar pratinjau dibuat dengan `python trailer/render.py`, yang butuh ffmpeg.
+
 `make eval` butuh data uji yang sudah dibekukan, dan menyimpan laporan ke `reports/`. Alat tahap 4 dijelaskan di `docs/DATA.md`. `make build` juga menyalin font dan `OFL.txt` ke `demo/fonts/`, yang tidak ikut di-commit.
 
 Persiapan sekali: `python -m venv .venv`, lalu `pip install -e ".[dev]"` di dalamnya. Tes butuh Google Chrome terpasang. Di Windows tanpa `make`, jalankan langsung `.venv\Scripts\python -m sawit_sans.build` dan `.venv\Scripts\python -m pytest`. Untuk demo: `.venv\Scripts\python -m http.server 8000 --bind 127.0.0.1 --directory demo`.

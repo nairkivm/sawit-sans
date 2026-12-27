@@ -85,6 +85,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-27 | Repo dibuka ke publik dan demo diterbitkan di GitHub Pages lewat Actions | Keputusan pemilik proyek; gratis, dan font selalu dibuat ulang dari `data/` |
 | 2026-12-27 | v1 dirilis tanpa uji di Safari dan Chrome Android | Keputusan pemilik proyek; README menulis keduanya "Belum diuji" |
 | 2026-12-27 | Teks parodi menyebut pemerintah, lembaga negara, dan perusahaan sawit, bukan lagi Badan Komunikasi Pemerintah | Disetujui pemilik proyek; nama font tidak lagi merujuk ke Bakom |
 | 2026-12-27 | Nama berubah dari Bakom Sans ke Sawit Sans | Permintaan pemilik proyek: berawalan "s" seperti Slop Sans, dan lebih lucu |

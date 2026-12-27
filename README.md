@@ -4,6 +4,8 @@ Font yang menganggap kritik ke pemerintah sebagai salah ketik.
 
 Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan garis merah berisi barisan pohon sawit. Teksnya tidak berubah, dan tidak ada data yang dikirim ke mana pun.
 
+**Coba di sini: https://nairkivm.github.io/sawit-sans/**
+
 > **Parodi.** Proyek iseng ini tidak berafiliasi dengan pemerintah, lembaga negara, atau perusahaan sawit mana pun. Garis merah bukan penilaian benar atau salah, dan font ini bukan alat sensor.
 
 ## Status

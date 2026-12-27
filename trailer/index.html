@@ -427,6 +427,24 @@ function draw(t) {
   else nameCard(t - S_END, true);
 }
 
+// Gambar pratinjau tautan, 1920x1008 dari kiri atas canvas. Dipakai render.py --pratinjau.
+function preview() {
+  draw(0);
+  fill(PAPER);
+  ctx.font = `150px ${SAWIT}`;
+  ctx.fillStyle = INK;
+  const text = 'Pemerintah tidak becus.';
+  ctx.fillText(text, (W - ctx.measureText(text).width) / 2, 330);
+  heading('Sawit Sans', W / 2, 530, 92, { align: 'center' });
+  heading('Font yang menganggap kritik ke pemerintah sebagai salah ketik.', W / 2, 610, 50, { align: 'center', bold: .01, tight: -.01 });
+  plantation(12, {
+    top: 740,
+    colors: (d) => mix('#f0a09a', '#b80f0f', d),
+    grounds: (d) => mix('#f8dcd3', RED, d),
+    grow: () => 1,
+  });
+}
+
 // Waktu bunyi untuk music.py, supaya suara selalu ikut gambar.
 const CUES = {
   duration: DURATION,
