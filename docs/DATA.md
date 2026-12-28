@@ -8,7 +8,7 @@
 |---|---|
 | `id` | nomor unik |
 | `frasa` | huruf kecil, spasi tunggal, maksimal 40 karakter. Kata ulang ditulis dengan spasi; versi bertanda hubung otomatis dikenali |
-| `kelas` | `jelas`, `umum`, `kecuali`, `sindir` (ditandai kalau ada pujian sebelumnya, belum didukung font) |
+| `kelas` | `jelas`, `umum`, `kecuali`, `sindir` (ditandai kalau ada pujian sebelumnya di kalimat yang sama) |
 | `topik` | ekonomi, infrastruktur, layanan, hukum, bencana, komunikasi, lainnya |
 | `sumber` | `manual`, `gemini`, `model`, `medsos` (ide frasa dari postingan publik, tanpa menyimpan teks atau nama akun), `dataset` (dari dataset publik) |
 | `induk` | `id` frasa inti kalau ini varian |
@@ -24,7 +24,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 4,tidak lambat,kecuali,layanan,manual,,,manusia,setuju
 ```
 
-`data/triggers.csv` berisi `kata,jenis,penilai,status`. `jenis` bernilai `pemerintah` untuk sasaran kritik, atau `pujian` untuk kata seperti "hebat" yang membuka konteks frasa `sindir`. `pemutus` untuk nama negara lain, yang mematikan pemicu di sisa kalimatnya. Pemicu selalu satu kata dan boleh diberi akhiran. Pemutus boleh beberapa kata dan harus cocok utuh.
+`data/triggers.csv` berisi `kata,jenis,penilai,status`. `jenis` bernilai `pemerintah` untuk sasaran kritik, `pujian` untuk kata seperti "hebat" yang membuka konteks frasa `sindir`, dan `pemutus` untuk nama negara lain, yang mematikan pemicu di sisa kalimatnya. Pemicu selalu satu kata dan boleh diberi akhiran. Pemutus dan pujian boleh beberapa kata dan harus cocok utuh.
 
 `data/names.csv` adalah satu-satunya tempat nama orang.
 
@@ -54,8 +54,7 @@ Hanya baris `setuju` yang masuk font. Semua baris tetap diperiksa saat build: ko
 
 - teks yang sama ada di `phrases.csv` dan `names.csv`;
 - baris `penilai=juri` belum punya nilai dari dua vendor berbeda;
-- `nilai.csv` memuat teks yang tidak ada di daftarnya;
-- ada frasa `sindir`, atau pemicu `pujian` yang sudah `setuju`, selama font belum mendukungnya.
+- `nilai.csv` memuat teks yang tidak ada di daftarnya.
 
 ## Kalimat latihan
 
@@ -258,6 +257,37 @@ Percobaan berikutnya, dengan label tambahan:
 Batas yang ditetapkan sebelum ada jawaban: lanjut ke font hanya kalau presisi minimal 90% dengan minimal 70% kritik tetap ditandai.
 
 Hasilnya, 29 Desember 2026: batas itu tidak tercapai, jadi hitung suara tidak dipakai. Dua AI sepakat di 903 dari 1.000 komentar (223 kritik, 680 bukan). Setelah label itu ditambahkan, AUC naik dari 0,66 ke 0,70, dan presisi di 70% kritik hanya 85% (selang 95%: 76% sampai 92%). Dari beberapa varian yang dicoba, tidak ada yang melewati 85% di titik itu. Kalau batas skornya dipilih tanpa melihat komentar yang diuji, presisinya 89% dengan 44% kritik tetap ditandai.
+
+### Pola "pujian lalu kabar buruk"
+
+Diuji 29 Desember 2026 di 12.144 komentar latihan, dengan sekitar 30 kata pujian dan 50 kata kabar buruk yang ditulis Claude setelah membaca komentar sarkas berlabel, jadi angkanya condong terlalu bagus. Dari 1.400 komentar yang dinilai dua AI, 75 dinilai sarkas oleh minimal satu AI dan kritik oleh keduanya. Font sekarang sudah menandai 22 di antaranya lewat frasa biasa.
+
+| Pola | Komentar yang cocok | Dari 75 sarkas |
+|---|---|---|
+| Pujian lalu kabar buruk, satu kalimat | 9 | 1 |
+| Sama, boleh melewati titik | 26 | 5 |
+| Sama, ditambah semua frasa font sebagai kabar buruk | 51 | 9 |
+| Pujian saja | 613 | 19, tapi presisinya hanya 46% |
+
+Jadi pola di `SPEC.md` jarang dipakai orang di data ini. Kebanyakan sarkasme memakai kalimat yang selalu berbeda, dan hampir tidak ada sindiran tetap yang berulang. Bentuk tersempit seperti "Hebat, banjir lagi" (pujian, lalu kabar buruk dengan "lagi" atau "terus") tidak muncul sama sekali. Data uji tidak dipakai untuk memilih katanya.
+
+Pemilik proyek tetap memasukkan versi kecilnya sebagai bagian dari lelucon: 9 pujian dan 30 frasa. Presisi dan recall di kedua data uji tidak berubah, 85,7% dan 21,0% di uji pertama, 85,4% dan 6,8% di uji kedua.
+
+### IndoBERT sebagai guru, belum dijalankan
+
+Idenya [distilasi](https://arxiv.org/abs/2110.08536): model besar melabeli banyak komentar, lalu hasilnya diperas jadi tabel kata kecil untuk font. Sebelum itu, gurunya diuji dulu. Modelnya tidak pernah masuk font, dan data uji tidak dipakai.
+
+1. `python training/guru.py` mengekspor 1.252 label latihan yang disepakati dua juri ke `data/mentah/guru/guru.json`.
+2. Buka `training/indobert_guru.ipynb` di Colab dengan GPU T4, jalankan semua sel, lalu unggah berkas itu. Jangan simpan ke Google Drive, karena isinya tulisan orang. Sel terakhir menghapusnya.
+3. Catat hasilnya di sini. `hasil-guru.json` yang terunduh hanya berisi angka.
+
+Pengukurannya memakai validasi silang lima bagian. Aturan putusannya diusulkan Claude dan ditulis sebelum ada hasil:
+
+| Putusan | Syarat |
+|---|---|
+| Lanjut | recall minimal 30% di presisi 90%, dan presisi dengan ambang silang minimal 85% |
+| Berhenti | recall di presisi 90% di bawah 15%, kira-kira recall font di data ini |
+| Tanggung | selain itu; lihat kurva belajar sebelum menambah label |
 
 ## Data uji
 

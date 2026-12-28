@@ -8,7 +8,7 @@ import pytest
 from sawit_sans.build import DATA, build_font
 from sawit_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
 from sawit_sans.matcher import Matcher
-from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, NameTrigger, Phrase, load_data
+from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, SARCASM, NameTrigger, Phrase, load_data
 from conftest import FONT_SIZE, build_prototype
 
 SPEC = Path(__file__).resolve().parents[1] / "docs" / "SPEC.md"
@@ -187,6 +187,48 @@ def test_blockers(renderer, block_family, text, expected):
     assert renderer.marked(block_family, text) == expected
     assert renderer.width(block_family, text, True) == renderer.width(block_family, text, False)
     assert [text[m.start:m.end] for m in Matcher(*BLOCK_DATA).find(text)] == expected
+
+
+PRAISE_DATA = (
+    [Phrase("banjir lagi", SARCASM), Phrase("lamban", GENERAL), Phrase("janji palsu", CLEAR)],
+    ["pemerintah", NameTrigger("budi contoh")],
+    [NameTrigger("jepang")],
+    [*map(NameTrigger, ("hebat", "luar biasa"))],
+)
+
+
+@pytest.fixture(scope="module")
+def praise_family(renderer):
+    return renderer.load(build_font(*PRAISE_DATA)[0])
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Hebat, banjir lagi", ["banjir lagi"]),
+    ("HEBAT BANJIR-LAGI!", ["BANJIR-LAGI"]),
+    ("Luar biasa ya, 2 kali banjir lagi", ["banjir lagi"]),
+    ("Banjir lagi", []),
+    ("Banjir lagi, hebat", []),
+    ("Hebat. Banjir lagi", []),
+    ("Hebat\nBanjir lagi", []),
+    # Pujian harus utuh, begitu juga frasanya.
+    ("Hebatnya banjir lagi", []),
+    ("Biasa, banjir lagi", []),
+    ("Hebat, banjir laginya", []),
+    # Pujian dan pemicu tidak saling menggantikan, tapi boleh muncul bersama.
+    ("Pemerintah kena banjir lagi", []),
+    ("Hebat, kurirnya lamban", []),
+    ("Pemerintah hebat, banjir lagi dan lamban", ["banjir lagi", "lamban"]),
+    ("Hebat, pemerintah lamban, banjir lagi", ["lamban", "banjir lagi"]),
+    ("Hebat Budi Contoh lamban", ["lamban"]),
+    ("Hebat, janji palsu dan banjir lagi", ["janji palsu", "banjir lagi"]),
+    # Kata pemutus juga mematikan pujian.
+    ("Jepang hebat, banjir lagi", []),
+    ("Hebat, di Jepang banjir lagi", []),
+])
+def test_praise(renderer, praise_family, text, expected):
+    assert renderer.marked(praise_family, text) == expected
+    assert renderer.width(praise_family, text, True) == renderer.width(praise_family, text, False)
+    assert [text[m.start:m.end] for m in Matcher(*PRAISE_DATA).find(text)] == expected
 
 
 @pytest.fixture(scope="module")

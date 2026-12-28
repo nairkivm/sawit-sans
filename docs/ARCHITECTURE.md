@@ -35,7 +35,7 @@ Setiap huruf latin, angka, spasi, koma, dan tanda hubung punya dua kembaran:
 - `a.gov`: tampak sama dengan `a`, menyimpan status "kalimat ini membahas pemerintah".
 - `a.flag`: huruf dengan garis merah.
 
-Huruf juga punya kembaran ketiga, `a.end`, yang tampak sama dengan `a` dan berarti "huruf terakhir di kata ini".
+Huruf juga punya kembaran ketiga, `a.end`, yang tampak sama dengan `a` dan berarti "huruf terakhir di kata ini". Spasi, koma, angka, dan tanda hubung punya `.puji` dan `.duo`, yang mengingat bahwa kalimatnya memuat pujian, tanpa dan dengan konteks pemerintah.
 
 Semuanya komposit dari glyph asli supaya ukurannya kecil, dengan advance width yang sama.
 
@@ -49,18 +49,23 @@ Semua ada di fitur `calt`, dengan urutan berikut.
 |---|---|---|
 | 1 | `BLOCK` | Mengubah kata pemutus menjadi `.flag` untuk sementara |
 | 2 | `SPREAD` | Meneruskannya ke kanan sampai batas kalimat |
-| 3 | `TRIG` | Mengubah kata pemicu menjadi `.gov` |
-| 4 | `PROP` | Meneruskan `.gov` ke kanan sampai batas kalimat |
-| 5 | `UNSTOP` | Mengembalikan `.flag` sementara ke glyph biasa |
-| 6 | `WORDEND` | Mengubah huruf terakhir setiap kata menjadi `.end` |
-| 7 | `PHR` | Mengubah frasa yang cocok menjadi `.flag` |
-| 8 | `CLEAN` | Mengembalikan sisa `.gov` dan `.end` ke glyph biasa |
+| 3 | `PRAISE` | Mengubah kata pujian menjadi `.gov` untuk sementara |
+| 4 | `PSPREAD` | Meneruskannya ke kanan sampai batas kalimat |
+| 5 | `KEEP` | Memindahkannya ke `.puji` di spasi dan koma, lalu mengosongkan `.gov` |
+| 6 | `TRIG` | Mengubah kata pemicu menjadi `.gov` |
+| 7 | `PROP` | Meneruskan `.gov` ke kanan sampai batas kalimat. `.puji` menjadi `.duo` |
+| 8 | `UNSTOP` | Mengembalikan `.flag` sementara ke glyph biasa |
+| 9 | `WORDEND` | Mengubah huruf terakhir setiap kata menjadi `.end` |
+| 10 | `PHR` | Mengubah frasa yang cocok menjadi `.flag` |
+| 11 | `CLEAN` | Mengembalikan semua glyph bantu ke glyph biasa |
 
 `BLOCK` meminjam `.flag` supaya tidak butuh glyph baru. `TRIG` dan `PROP` tidak mengenali glyph itu, jadi pemicu di bagian yang terputus tidak berlaku. Frasa `jelas` tetap ditandai karena `UNSTOP` berjalan sebelum `PHR`.
 
 `PROP` bekerja karena GSUB memproses dari kiri ke kanan, dan konteks belakang melihat glyph yang sudah diganti. Satu aturan cukup untuk satu kalimat penuh.
 
-Potongan aturan tanpa kata pemutus (`@L_x` berisi huruf kecil, besar, dan versi `.gov` dari huruf x; `@E_x` berisi versi `.end`-nya; spasi di dalam frasa menjadi `@GAP`, yaitu spasi atau tanda hubung):
+Konteks pujian cukup disimpan di glyph selain huruf, karena frasa selalu didahului salah satunya. Aturan frasa `sindir` ditulis di subtabel sendiri di awal `PHR`: konteksnya bertumpuk dengan konteks pemerintah di `.duo`, dan kalau digabung semua frasa terpaksa memakai format lambat.
+
+Potongan aturan tanpa kata pemutus dan pujian (`@L_x` berisi huruf kecil, besar, dan versi `.gov` dari huruf x; `@E_x` berisi versi `.end`-nya; spasi di dalam frasa menjadi `@GAP`, yaitu spasi atau tanda hubung):
 
 ```fea
 lookup TOGOV { sub @B by @G; } TOGOV;
@@ -106,14 +111,14 @@ HarfBuzz membatasi panjang konteks. Batasi frasa di 40 karakter dan beri error s
 
 ### Kecepatan
 
-fontTools memilih sendiri format tiap subtabel. Bedanya besar:
+fontTools memilih format tiap subtabel menurut ukuran file. `build.py` mengubahnya: yang dipilih adalah yang subtabelnya paling sedikit. Bedanya besar:
 
 - **Format 3** menulis satu subtabel per aturan. HarfBuzz memeriksanya satu per satu di setiap awal kata, dan setiap subtabel menunjuk ke tabel Coverage.
 - **Format 2** mengelompokkan aturan menurut kelas huruf pertama. HarfBuzz langsung melompat ke kelompok yang cocok.
 
 Format 2 hanya bisa dipakai kalau kelas glyph di satu subtabel tidak bertumpuk. Karena itu `@LETTER` tidak boleh satu subtabel dengan `@L_x`; `subtable;` memisahkannya, dan batas kanan memakai `.end`, bukan `@LETTER` di belakang frasa.
 
-Satu subtabel juga dibatasi offset 16 bit. `fea.py` membagi aturan rata ke beberapa subtabel di bawah 48 KB. Harus rata, karena untuk potongan kecil fontTools kembali memilih format 3. `tests/test_fea.py` menjaga ini.
+Satu subtabel juga dibatasi offset 16 bit. `fea.py` membagi aturan rata ke beberapa subtabel di bawah 48 KB. `tests/test_fea.py` menjaga ini.
 
 Dengan data yang lebih besar (dicoba mulai 900 frasa), build mencetak "Contextual format 3 ... overflowed". Itu hanya calon format yang gugur, bukan tanda font rusak.
 

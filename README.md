@@ -10,7 +10,7 @@ Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan
 
 ## Status
 
-Rilis terakhir adalah versi 1.1.1. Isi `main` dan halaman demo sudah lebih baru, karena memuat bahan untuk versi 2.0: 1.041 frasa (termasuk nama tokoh), 142 pemicu, dan 61 kata pemutus. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
+Rilis terakhir adalah versi 1.1.1. Isi `main` dan halaman demo sudah lebih baru, karena memuat bahan untuk versi 2.0: 1.071 frasa (termasuk nama tokoh), 142 pemicu, 61 kata pemutus, dan 9 kata pujian. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
 
 ## Cara kerja
 
@@ -18,12 +18,13 @@ Sawit Sans tidak memakai AI, JavaScript, atau internet saat dipakai. Semuanya te
 
 ### Kapan sebuah frasa ditandai
 
-Font membawa daftar frasa yang terbagi menjadi tiga kelas:
+Font membawa daftar frasa yang terbagi menjadi empat kelas:
 
 | Kelas | Aturan | Contoh |
 |---|---|---|
 | `jelas` | Selalu ditandai | "Ini **cuma pencitraan**." |
 | `umum` | Ditandai kalau ada kata pemicu sebelumnya di kalimat yang sama | "Pemerintah **tidak becus**" ditandai, "Kurirnya tidak becus" tidak |
+| `sindir` | Ditandai kalau ada kata pujian sebelumnya di kalimat yang sama | "Hebat, **banjir lagi**" ditandai, "Banjir lagi" tidak |
 | `kecuali` | Tidak pernah ditandai | "Pemerintah tidak lambat" |
 
 Kata pemicu adalah kata seperti "pemerintah", "menteri", dan "DPR". Pengaruhnya berhenti di akhir kalimat, jadi "Pemerintah hadir. Kurirnya tidak becus." tidak ditandai.
@@ -63,7 +64,7 @@ Warna merahnya memakai tabel warna font (COLR dan CPAL), sedangkan hurufnya teta
 
 ### Dari daftar frasa ke font
 
-1. Usulan frasa dikumpulkan di `data/phrases.csv`, nama tokoh di `data/names.csv`, serta kata pemicu dan pemutus di `data/triggers.csv`.
+1. Usulan frasa dikumpulkan di `data/phrases.csv`, nama tokoh di `data/names.csv`, serta kata pemicu, pemutus, dan pujian di `data/triggers.csv`.
 2. Setiap baris dinilai pemilik proyek atau dua AI beda vendor (ChatGPT dan Gemini). Claude membantu mengusulkan, tapi tidak ikut menilai. Hanya yang berstatus `setuju` yang masuk font.
 3. `src/sawit_sans/fea.py` mengubah daftar itu menjadi aturan OpenType.
 4. fontTools memasukkan aturan dan kembaran hurufnya ke font Inter, lalu menyimpannya sebagai TTF dan WOFF2.
@@ -118,7 +119,8 @@ Presisi adalah bagian kalimat bertanda yang memang kritik ke pemerintah. Jadi se
 
 ## Keterbatasan
 
-- Banyak kritik halus, sarkasme, dan slang akan lolos.
+- Banyak kritik halus dan slang akan lolos.
+- Sebagian besar sarkasme juga lolos. Font hanya mengenali pujian yang diikuti 30 frasa kabar buruk, seperti "Hebat, banjir lagi".
 - Perbandingan seperti "Jepang saja bisa, pemerintah kita lamban" ikut lolos karena ada nama negara lain.
 - Tanda bisa terpotong atau hilang kalau kalimat terbagi ke dua baris.
 - Aplikasi yang mematikan contextual alternates tidak akan menampilkan tanda.

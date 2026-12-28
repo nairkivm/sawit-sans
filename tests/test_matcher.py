@@ -6,11 +6,12 @@ import pytest
 
 from sawit_sans.build import DATA, build_font
 from sawit_sans.matcher import Matcher
-from sawit_sans.phrases import load_data
+from sawit_sans.phrases import SARCASM, load_data
 from conftest import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
 from test_render import spec_cases
 
 SENTENCES = 300
+SARCASTIC = 100
 LINES_PER_SHOT = 5
 SEPARATORS = [" "] * 10 + [", ", ", ", "-", " - ", ". ", "? ", "! ", " (", ") ", ' "', "/", ": "]
 FILLERS = ["warga", "banjir", "itu", "sangat", "yang", "kurirnya", "2026", "di", "tidak", "bukan"]
@@ -51,17 +52,25 @@ def random_sentence(rng, phrases, triggers):
 
 def test_same_as_font(renderer):
     """Memakai semua baris data, apa pun statusnya. Font ini tidak pernah disimpan."""
-    phrases, triggers, blockers = load_data(DATA, status=None)
-    family = renderer.load(build_font(phrases, triggers, blockers)[0])
-    matcher = Matcher(phrases, triggers, blockers)
+    phrases, triggers, blockers, praises = load_data(DATA, status=None)
+    family = renderer.load(build_font(phrases, triggers, blockers, praises)[0])
+    matcher = Matcher(phrases, triggers, blockers, praises)
     rng = random.Random(1)
     lines = [random_sentence(rng, phrases, triggers + blockers) for _ in range(SENTENCES)]
+    # Frasa sindir hanya sedikit, jadi diberi bagian sendiri supaya pasti teruji.
+    sarcastic = [p for p in phrases if p.kind == SARCASM]
+    words = praises * 8 + triggers[:10] + blockers[:4]
+    for i in range(SARCASTIC):
+        opening = rng.choice(praises).capitalize() + rng.choice(SEPARATORS) if i % 2 else ""
+        lines.append(opening + random_sentence(rng, sarcastic + phrases[:5], words))
 
-    marks = 0
-    for i in range(0, SENTENCES, LINES_PER_SHOT):
+    marks, praised = 0, 0
+    for i in range(0, len(lines), LINES_PER_SHOT):
         text = "\n".join(lines[i:i + LINES_PER_SHOT])
         expected = found(matcher, text)
         assert renderer.marked(family, text) == expected
         marks += len(expected)
+        praised += sum(m.phrase.kind == SARCASM for m in matcher.find(text))
     # Tes tidak berarti kalau hampir tidak ada yang ditandai.
     assert marks > SENTENCES / 3
+    assert praised > SARCASTIC / 5

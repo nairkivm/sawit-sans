@@ -130,12 +130,12 @@ def test_apply_changes_only_proposals(copy):
     assert len((copy / "nilai.csv").read_text().splitlines()) == 7
 
 
-def test_apply_is_undone_when_the_font_cannot_use_it(copy):
+def test_apply_is_undone_when_the_data_is_invalid(copy):
     with open(copy / "triggers.csv", "a", encoding="utf-8") as file:
-        file.write("hebat,pujian,,usulan\n")
+        file.write("hebat,pujian,,usulan\nHebat,pujian,,usulan\n")
     before = (copy / "triggers.csv").read_bytes()
     items = [{"daftar": "pemicu", "teks": "hebat", "asal": "usulan"}]
-    with pytest.raises(ValueError, match="belum didukung font"):
+    with pytest.raises(ValueError, match="huruf kecil a-z"):
         apply("pemicu", items, answers_for(90, kind="pujian"), 60, copy)
     assert (copy / "triggers.csv").read_bytes() == before
     assert len((copy / "nilai.csv").read_text().splitlines()) == 1

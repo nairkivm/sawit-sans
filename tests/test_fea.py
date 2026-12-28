@@ -7,7 +7,7 @@ import pytest
 from conftest import PROTOTYPE_TRIGGERS
 from sawit_sans.build import build_font
 from sawit_sans.fea import MAX_SUBTABLE, phrase_rules
-from sawit_sans.phrases import CLEAR, GENERAL, NameTrigger, Phrase
+from sawit_sans.phrases import CLEAR, GENERAL, SARCASM, NameTrigger, Phrase
 
 BREAK = "subtable;"
 
@@ -46,13 +46,31 @@ def test_rules_are_grouped_by_class(count):
 
 def test_name_rules_stay_grouped():
     """Batas kanan nama tidak boleh membuat pemicu ditulis satu subtabel per aturan."""
-    # Untuk daftar kecil fontTools memilih format 3, dan itu tidak masalah.
     names = [NameTrigger(p.text) for p in make_phrases(200)]
     font, _ = build_font(make_phrases(20), PROTOTYPE_TRIGGERS + names)
     gsub = font["GSUB"].table
     first = gsub.FeatureList.FeatureRecord[0].Feature.LookupListIndex[0]
     subtables = [getattr(s, "ExtSubTable", s) for s in gsub.LookupList.Lookup[first].SubTable]
     assert [s.Format for s in subtables] == [3, 2]
+
+
+def test_praise_does_not_slow_other_phrases():
+    """Konteks pujian dan pemerintah bertumpuk, jadi harus di subtabel berbeda."""
+    phrases = make_phrases(620)
+    sarcastic = [Phrase(p.text, SARCASM) for p in phrases[:30]]
+    font, _ = build_font(
+        sarcastic + phrases[30:], PROTOTYPE_TRIGGERS, praises=[NameTrigger("hebat")]
+    )
+    boundary, *groups = phrase_subtables(font)
+    assert boundary.Format == 3 and {s.Format for s in groups} == {2}
+
+
+def test_short_lists_are_grouped_too():
+    """Tanpa pilihan format kita sendiri, tiap kata pemutus menjadi satu subtabel."""
+    words = [NameTrigger(p.text) for p in make_phrases(40)]
+    font, _ = build_font(make_phrases(20), PROTOTYPE_TRIGGERS, words[:20], words[20:])
+    for lookup in font["GSUB"].table.LookupList.Lookup:
+        assert len(lookup.SubTable) <= 3
 
 
 def test_splitting_keeps_the_order():

@@ -2,7 +2,9 @@ import pytest
 from fontTools.ttLib import TTFont
 
 from sawit_sans.build import VERSION, save
-from sawit_sans.glyphs import END, FLAG, GOV, PALM, body_glyphs, letter_glyphs
+from sawit_sans.glyphs import (
+    END, FLAG, GOV, PALM, PRAISED, PRAISED_GOV, body_glyphs, connector_glyphs, letter_glyphs,
+)
 from conftest import build_prototype
 
 # Batas mutlak dari SPEC.md.
@@ -36,6 +38,8 @@ def test_twins_keep_advance_width(built):
     for pair in letter_glyphs(cmap).values():
         for name in pair:
             assert metrics[name + END][0] == metrics[name][0]
+    for name in connector_glyphs(cmap):
+        assert metrics[name + PRAISED][0] == metrics[name + PRAISED_GOV][0] == metrics[name][0]
 
 
 def test_font_is_named_sawit_sans(built):

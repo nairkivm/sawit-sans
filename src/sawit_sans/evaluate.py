@@ -8,7 +8,7 @@ from datetime import date
 
 from .build import DATA, FILE_NAME, ROOT
 from .matcher import Matcher
-from .phrases import CLEAR, GENERAL, load_data
+from .phrases import CLEAR, GENERAL, SARCASM, load_data
 from .testset import CRITIC, load_frozen
 
 TARGET_PRECISION = 0.9
@@ -21,7 +21,7 @@ def _overlaps(a, b):
 def evaluate(samples, matcher):
     """Menghitung per kalimat, per rentang, dan per kelas frasa."""
     sentences, ranges = Counter(), Counter()
-    classes = {CLEAR: Counter(), GENERAL: Counter()}
+    classes = {CLEAR: Counter(), GENERAL: Counter(), SARCASM: Counter()}
     false_marks, missed = [], []
     for sample in samples:
         found = matcher.find(sample.text)
@@ -106,12 +106,12 @@ def report(result, phrase_count, trigger_count, size):
 def main():
     samples = load_frozen()
     try:
-        phrases, triggers, blockers = load_data(DATA)
+        phrases, triggers, blockers, praises = load_data(DATA)
     except ValueError as problem:
         raise SystemExit(str(problem))
     font = ROOT / "dist" / f"{FILE_NAME}.woff2"
     size = f"{font.stat().st_size / 1024:.1f} KB" if font.exists() else "belum dibuat"
-    result = evaluate(samples, Matcher(phrases, triggers, blockers))
+    result = evaluate(samples, Matcher(phrases, triggers, blockers, praises))
     text = report(result, len(phrases), len(triggers), size)
     path = ROOT / "reports" / f"{date.today().isoformat()}.md"
     path.parent.mkdir(exist_ok=True)

@@ -1128,3 +1128,33 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 1156,ga korup,kecuali,hukum,dataset,,,juri,setuju
 1157,anti korupsi,kecuali,hukum,dataset,,,juri,setuju
 1158,lambat laun,kecuali,lainnya,dataset,,,,usulan
+1159,banjir lagi,sindir,bencana,model,,,manusia,setuju
+1160,banjir terus,sindir,bencana,model,,,manusia,setuju
+1161,longsor lagi,sindir,bencana,model,,,manusia,setuju
+1162,kebakaran hutan lagi,sindir,bencana,model,,,manusia,setuju
+1163,kabut asap lagi,sindir,bencana,model,,,manusia,setuju
+1164,macet lagi,sindir,infrastruktur,model,,,manusia,setuju
+1165,macet terus,sindir,infrastruktur,model,,,manusia,setuju
+1166,jalan rusak lagi,sindir,infrastruktur,model,,,manusia,setuju
+1167,jalan berlubang lagi,sindir,infrastruktur,model,,,manusia,setuju
+1168,jembatan ambruk lagi,sindir,infrastruktur,model,,,manusia,setuju
+1169,mati lampu lagi,sindir,layanan,model,,,manusia,setuju
+1170,listrik padam lagi,sindir,layanan,model,,,manusia,setuju
+1171,air mati lagi,sindir,layanan,model,,,manusia,setuju
+1172,gas langka lagi,sindir,layanan,model,,,manusia,setuju
+1173,minyak langka lagi,sindir,layanan,model,,,manusia,setuju
+1174,data bocor lagi,sindir,layanan,model,,,manusia,setuju
+1175,keracunan lagi,sindir,layanan,model,,,manusia,setuju
+1176,harga naik lagi,sindir,ekonomi,model,,,manusia,setuju
+1177,harga naik terus,sindir,ekonomi,model,,,manusia,setuju
+1178,beras naik lagi,sindir,ekonomi,model,,,manusia,setuju
+1179,bbm naik lagi,sindir,ekonomi,model,,,manusia,setuju
+1180,tarif naik lagi,sindir,ekonomi,model,,,manusia,setuju
+1181,iuran naik lagi,sindir,ekonomi,model,,,manusia,setuju
+1182,pajak naik lagi,sindir,ekonomi,model,,,manusia,setuju
+1183,utang nambah lagi,sindir,ekonomi,model,,,manusia,setuju
+1184,utang naik terus,sindir,ekonomi,model,,,manusia,setuju
+1185,phk lagi,sindir,ekonomi,model,,,manusia,setuju
+1186,phk terus,sindir,ekonomi,model,,,manusia,setuju
+1187,korupsi lagi,sindir,hukum,model,,,manusia,setuju
+1188,korupsi terus,sindir,hukum,model,,,manusia,setuju

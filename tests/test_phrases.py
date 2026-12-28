@@ -2,7 +2,7 @@ import pytest
 
 from sawit_sans.build import DATA
 from sawit_sans.phrases import (
-    ACTIVIST, CLEAR, PRAISE, NameTrigger, Phrase, check_trigger, load_data, load_names, load_phrases,
+    ACTIVIST, CLEAR, PRAISE, SARCASM, NameTrigger, Phrase, check_trigger, load_data, load_names, load_phrases,
     load_triggers, load_verdicts,
 )
 
@@ -20,8 +20,8 @@ def write(tmp_path, text, encoding="utf-8"):
 
 
 def test_project_data_is_valid():
-    phrases, triggers, _ = load_data(DATA)
-    everything, all_triggers, _ = load_data(DATA, status=None)
+    phrases, triggers, *_ = load_data(DATA)
+    everything, all_triggers, *_ = load_data(DATA, status=None)
     assert 0 < len(phrases) < len(everything)
     assert 0 < len(triggers) < len(all_triggers)
 
@@ -163,15 +163,15 @@ def folder(tmp_path):
 
 
 def test_activists_become_clear_phrases(folder):
-    phrases, triggers, blockers = load_data(folder[0])
+    phrases, triggers, blockers, praises = load_data(folder[0])
     assert {p.text: p.kind for p in phrases} == {"tidak becus": "umum", "siti contoh": CLEAR}
-    assert triggers == ["dpr"] and blockers == []
+    assert triggers == ["dpr"] and blockers == [] and praises == []
 
 
 def test_blockers_are_not_triggers(folder):
     path, add = folder
     add("triggers.csv", "negara contoh,pemutus,manusia,setuju", "negeri contoh,pemutus,,usulan")
-    _, triggers, blockers = load_data(path)
+    _, triggers, blockers, _ = load_data(path)
     assert triggers == ["dpr"] and blockers == ["negara contoh"]
 
 
@@ -179,7 +179,7 @@ def test_officials_trigger_and_nicknames_do_both(folder):
     path, add = folder
     add("names.csv", "3,joko contoh,pejabat,bupati,manual,,manusia,setuju",
         "4,si contoh,ejekan,,manual,3,manusia,setuju")
-    phrases, triggers, _ = load_data(path)
+    phrases, triggers, *_ = load_data(path)
     assert [p for p in phrases if "contoh" in p.text] == [
         Phrase("siti contoh", CLEAR), Phrase("si contoh", CLEAR)]
     assert triggers == ["dpr", "joko contoh", "si contoh"]
@@ -200,9 +200,6 @@ def test_jury_needs_two_vendors(folder):
 @pytest.mark.parametrize("name,row,message", [
     ("phrases.csv", "2,siti contoh,jelas,lainnya,manual,,,,usulan", "phrases.csv dan names.csv"),
     ("nilai.csv", "frasa,tidak ada,google/gemini-3,2026-12-28,80,umum,1,", "tidak ada di daftarnya"),
-    # Baris yang sudah setuju tidak boleh hilang diam-diam dari font.
-    ("phrases.csv", "2,banjir lagi,sindir,bencana,manual,,,manusia,setuju", "frasa sindir belum"),
-    ("triggers.csv", "hebat,pujian,manusia,setuju", "pemicu pujian belum"),
 ])
 def test_cross_checks(folder, name, row, message):
     path, add = folder
@@ -211,12 +208,13 @@ def test_cross_checks(folder, name, row, message):
         load_data(path)
 
 
-def test_unsupported_proposals_are_skipped(folder):
+def test_praise_opens_only_sarcastic_phrases(folder):
     path, add = folder
-    before = load_data(path, status=None)
-    add("phrases.csv", "2,banjir lagi,sindir,bencana,manual,,,,usulan")
-    add("triggers.csv", "hebat,pujian,,usulan")
-    assert load_data(path, status=None) == before
+    add("phrases.csv", "2,banjir lagi,sindir,bencana,manual,,,manusia,setuju")
+    add("triggers.csv", "luar biasa,pujian,manusia,setuju", "hebat,pujian,,usulan")
+    phrases, triggers, _, praises = load_data(path)
+    assert Phrase("banjir lagi", SARCASM) in phrases
+    assert triggers == ["dpr"] and praises == ["luar biasa"]
 
 
 def test_raw_posts_are_never_committed():
