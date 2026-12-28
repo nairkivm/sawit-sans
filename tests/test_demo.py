@@ -155,3 +155,27 @@ def test_support_link_and_thanks(demo, width, height):
     assert box["x"] >= 0 and box["x"] + box["width"] <= width
     thanks.get_by_role("button", name="Tutup").click()
     expect(thanks).to_be_hidden()
+
+
+@pytest.mark.parametrize("text,shown", [
+    ("Kurirnya telat banget.", ["Lahan kosong, skor 0"]),
+    ("", ["Lahan kosong, skor 0"]),
+    ("Pandji Pragiwaksono hadir.", ["Bibit, skor 1"]),
+    ("Negeri sirkus.", ["Kebun, skor 3"]),
+    ("Negeri sirkus, republik dagelan!", ["Ekspansi Lahan, skor 6"]),
+    # Konteks dan skor berhenti di akhir kalimat. Titik di angka bukan akhir kalimat.
+    ("Negeri sirkus. Halo?\nPandji Pragiwaksono", ["Kalimat 1: Kebun, skor 3", "Kalimat 3: Bibit, skor 1"]),
+    ("Bayar 1.000 di negeri sirkus", ["Kebun, skor 3"]),
+    ("Negeri sirkus. " * 6, [f"Kalimat {n}: Kebun, skor 3" for n in range(1, 5)] + ["dan 2 kalimat lain"]),
+])
+def test_score(demo, text, shown):
+    demo.locator("#paper").fill(text)
+    assert demo.locator("#skor span").all_inner_texts() == shown
+
+
+def test_score_follows_the_switch_and_stays_inside_the_page(demo):
+    demo.set_viewport_size({"width": 360, "height": 740})
+    demo.locator("#paper").fill("Negeri sirkus. " * 30)
+    assert demo.evaluate("document.documentElement.scrollWidth") == 360
+    demo.get_by_role("switch").click()
+    assert not demo.locator("#skor").is_visible()

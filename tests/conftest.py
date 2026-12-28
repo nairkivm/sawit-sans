@@ -45,10 +45,10 @@ LOAD_FONT = """async ([family, data]) => {
   document.fonts.add(await face.load());
 }"""
 
-SET_TEXT = """([family, text, calt]) => {
+SET_TEXT = """([family, text, calt, score]) => {
   const el = document.getElementById('text');
   el.style.fontFamily = `"${family}"`;
-  el.style.fontFeatureSettings = `"calt" ${calt ? 1 : 0}`;
+  el.style.fontFeatureSettings = `"calt" ${calt ? 1 : 0}, "ss01" ${score ? 1 : 0}`;
   el.textContent = text;
   return el.getBoundingClientRect().width;
 }"""
@@ -139,8 +139,8 @@ class Renderer:
         self.page.evaluate(LOAD_FONT, [family, data])
         return family
 
-    def width(self, family, text, calt=True):
-        return self.page.evaluate(SET_TEXT, [family, text, calt])
+    def width(self, family, text, calt=True, score=False):
+        return self.page.evaluate(SET_TEXT, [family, text, calt, score])
 
     def boxes(self):
         return self.page.evaluate(CHAR_BOXES)

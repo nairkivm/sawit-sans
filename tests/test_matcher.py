@@ -7,7 +7,7 @@ import pytest
 from sawit_sans.build import DATA, build_font
 from sawit_sans.matcher import Matcher
 from sawit_sans.phrases import SARCASM, load_data
-from conftest import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
+from conftest import FONT_SIZE, PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
 from test_render import spec_cases
 
 SENTENCES = 300
@@ -50,6 +50,11 @@ def random_sentence(rng, phrases, triggers):
     return text
 
 
+def font_score(renderer, family, text):
+    normal = renderer.width(family, text)
+    return round((renderer.width(family, text, score=True) - normal) / FONT_SIZE)
+
+
 def test_same_as_font(renderer):
     """Memakai semua baris data, apa pun statusnya. Font ini tidak pernah disimpan."""
     phrases, triggers, blockers, praises = load_data(DATA, status=None)
@@ -69,6 +74,8 @@ def test_same_as_font(renderer):
         text = "\n".join(lines[i:i + LINES_PER_SHOT])
         expected = found(matcher, text)
         assert renderer.marked(family, text) == expected
+        # Skor di lebar teks harus sama dengan jumlah bobotnya.
+        assert font_score(renderer, family, lines[i]) == matcher.score(lines[i])
         marks += len(expected)
         praised += sum(m.phrase.kind == SARCASM for m in matcher.find(text))
     # Tes tidak berarti kalau hampir tidak ada yang ditandai.

@@ -5,6 +5,7 @@ Pakai:
   python training/jury.py periksa    memeriksa jawaban dan menguji jurinya dengan jebakan dan frasa lama
   python training/jury.py terapkan frasa|pemicu|nama
                                      menulis nilai.csv dan mengisi status baris yang masih usulan
+  python training/jury.py bobot      mengisi bobot kosong di frasa lama yang pernah dinilai kedua juri
 
 Putaran pertama ada di data/mentah/juri/, berikutnya di data/mentah/juri-2/ dan seterusnya.
 Jawaban disimpan di jawaban/<vendor>_<model>/ di dalamnya, misalnya google_helium/01.txt.
@@ -294,7 +295,6 @@ def apply(listing, items, jury, threshold, folder=DATA):
     numbers = {i["teks"]: n for n, i in enumerate(items, 1)
                if (i["daftar"], i["asal"]) == (listing, PROPOSED)}
     path, verdict_path = folder / name, folder / "nilai.csv"
-    before = {p: p.read_bytes() for p in (path, verdict_path)}
     rows, known = read_rows(listing, folder), load_verdicts(verdict_path)
     done, result = {(r["daftar"], r["teks"], r["juri"]) for r in known}, Counter()
     for row in rows:
@@ -312,7 +312,39 @@ def apply(listing, items, jury, threshold, folder=DATA):
             row.update({"status": status, "penilai": JURY, kind_column: kind})
             if "bobot" in row:
                 row["bobot"] = weight
-    for target, fields, content in ((path, columns, rows), (verdict_path, VERDICT_COLUMNS, known)):
+    _save(folder, {path: (columns, rows), verdict_path: (VERDICT_COLUMNS, known)})
+    return result
+
+
+def fill_weights(rounds, folder=DATA):
+    """Mengisi bobot kosong di frasa `setuju` dari nilai juri sebagai frasa lama.
+
+    `rounds` berisi (butir, jawaban juri). Status, kelas, dan penilainya tidak berubah.
+    """
+    rows, known = read_rows("frasa", folder), load_verdicts(folder / "nilai.csv")
+    empty = {r["frasa"]: r for r in rows
+             if r["status"] == APPROVED and r["kelas"] != EXCEPT and not r["bobot"]}
+    filled = Counter()
+    for items, jury in rounds:
+        for number, item in enumerate(items, 1):
+            row = empty.get(item["teks"]) if (item["daftar"], item["asal"]) == ("frasa", OLD) else None
+            verdicts = {name: answers.get(number) for name, answers in jury.items()}
+            if row is None or not all(v and v["bobot"] for v in verdicts.values()):
+                continue
+            row["bobot"] = min(v["bobot"] for v in verdicts.values())
+            filled[row["bobot"]] += 1
+            known += [{"daftar": "frasa", "teks": item["teks"], "juri": name, **v}
+                      for name, v in verdicts.items()]
+            del empty[item["teks"]]
+    _save(folder, {folder / "phrases.csv": (PHRASE_COLUMNS, rows),
+                   folder / "nilai.csv": (VERDICT_COLUMNS, known)})
+    return filled, len(empty)
+
+
+def _save(folder, files):
+    """Menulis beberapa CSV sekaligus, atau tidak sama sekali kalau datanya jadi salah."""
+    before = {path: path.read_bytes() for path in files}
+    for target, (fields, content) in files.items():
         with open(target, "w", encoding="utf-8", newline="") as file:
             writer = csv.DictWriter(file, fields, lineterminator="\n")
             writer.writeheader()
@@ -323,12 +355,11 @@ def apply(listing, items, jury, threshold, folder=DATA):
         for target, content in before.items():
             target.write_bytes(content)
         raise
-    return result
 
 
 def main():
     command, *rest = sys.argv[1:] or [""]
-    if (command, len(rest)) not in (("paket", 0), ("periksa", 0), ("terapkan", 1)):
+    if (command, len(rest)) not in (("paket", 0), ("periksa", 0), ("bobot", 0), ("terapkan", 1)):
         raise SystemExit(__doc__)
     if command == "paket":
         return write_packs()
@@ -337,6 +368,12 @@ def main():
     rounds = load_rounds()
     if not rounds:
         raise SystemExit("Paket belum dibuat.")
+    if command == "bobot":
+        done = [(items, read_jury(items, folder / "jawaban")[0]) for folder, items in rounds
+                if answered(folder / "jawaban")]
+        filled, left = fill_weights(done)
+        print(f"Bobot terisi: {dict(filled)}. Masih kosong: {left}")
+        return
     for folder, items in rounds:
         print(f"== {folder.name}")
         if answered(folder / "jawaban"):

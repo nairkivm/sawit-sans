@@ -31,6 +31,8 @@ Kata pemicu adalah kata seperti "pemerintah", "menteri", dan "DPR". Pengaruhnya 
 
 Kata pemutus adalah nama negara lain atau sebutan seperti "negara tetangga". Pemicu di sisa kalimatnya tidak berlaku, jadi "Pemerintah Jepang tidak becus" tidak ditandai.
 
+Tiap frasa punya bobot 1 sampai 3. Makin tajam kritiknya, makin besar pohon sawitnya. Halaman demo menjumlahkan bobot per kalimat: 1 berarti Bibit, 2 sampai 3 Kebun, dan mulai 4 Ekspansi Lahan. Sebagian frasa belum dinilai bobotnya dan dianggap 2.
+
 Nama tokoh publik punya tiga perlakuan:
 
 | Jenis | Perlakuan |
@@ -48,7 +50,7 @@ Font tidak mengenal kata, hanya gambar huruf yang disebut *glyph*. Karena itu se
 | `a` | huruf biasa | belum ada apa-apa |
 | `a.gov` | sama seperti `a` | sudah ada kata pemicu di kalimat ini |
 | `a.end` | sama seperti `a` | huruf terakhir di sebuah kata |
-| `a.flag` | `a` dengan garis sawit merah | bagian dari frasa yang ditandai |
+| `a.flag` | `a` dengan garis sawit merah | bagian dari frasa yang ditandai. Ada tiga ukuran pohon |
 
 Spasi, angka, koma, dan tanda hubung juga punya kembaran `.gov` dan `.flag`. Dengan kembaran ini, font bisa "mengingat" sesuatu tanpa menjalankan program. Contohnya untuk "Pemerintah kota tidak becus.":
 
@@ -59,6 +61,8 @@ Spasi, angka, koma, dan tanda hubung juga punya kembaran `.gov` dan `.flag`. Den
 5. **Bersihkan.** Sisa `.gov` dan `.end` kembali ke huruf biasa.
 
 Yang diganti hanya gambarnya. Teks aslinya tetap sama, jadi hasil salin-tempel dan pencarian tidak terpengaruh. Lebar hurufnya juga sama, jadi tata letak tidak bergeser saat garis muncul.
+
+Skornya disimpan di fitur terpisah bernama `ss01`, yang mati secara bawaan. Kalau dinyalakan, setiap frasa melebar sesuai bobotnya. Demo menyalakannya di salinan teks tersembunyi, lalu mengukur selisih lebarnya.
 
 Warna merahnya memakai tabel warna font (COLR dan CPAL), sedangkan hurufnya tetap mengikuti warna teks. Di aplikasi yang tidak mendukung font berwarna, garisnya muncul dengan warna yang sama seperti teks.
 

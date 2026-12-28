@@ -3,8 +3,8 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 24,gak becus,umum,layanan,medsos,23,,manusia,setuju
 25,ga becus,umum,layanan,medsos,23,,manusia,setuju
 26,nggak becus,umum,layanan,medsos,23,,manusia,setuju
-27,unbecus,umum,layanan,medsos,23,,manusia,setuju
-28,omon omon,umum,komunikasi,medsos,,,manusia,setuju
+27,unbecus,umum,layanan,medsos,23,2,manusia,setuju
+28,omon omon,umum,komunikasi,medsos,,2,manusia,setuju
 29,omong kosong,umum,komunikasi,medsos,,,manusia,setuju
 30,asal bunyi,umum,komunikasi,medsos,,,manusia,setuju
 31,asbun,umum,komunikasi,medsos,30,,manusia,setuju
@@ -12,113 +12,113 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 33,bicara sembarangan,umum,komunikasi,medsos,,,manusia,setuju
 34,sekadar pencitraan,jelas,komunikasi,medsos,,,manusia,setuju
 35,janji muluk muluk,umum,komunikasi,medsos,,,manusia,setuju
-36,asal bapak senang,jelas,komunikasi,medsos,,,manusia,setuju
+36,asal bapak senang,jelas,komunikasi,medsos,,2,manusia,setuju
 37,tone deaf,umum,komunikasi,medsos,,,manusia,setuju
-38,tidak peka,umum,komunikasi,medsos,,,manusia,setuju
+38,tidak peka,umum,komunikasi,medsos,,1,manusia,setuju
 39,gak peka,umum,komunikasi,medsos,38,,manusia,setuju
-40,menye menye,umum,komunikasi,medsos,,,manusia,setuju
-41,pemerintah pembohong,jelas,komunikasi,medsos,,,manusia,setuju
+40,menye menye,umum,komunikasi,medsos,,1,manusia,setuju
+41,pemerintah pembohong,jelas,komunikasi,medsos,,3,manusia,setuju
 42,ngawur,umum,lainnya,medsos,,,manusia,setuju
-43,amburadul,umum,lainnya,medsos,,,manusia,setuju
+43,amburadul,umum,lainnya,medsos,,2,manusia,setuju
 44,salah urus,umum,lainnya,medsos,,,manusia,setuju
 45,arogan,umum,lainnya,medsos,,,manusia,setuju
 46,tidak punya malu,umum,lainnya,medsos,,,manusia,setuju
-47,gak tau malu,umum,lainnya,medsos,46,,manusia,setuju
+47,gak tau malu,umum,lainnya,medsos,46,2,manusia,setuju
 48,gila jabatan,umum,lainnya,medsos,,,manusia,setuju
 49,gila hormat,umum,lainnya,medsos,,,manusia,setuju
 50,kabinet gemuk,jelas,lainnya,medsos,,,manusia,setuju
 51,minim dampak,umum,lainnya,medsos,,,manusia,setuju
 52,apa gunanya ada pemerintah,jelas,lainnya,medsos,,,manusia,setuju
-53,tidak kompeten,umum,layanan,medsos,,,manusia,setuju
+53,tidak kompeten,umum,layanan,medsos,,2,manusia,setuju
 54,gak kompeten,umum,layanan,medsos,53,,manusia,setuju
 55,makan gaji buta,umum,layanan,medsos,,,manusia,setuju
 56,tutup mata,umum,layanan,medsos,,,manusia,setuju
 57,lamban,umum,bencana,medsos,,,manusia,setuju
-58,lambat penanganan,umum,bencana,medsos,,,manusia,setuju
-59,tebang pilih,umum,hukum,medsos,,,manusia,setuju
+58,lambat penanganan,umum,bencana,medsos,,1,manusia,setuju
+59,tebang pilih,umum,hukum,medsos,,2,manusia,setuju
 60,tajam ke bawah,jelas,hukum,medsos,,,manusia,setuju
-61,tumpul ke atas,jelas,hukum,medsos,,,manusia,setuju
+61,tumpul ke atas,jelas,hukum,medsos,,3,manusia,setuju
 62,merasa kebal hukum,umum,hukum,medsos,,,manusia,setuju
 63,bagi bagi jabatan,jelas,hukum,medsos,,,manusia,setuju
 64,mencekik,umum,ekonomi,medsos,,,manusia,setuju
 65,pajak mencekik,jelas,ekonomi,medsos,,,manusia,setuju
 66,pajak yang mencekik,jelas,ekonomi,medsos,65,,manusia,setuju
-67,pajak yg mencekik,jelas,ekonomi,medsos,65,,manusia,setuju
-68,memeras pajak rakyat,jelas,ekonomi,medsos,,,manusia,setuju
-69,ekonomi ancur,jelas,ekonomi,medsos,,,manusia,setuju
+67,pajak yg mencekik,jelas,ekonomi,medsos,65,2,manusia,setuju
+68,memeras pajak rakyat,jelas,ekonomi,medsos,,3,manusia,setuju
+69,ekonomi ancur,jelas,ekonomi,medsos,,2,manusia,setuju
 70,tidak boleh tebang pilih,kecuali,hukum,medsos,,,manusia,setuju
 71,bukan omon omon,kecuali,komunikasi,medsos,,,manusia,setuju
 72,tidak mencekik,kecuali,ekonomi,medsos,,,manusia,setuju
 73,goblok,umum,lainnya,medsos,,,manusia,setuju
 74,goblog,umum,lainnya,model,73,,manusia,setuju
-75,gblk,umum,lainnya,model,73,,manusia,setuju
+75,gblk,umum,lainnya,model,73,3,manusia,setuju
 76,guoblok,umum,lainnya,model,73,,manusia,setuju
-77,tolol,umum,lainnya,medsos,,,manusia,setuju
+77,tolol,umum,lainnya,medsos,,2,manusia,setuju
 78,bego,umum,lainnya,medsos,,,manusia,setuju
 79,begok,umum,lainnya,model,78,,manusia,setuju
 80,bodoh,umum,lainnya,medsos,,,manusia,setuju
 81,dungu,umum,lainnya,model,,,manusia,setuju
-82,idiot,umum,lainnya,model,,,manusia,setuju
+82,idiot,umum,lainnya,model,,3,manusia,setuju
 83,bebal,umum,lainnya,model,,,manusia,setuju
-84,bajingan,umum,lainnya,medsos,,,manusia,setuju
+84,bajingan,umum,lainnya,medsos,,3,manusia,setuju
 85,bajingan tengik,umum,lainnya,model,84,,manusia,setuju
 86,sialan,umum,lainnya,medsos,,,manusia,setuju
 87,bangsat,umum,lainnya,model,,,manusia,setuju
 88,bgst,umum,lainnya,model,87,,manusia,setuju
 89,bangsad,umum,lainnya,model,87,,manusia,setuju
-90,brengsek,umum,lainnya,model,,,manusia,setuju
+90,brengsek,umum,lainnya,model,,3,manusia,setuju
 91,berengsek,umum,lainnya,model,90,,manusia,setuju
-92,keparat,umum,lainnya,model,,,manusia,setuju
+92,keparat,umum,lainnya,model,,3,manusia,setuju
 93,kampret,umum,lainnya,model,,,manusia,setuju
 94,begundal,umum,lainnya,model,,,manusia,setuju
 95,anjing,umum,lainnya,medsos,,,manusia,tolak
 96,anjir,umum,lainnya,model,95,,manusia,setuju
-97,anjeng,umum,lainnya,model,95,,manusia,setuju
+97,anjeng,umum,lainnya,model,95,2,manusia,setuju
 98,anjg,umum,lainnya,model,95,,manusia,setuju
-99,anying,umum,lainnya,model,95,,manusia,setuju
-100,babi,umum,lainnya,model,,,manusia,setuju
+99,anying,umum,lainnya,model,95,2,manusia,setuju
+100,babi,umum,lainnya,model,,2,manusia,setuju
 101,asu,umum,lainnya,model,,,manusia,tolak
-102,tai,umum,lainnya,medsos,,,manusia,setuju
+102,tai,umum,lainnya,medsos,,3,manusia,setuju
 103,taik,umum,lainnya,model,102,,manusia,setuju
-104,taek,umum,lainnya,model,102,,manusia,setuju
+104,taek,umum,lainnya,model,102,3,manusia,setuju
 105,jancok,umum,lainnya,model,,,manusia,setuju
-106,jancuk,umum,lainnya,model,105,,manusia,setuju
-107,pantek,umum,lainnya,model,,,manusia,setuju
+106,jancuk,umum,lainnya,model,105,2,manusia,setuju
+107,pantek,umum,lainnya,model,,3,manusia,setuju
 108,kimak,umum,lainnya,model,,,manusia,setuju
 109,kontol,umum,lainnya,model,,,manusia,setuju
 110,kntl,umum,lainnya,model,109,,manusia,setuju
-111,memek,umum,lainnya,model,,,manusia,setuju
-112,ngentot,umum,lainnya,model,,,manusia,setuju
+111,memek,umum,lainnya,model,,3,manusia,setuju
+112,ngentot,umum,lainnya,model,,1,manusia,setuju
 113,ngentod,umum,lainnya,model,112,,manusia,setuju
-114,ndasmu,umum,lainnya,medsos,,,manusia,setuju
+114,ndasmu,umum,lainnya,medsos,,2,manusia,setuju
 115,matamu,umum,lainnya,model,,,manusia,setuju
 116,bacot,umum,lainnya,model,,,manusia,tolak
-117,banyak bacot,umum,lainnya,model,116,,manusia,setuju
+117,banyak bacot,umum,lainnya,model,116,2,manusia,setuju
 118,songong,umum,lainnya,medsos,,,manusia,setuju
 119,badut,umum,lainnya,model,,,manusia,setuju
-120,pembohong,umum,lainnya,medsos,,,manusia,setuju
+120,pembohong,umum,lainnya,medsos,,3,manusia,setuju
 121,tukang bohong,umum,lainnya,model,120,,manusia,setuju
 122,pendusta,umum,lainnya,medsos,,,manusia,setuju
 123,penipu,umum,lainnya,model,,,manusia,setuju
 124,tukang tipu,umum,lainnya,model,123,,manusia,setuju
-125,penjilat,umum,lainnya,model,,,manusia,setuju
-126,munafik,umum,lainnya,model,,,manusia,setuju
+125,penjilat,umum,lainnya,model,,2,manusia,setuju
+126,munafik,umum,lainnya,model,,2,manusia,setuju
 127,hipokrit,umum,lainnya,model,126,,manusia,setuju
 128,rakus,umum,lainnya,medsos,,,manusia,setuju
-129,serakah,umum,lainnya,medsos,,,manusia,setuju
+129,serakah,umum,lainnya,medsos,,2,manusia,setuju
 130,muka tembok,umum,lainnya,model,,,manusia,setuju
 131,muka dua,umum,lainnya,model,,,manusia,setuju
 132,bermuka dua,umum,lainnya,model,131,,manusia,setuju
 133,otak udang,umum,lainnya,model,,,manusia,setuju
 134,otak kosong,umum,lainnya,model,,,manusia,setuju
-135,tidak punya otak,umum,lainnya,model,,,manusia,setuju
-136,gak punya otak,umum,lainnya,model,135,,manusia,setuju
+135,tidak punya otak,umum,lainnya,model,,3,manusia,setuju
+136,gak punya otak,umum,lainnya,model,135,3,manusia,setuju
 137,gak ada otak,umum,lainnya,model,135,,manusia,setuju
 138,plonga plongo,umum,lainnya,model,,,manusia,setuju
 139,tikus berdasi,jelas,lainnya,model,,,manusia,setuju
 140,maling uang rakyat,jelas,lainnya,model,,,manusia,setuju
-141,pengkhianat rakyat,jelas,lainnya,model,,,manusia,setuju
-142,boneka oligarki,jelas,lainnya,model,,,manusia,setuju
+141,pengkhianat rakyat,jelas,lainnya,model,,3,manusia,setuju
+142,boneka oligarki,jelas,lainnya,model,,3,manusia,setuju
 143,kacung oligarki,jelas,lainnya,model,,,manusia,setuju
 144,anjing liar,kecuali,lainnya,model,,,manusia,setuju
 145,anjing pelacak,kecuali,lainnya,model,,,manusia,setuju
@@ -128,14 +128,14 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 149,peternak babi,kecuali,lainnya,model,,,manusia,setuju
 150,tidak bodoh,kecuali,lainnya,model,,,manusia,setuju
 151,bukan pembohong,kecuali,lainnya,model,,,manusia,setuju
-152,cuma pencitraan,jelas,komunikasi,manual,,,manusia,setuju
+152,cuma pencitraan,jelas,komunikasi,manual,,2,manusia,setuju
 153,janji palsu,jelas,komunikasi,manual,,,manusia,setuju
 154,omong doang,jelas,komunikasi,manual,,,manusia,tolak
 155,pajak naik terus,jelas,ekonomi,manual,,,manusia,setuju
-156,lambat,umum,layanan,manual,,,manusia,setuju
+156,lambat,umum,layanan,manual,,1,manusia,setuju
 157,gagal total,umum,lainnya,manual,,,manusia,setuju
 158,tidak lambat,kecuali,layanan,manual,,,manusia,setuju
-159,hidup enak dari pajak,jelas,ekonomi,model,,,manusia,setuju
+159,hidup enak dari pajak,jelas,ekonomi,model,,3,manusia,setuju
 160,rakyat dipajaki,jelas,ekonomi,model,,,manusia,setuju
 161,uang rakyat dihamburkan,jelas,ekonomi,model,,,manusia,setuju
 162,rakyat belakangan,jelas,ekonomi,model,,,manusia,setuju
@@ -152,7 +152,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 173,biar anggaran habis,jelas,infrastruktur,model,,,manusia,setuju
 174,pengawasnya merem,jelas,infrastruktur,model,,,manusia,setuju
 175,doyan peresmian,jelas,infrastruktur,model,,,manusia,setuju
-176,pembangunan nggak merata,jelas,infrastruktur,model,,,manusia,setuju
+176,pembangunan nggak merata,jelas,infrastruktur,model,,2,manusia,setuju
 177,hukum bisa dibeli,jelas,hukum,model,,,manusia,setuju
 178,korupsi berjamaah,jelas,hukum,model,,,manusia,setuju
 179,melanggengkan kekuasaan,jelas,hukum,model,,,manusia,setuju
@@ -161,34 +161,34 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 182,tanpa dengar suara rakyat,jelas,hukum,model,,,manusia,setuju
 183,dikebut tengah malam,jelas,hukum,model,,,manusia,setuju
 184,mental korup,jelas,hukum,model,,,manusia,setuju
-185,nyalahin rakyat,jelas,komunikasi,model,,,manusia,setuju
+185,nyalahin rakyat,jelas,komunikasi,model,,2,manusia,setuju
 186,kritik itu hoaks,jelas,komunikasi,model,,,manusia,setuju
-187,melukai hati rakyat,jelas,komunikasi,model,,,manusia,setuju
+187,melukai hati rakyat,jelas,komunikasi,model,,2,manusia,setuju
 188,salah pendahulu,jelas,komunikasi,model,,,manusia,setuju
 189,rakyat yang mana,jelas,komunikasi,model,,,manusia,setuju
 190,rakyat dianggap bodoh,jelas,komunikasi,model,,,manusia,setuju
 191,wakil siapa sih,jelas,lainnya,model,,,manusia,setuju
 192,cuma datang lima tahun sekali,jelas,lainnya,model,,,manusia,setuju
-193,rakyat cuma dianggap angka,jelas,lainnya,model,,,manusia,setuju
-194,negara hadir cuma di baliho,jelas,lainnya,model,,,manusia,setuju
+193,rakyat cuma dianggap angka,jelas,lainnya,model,,3,manusia,setuju
+194,negara hadir cuma di baliho,jelas,lainnya,model,,3,manusia,setuju
 195,pejabat titipan,jelas,lainnya,model,,,manusia,setuju
-196,berkedok dinas,jelas,lainnya,model,,,manusia,setuju
-197,birokrasinya berbelit,jelas,layanan,model,,,manusia,setuju
+196,berkedok dinas,jelas,lainnya,model,,2,manusia,setuju
+197,birokrasinya berbelit,jelas,layanan,model,,2,manusia,setuju
 198,salah sasaran,umum,ekonomi,model,,,manusia,tolak
-199,foya foya,umum,ekonomi,model,,,manusia,setuju
+199,foya foya,umum,ekonomi,model,,2,manusia,setuju
 200,dipersulit,umum,ekonomi,model,,,manusia,setuju
-201,memeras,umum,ekonomi,model,,,manusia,setuju
-202,diperas,umum,ekonomi,model,,,manusia,setuju
-203,asal pangkas,umum,ekonomi,model,,,manusia,setuju
-204,setengah matang,umum,ekonomi,model,,,manusia,setuju
+201,memeras,umum,ekonomi,model,,2,manusia,setuju
+202,diperas,umum,ekonomi,model,,2,manusia,setuju
+203,asal pangkas,umum,ekonomi,model,,2,manusia,setuju
+204,setengah matang,umum,ekonomi,model,,1,manusia,setuju
 205,kelinci percobaan,umum,ekonomi,model,,,manusia,setuju
-206,jauh panggang dari api,umum,ekonomi,model,,,manusia,setuju
+206,jauh panggang dari api,umum,ekonomi,model,,2,manusia,setuju
 207,nambah utang,umum,ekonomi,model,,,manusia,setuju
 208,bikin susah,umum,ekonomi,model,,,manusia,setuju
 209,gila gilaan,umum,ekonomi,model,,,manusia,setuju
 210,selangit,umum,ekonomi,model,,,manusia,setuju
 211,gigit jari,umum,ekonomi,model,,,manusia,setuju
-212,disuruh hemat,umum,ekonomi,model,,,manusia,setuju
+212,disuruh hemat,umum,ekonomi,model,,1,manusia,setuju
 213,kantong pribadi,umum,ekonomi,model,,,manusia,setuju
 214,cuma bisa bilang,umum,ekonomi,model,,,manusia,setuju
 215,malah jalan jalan,umum,ekonomi,model,,,manusia,setuju
@@ -200,17 +200,17 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 221,ngasal,umum,infrastruktur,model,,,manusia,setuju
 222,kejar tayang,umum,infrastruktur,model,,,manusia,setuju
 223,tambal sulam,umum,infrastruktur,model,,,manusia,setuju
-224,terbengkalai,umum,infrastruktur,model,,,manusia,setuju
+224,terbengkalai,umum,infrastruktur,model,,1,manusia,setuju
 225,semrawut,umum,infrastruktur,model,,,manusia,setuju
 226,setipis kerupuk,umum,infrastruktur,model,,,manusia,setuju
 227,kayak kubangan,umum,infrastruktur,model,,,manusia,setuju
 228,mercusuar,umum,infrastruktur,model,,,manusia,tolak
-229,saling lempar,umum,infrastruktur,model,,,manusia,setuju
+229,saling lempar,umum,infrastruktur,model,,1,manusia,setuju
 230,lempar tanggung jawab,umum,infrastruktur,model,,,manusia,setuju
 231,saling tunjuk,umum,infrastruktur,model,,,manusia,setuju
 232,perencanaan macam apa,umum,infrastruktur,model,,,manusia,setuju
 233,macam apa ini,umum,infrastruktur,model,,,manusia,setuju
-234,siapa yang ngecek,umum,infrastruktur,model,,,manusia,setuju
+234,siapa yang ngecek,umum,infrastruktur,model,,1,manusia,setuju
 235,mikir belakangan,umum,infrastruktur,model,,,manusia,setuju
 236,kualitas belakangan,umum,infrastruktur,model,,,manusia,setuju
 237,abal abal,umum,infrastruktur,model,,,manusia,setuju
@@ -219,32 +219,32 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 240,main proyek,umum,infrastruktur,model,,,manusia,setuju
 241,ada main,umum,infrastruktur,model,,,manusia,setuju
 242,jalan di tempat,umum,infrastruktur,model,,,manusia,setuju
-243,dibiarkan hancur,umum,infrastruktur,model,,,manusia,setuju
-244,lelet,umum,layanan,model,,,manusia,setuju
+243,dibiarkan hancur,umum,infrastruktur,model,,2,manusia,setuju
+244,lelet,umum,layanan,model,,1,manusia,setuju
 245,lemot,umum,layanan,model,,,manusia,setuju
 246,dipingpong,umum,layanan,model,,,manusia,setuju
 247,berbelit,umum,layanan,model,,,manusia,setuju
-248,keteteran,umum,layanan,model,,,manusia,setuju
+248,keteteran,umum,layanan,model,,1,manusia,setuju
 249,jutek,umum,layanan,model,,,manusia,setuju
 250,semaunya,umum,layanan,model,,,manusia,setuju
 251,seenaknya,umum,layanan,model,,,manusia,tolak
 252,setengah hati,umum,layanan,model,,,manusia,setuju
 253,nunggu viral,umum,layanan,model,,,manusia,setuju
-254,telat terus,umum,layanan,model,,,manusia,setuju
+254,telat terus,umum,layanan,model,,1,manusia,setuju
 255,dicuekin,umum,layanan,model,,,manusia,setuju
 256,sengaja biar,umum,layanan,model,,,manusia,setuju
-257,uang rokok,umum,layanan,model,,,manusia,setuju
+257,uang rokok,umum,layanan,model,,1,manusia,setuju
 258,bikin emosi,umum,layanan,model,,,manusia,setuju
 259,ngaco,umum,layanan,model,,,manusia,setuju
 260,payah,umum,layanan,model,,,manusia,setuju
 261,kacau,umum,layanan,model,,,manusia,tolak
-262,kacau balau,umum,layanan,model,,,manusia,setuju
+262,kacau balau,umum,layanan,model,,2,manusia,setuju
 263,berantakan,umum,layanan,model,,,manusia,setuju
 264,bobrok,umum,layanan,model,,,manusia,setuju
-265,memprihatinkan,umum,layanan,model,,,manusia,setuju
+265,memprihatinkan,umum,layanan,model,,1,manusia,setuju
 266,lepas tangan,umum,layanan,model,,,manusia,setuju
 267,antikritik,umum,hukum,model,,,manusia,setuju
-268,anti kritik,umum,hukum,model,,,manusia,setuju
+268,anti kritik,umum,hukum,model,,2,manusia,setuju
 269,represif,umum,hukum,model,,,manusia,setuju
 270,macan ompong,umum,hukum,model,,,manusia,setuju
 271,kebal hukum,umum,hukum,model,,,manusia,setuju
@@ -252,17 +252,17 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 273,membungkam,umum,hukum,model,,,manusia,setuju
 274,dikriminalisasi,umum,hukum,model,,,manusia,setuju
 275,ditutup tutupi,umum,hukum,model,,,manusia,setuju
-276,tutup telinga,umum,hukum,model,,,manusia,setuju
+276,tutup telinga,umum,hukum,model,,2,manusia,setuju
 277,tutup kuping,umum,hukum,model,,,manusia,setuju
-278,sandiwara,umum,hukum,model,,,manusia,setuju
+278,sandiwara,umum,hukum,model,,2,manusia,setuju
 279,bagi bagi jatah,umum,hukum,model,,,manusia,setuju
 280,penuh titipan,umum,hukum,model,,,manusia,setuju
 281,penuh lobi lobi,umum,hukum,model,,,manusia,setuju
-282,zalim,umum,hukum,model,,,manusia,setuju
+282,zalim,umum,hukum,model,,3,manusia,setuju
 283,semena mena,umum,hukum,model,,,manusia,setuju
 284,sesuai selera,umum,hukum,model,,,manusia,setuju
 285,kurang ajar,umum,hukum,model,,,manusia,setuju
-286,memalukan,umum,hukum,model,,,manusia,setuju
+286,memalukan,umum,hukum,model,,2,manusia,setuju
 287,dianggap angin lalu,umum,hukum,model,,,manusia,setuju
 288,baru gerak,umum,bencana,model,,,manusia,setuju
 289,baru ditengok,umum,bencana,model,,,manusia,setuju
@@ -273,83 +273,83 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 294,muak,umum,bencana,model,,,manusia,setuju
 295,dianggap sepele,umum,bencana,model,,,manusia,setuju
 296,abai,umum,bencana,model,,,manusia,setuju
-297,meremehkan,umum,bencana,model,,,manusia,setuju
+297,meremehkan,umum,bencana,model,,1,manusia,setuju
 298,telat sadar,umum,bencana,model,,,manusia,setuju
 299,cuma buat foto,umum,bencana,model,,,manusia,setuju
 300,cuma buat difoto,umum,bencana,model,,,manusia,setuju
 301,panggung politik,umum,bencana,model,,,manusia,setuju
 302,santai aja,umum,bencana,model,,,manusia,setuju
 303,merem,umum,bencana,model,,,manusia,setuju
-304,malah sibuk,umum,bencana,model,,,manusia,setuju
+304,malah sibuk,umum,bencana,model,,1,manusia,setuju
 305,pencitraan,umum,komunikasi,model,,,manusia,setuju
-306,cuma wacana,umum,komunikasi,model,,,manusia,setuju
+306,cuma wacana,umum,komunikasi,model,,1,manusia,setuju
 307,masih wacana,umum,komunikasi,model,,,manusia,setuju
 308,cuma formalitas,umum,komunikasi,model,,,manusia,setuju
 309,cuma basa basi,umum,komunikasi,model,,,manusia,setuju
 310,cuma jargon,umum,komunikasi,model,,,manusia,setuju
 311,cuma pajangan,umum,komunikasi,model,,,manusia,setuju
 312,jadi pajangan,umum,komunikasi,model,,,manusia,setuju
-313,cuma janji,umum,komunikasi,model,,,manusia,setuju
-314,tinggal janji,umum,komunikasi,model,,,manusia,setuju
+313,cuma janji,umum,komunikasi,model,,2,manusia,setuju
+314,tinggal janji,umum,komunikasi,model,,2,manusia,setuju
 315,janji manis,umum,komunikasi,model,,,manusia,setuju
 316,gimik,umum,komunikasi,model,,,manusia,setuju
 317,ngeles,umum,komunikasi,model,,,manusia,setuju
 318,plin plan,umum,komunikasi,model,,,manusia,setuju
 319,bikin gaduh,umum,komunikasi,model,,,manusia,setuju
 320,blunder,umum,komunikasi,model,,,manusia,setuju
-321,muter muter,umum,komunikasi,model,,,manusia,setuju
+321,muter muter,umum,komunikasi,model,,1,manusia,setuju
 322,bertele tele,umum,komunikasi,model,,,manusia,setuju
 323,kekanak kanakan,umum,komunikasi,model,,,manusia,setuju
 324,sok tahu,umum,komunikasi,model,,,manusia,setuju
-325,sok bijak,umum,komunikasi,model,,,manusia,setuju
-326,malah bercanda,umum,komunikasi,model,,,manusia,setuju
+325,sok bijak,umum,komunikasi,model,,2,manusia,setuju
+326,malah bercanda,umum,komunikasi,model,,1,manusia,setuju
 327,malah curhat,umum,komunikasi,model,,,manusia,setuju
 328,buzzer,umum,komunikasi,model,,,manusia,tolak
 329,sibuk ngonten,umum,komunikasi,model,,,manusia,setuju
-330,klarifikasi terus,umum,komunikasi,model,,,manusia,setuju
-331,hasilnya nol,umum,komunikasi,model,,,manusia,setuju
+330,klarifikasi terus,umum,komunikasi,model,,1,manusia,setuju
+331,hasilnya nol,umum,komunikasi,model,,2,manusia,setuju
 332,nol besar,umum,komunikasi,model,,,manusia,setuju
 333,amnesia,umum,komunikasi,model,,,manusia,setuju
 334,pura pura,umum,komunikasi,model,,,manusia,setuju
 335,pura pura nggak tahu,umum,komunikasi,model,,,manusia,setuju
 336,cuma jago,umum,lainnya,model,,,manusia,setuju
 337,kerjanya kapan,umum,lainnya,model,,,manusia,setuju
-338,ngapain aja,umum,lainnya,model,,,manusia,setuju
+338,ngapain aja,umum,lainnya,model,,1,manusia,setuju
 339,minta dilayani,umum,lainnya,model,,,manusia,setuju
 340,cari muka,umum,lainnya,model,,,manusia,setuju
-341,masa bodoh,umum,lainnya,model,,,manusia,setuju
+341,masa bodoh,umum,lainnya,model,,1,manusia,setuju
 342,konyol,umum,lainnya,model,,,manusia,setuju
 343,bikin malu,umum,lainnya,model,,,manusia,setuju
 344,jadi bahan meme,umum,lainnya,model,,,manusia,setuju
 345,nggak masuk akal,umum,ekonomi,model,,,manusia,setuju
-346,gak masuk akal,umum,ekonomi,model,345,,manusia,setuju
-347,tidak masuk akal,umum,ekonomi,model,345,,manusia,setuju
+346,gak masuk akal,umum,ekonomi,model,345,1,manusia,setuju
+347,tidak masuk akal,umum,ekonomi,model,345,1,manusia,setuju
 348,nggak transparan,umum,ekonomi,model,,,manusia,setuju
-349,gak transparan,umum,ekonomi,model,348,,manusia,setuju
-350,tidak transparan,umum,ekonomi,model,348,,manusia,setuju
+349,gak transparan,umum,ekonomi,model,348,2,manusia,setuju
+350,tidak transparan,umum,ekonomi,model,348,2,manusia,setuju
 351,nggak tepat sasaran,umum,ekonomi,model,,,manusia,setuju
 352,gak tepat sasaran,umum,ekonomi,model,351,,manusia,setuju
 353,tidak tepat sasaran,umum,ekonomi,model,351,,manusia,setuju
-354,nggak ada gunanya,umum,infrastruktur,model,,,manusia,setuju
+354,nggak ada gunanya,umum,infrastruktur,model,,2,manusia,setuju
 355,gak ada gunanya,umum,infrastruktur,model,354,,manusia,setuju
 356,tidak ada gunanya,umum,infrastruktur,model,354,,manusia,setuju
 357,nggak manusiawi,umum,layanan,model,,,manusia,setuju
 358,gak manusiawi,umum,layanan,model,357,,manusia,setuju
 359,tidak manusiawi,umum,layanan,model,357,,manusia,setuju
 360,nggak peduli,umum,layanan,model,,,manusia,setuju
-361,gak peduli,umum,layanan,model,360,,manusia,setuju
+361,gak peduli,umum,layanan,model,360,2,manusia,setuju
 362,tidak peduli,umum,layanan,model,360,,manusia,setuju
 363,nggak adil,umum,hukum,model,,,manusia,setuju
-364,gak adil,umum,hukum,model,363,,manusia,setuju
-365,tidak adil,umum,hukum,model,363,,manusia,setuju
-366,nggak jujur,umum,hukum,model,,,manusia,setuju
+364,gak adil,umum,hukum,model,363,1,manusia,setuju
+365,tidak adil,umum,hukum,model,363,2,manusia,setuju
+366,nggak jujur,umum,hukum,model,,2,manusia,setuju
 367,gak jujur,umum,hukum,model,366,,manusia,setuju
 368,tidak jujur,umum,hukum,model,366,,manusia,setuju
 369,nggak mau tanggung jawab,umum,hukum,model,,,manusia,setuju
 370,gak mau tanggung jawab,umum,hukum,model,369,,manusia,setuju
-371,tidak mau tanggung jawab,umum,hukum,model,369,,manusia,setuju
+371,tidak mau tanggung jawab,umum,hukum,model,369,2,manusia,setuju
 372,nggak pernah belajar,umum,bencana,model,,,manusia,setuju
-373,gak pernah belajar,umum,bencana,model,372,,manusia,setuju
+373,gak pernah belajar,umum,bencana,model,372,2,manusia,setuju
 374,tidak pernah belajar,umum,bencana,model,372,,manusia,setuju
 375,nggak punya hati,umum,bencana,model,,,manusia,setuju
 376,gak punya hati,umum,bencana,model,375,,manusia,setuju
@@ -358,21 +358,21 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 379,gak punya empati,umum,bencana,model,378,,manusia,setuju
 380,tidak punya empati,umum,bencana,model,378,,manusia,setuju
 381,nggak ada empati,umum,bencana,model,,,manusia,setuju
-382,gak ada empati,umum,bencana,model,381,,manusia,setuju
+382,gak ada empati,umum,bencana,model,381,2,manusia,setuju
 383,tidak ada empati,umum,bencana,model,381,,manusia,setuju
 384,nggak nyambung,umum,komunikasi,model,,,manusia,setuju
 385,gak nyambung,umum,komunikasi,model,384,,manusia,setuju
-386,tidak nyambung,umum,komunikasi,model,384,,manusia,setuju
-387,nggak konsisten,umum,komunikasi,model,,,manusia,setuju
-388,gak konsisten,umum,komunikasi,model,387,,manusia,setuju
+386,tidak nyambung,umum,komunikasi,model,384,1,manusia,setuju
+387,nggak konsisten,umum,komunikasi,model,,2,manusia,setuju
+388,gak konsisten,umum,komunikasi,model,387,2,manusia,setuju
 389,tidak konsisten,umum,komunikasi,model,387,,manusia,setuju
-390,nggak jelas,umum,komunikasi,model,,,manusia,setuju
+390,nggak jelas,umum,komunikasi,model,,1,manusia,setuju
 391,gak jelas,umum,komunikasi,model,390,,manusia,setuju
 392,tidak jelas,umum,komunikasi,model,390,,manusia,setuju
 393,nggak peka,umum,komunikasi,model,38,,manusia,setuju
 394,nggak kompeten,umum,lainnya,model,53,,manusia,setuju
-395,nggak punya malu,umum,lainnya,model,46,,manusia,setuju
-396,nggak tahu malu,umum,lainnya,model,46,,manusia,setuju
+395,nggak punya malu,umum,lainnya,model,46,2,manusia,setuju
+396,nggak tahu malu,umum,lainnya,model,46,2,manusia,setuju
 397,gak punya malu,umum,lainnya,model,46,,manusia,setuju
 398,tidak tahu malu,umum,lainnya,model,46,,manusia,setuju
 399,nggak punya otak,umum,lainnya,model,135,,manusia,setuju
@@ -397,14 +397,14 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 418,bukan pencitraan,kecuali,komunikasi,model,,,manusia,setuju
 419,tanpa pencitraan,kecuali,komunikasi,model,,,manusia,setuju
 420,bukan cuma janji,kecuali,komunikasi,model,,,manusia,setuju
-421,pasal karet,umum,hukum,model,,,manusia,setuju
-422,uang pelicin,umum,hukum,model,,,manusia,setuju
+421,pasal karet,umum,hukum,model,,2,manusia,setuju
+422,uang pelicin,umum,hukum,model,,2,manusia,setuju
 423,ngga becus,umum,layanan,model,23,,manusia,setuju
 424,kagak becus,umum,layanan,model,23,,manusia,setuju
 425,tak becus,umum,layanan,model,23,,manusia,setuju
 426,ga jelas,umum,komunikasi,model,390,,manusia,setuju
-427,ngga jelas,umum,komunikasi,model,390,,manusia,setuju
-428,kagak jelas,umum,komunikasi,model,390,,manusia,setuju
+427,ngga jelas,umum,komunikasi,model,390,1,manusia,setuju
+428,kagak jelas,umum,komunikasi,model,390,1,manusia,setuju
 429,ga peduli,umum,lainnya,model,360,,manusia,setuju
 430,ngga peduli,umum,lainnya,model,360,,manusia,setuju
 431,tak peduli,umum,lainnya,model,360,,manusia,setuju
@@ -425,21 +425,21 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 446,bobroknya,umum,lainnya,model,264,,manusia,setuju
 447,lambatnya,umum,layanan,model,156,,manusia,setuju
 448,ekonomi hancur,jelas,ekonomi,model,69,,manusia,setuju
-449,pajak naik mulu,jelas,ekonomi,model,155,,manusia,setuju
+449,pajak naik mulu,jelas,ekonomi,model,155,2,manusia,setuju
 450,pajak dinaikin terus,jelas,ekonomi,model,155,,manusia,setuju
 451,garong uang rakyat,jelas,ekonomi,model,140,,manusia,setuju
-452,rampok uang rakyat,jelas,ekonomi,model,140,,manusia,setuju
-453,merampok uang rakyat,jelas,ekonomi,model,140,,manusia,setuju
+452,rampok uang rakyat,jelas,ekonomi,model,140,3,manusia,setuju
+453,merampok uang rakyat,jelas,ekonomi,model,140,3,manusia,setuju
 454,makan uang rakyat,jelas,ekonomi,model,140,,manusia,setuju
 455,kabinet gendut,jelas,lainnya,model,50,,manusia,setuju
 456,bagi bagi kursi,jelas,lainnya,model,63,,manusia,setuju
 457,nggak guna,umum,layanan,model,,,manusia,setuju
 458,gak guna,umum,layanan,model,457,,manusia,setuju
-459,ga guna,umum,layanan,model,457,,manusia,setuju
-460,nggak berguna,umum,layanan,model,457,,manusia,setuju
-461,tidak berguna,umum,layanan,model,457,,manusia,setuju
+459,ga guna,umum,layanan,model,457,2,manusia,setuju
+460,nggak berguna,umum,layanan,model,457,2,manusia,setuju
+461,tidak berguna,umum,layanan,model,457,2,manusia,setuju
 462,nggak serius,umum,layanan,model,,,manusia,setuju
-463,gak serius,umum,layanan,model,462,,manusia,setuju
+463,gak serius,umum,layanan,model,462,1,manusia,setuju
 464,ga serius,umum,layanan,model,462,,manusia,setuju
 465,tidak serius,umum,layanan,model,462,,manusia,setuju
 466,nggak beres,umum,layanan,model,,,manusia,setuju
@@ -451,7 +451,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 472,gak amanah,umum,hukum,model,471,,manusia,setuju
 473,ga amanah,umum,hukum,model,471,,manusia,setuju
 474,nggak tegas,umum,hukum,model,,,manusia,setuju
-475,gak tegas,umum,hukum,model,474,,manusia,setuju
+475,gak tegas,umum,hukum,model,474,1,manusia,setuju
 476,nggak tahu diri,umum,lainnya,model,,,manusia,setuju
 477,gak tau diri,umum,lainnya,model,476,,manusia,setuju
 478,ga tau diri,umum,lainnya,model,476,,manusia,setuju
@@ -460,85 +460,85 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 481,gak mau dengar,umum,komunikasi,model,480,,manusia,setuju
 482,tidak mau dengar,umum,komunikasi,model,480,,manusia,setuju
 483,nggak mikir,umum,lainnya,model,,,manusia,setuju
-484,gak mikir,umum,lainnya,model,483,,manusia,setuju
+484,gak mikir,umum,lainnya,model,483,1,manusia,setuju
 485,ga mikir,umum,lainnya,model,483,,manusia,setuju
-486,nggak digubris,umum,layanan,model,,,manusia,setuju
+486,nggak digubris,umum,layanan,model,,1,manusia,setuju
 487,gak digubris,umum,layanan,model,486,,manusia,setuju
 488,telat mulu,umum,layanan,model,,,manusia,setuju
-489,telat banget,umum,layanan,model,488,,manusia,setuju
+489,telat banget,umum,layanan,model,488,1,manusia,setuju
 490,disuruh bolak balik,umum,layanan,model,,,manusia,setuju
 491,ribet,umum,layanan,model,,,manusia,setuju
 492,dibikin ribet,umum,layanan,model,491,,manusia,setuju
-493,kecolongan,umum,bencana,model,,,manusia,setuju
+493,kecolongan,umum,bencana,model,,1,manusia,setuju
 494,kelabakan,umum,bencana,model,,,manusia,setuju
 495,viral dulu baru,umum,bencana,model,,,manusia,setuju
-496,harus viral dulu,umum,bencana,model,495,,manusia,setuju
+496,harus viral dulu,umum,bencana,model,495,2,manusia,setuju
 497,mati rasa,umum,bencana,model,,,manusia,setuju
 498,nirempati,umum,bencana,model,,,manusia,setuju
 499,minim empati,umum,bencana,model,498,,manusia,setuju
 500,morat marit,umum,infrastruktur,model,,,manusia,setuju
 501,ancur ancuran,umum,infrastruktur,model,,,manusia,setuju
 502,gagal mulu,umum,infrastruktur,model,,,manusia,setuju
-503,main gusur,umum,hukum,model,,,manusia,setuju
-504,seenak jidat,umum,hukum,model,,,manusia,setuju
-505,seenak udel,umum,hukum,model,504,,manusia,setuju
+503,main gusur,umum,hukum,model,,2,manusia,setuju
+504,seenak jidat,umum,hukum,model,,2,manusia,setuju
+505,seenak udel,umum,hukum,model,504,2,manusia,setuju
 506,semau gue,umum,hukum,model,,,manusia,setuju
 507,sakarepe dewe,umum,hukum,model,,,manusia,setuju
 508,ngutang terus,umum,ekonomi,model,,,manusia,setuju
 509,ngutang mulu,umum,ekonomi,model,508,,manusia,setuju
-510,ngabisin anggaran,umum,ekonomi,model,,,manusia,setuju
+510,ngabisin anggaran,umum,ekonomi,model,,2,manusia,setuju
 511,habisin anggaran,umum,ekonomi,model,510,,manusia,setuju
-512,buang buang anggaran,umum,ekonomi,model,,,manusia,setuju
-513,buang buang duit,umum,ekonomi,model,512,,manusia,setuju
+512,buang buang anggaran,umum,ekonomi,model,,2,manusia,setuju
+513,buang buang duit,umum,ekonomi,model,512,2,manusia,setuju
 514,jadi bancakan,umum,ekonomi,model,,,manusia,setuju
 515,bikin sengsara,umum,ekonomi,model,,,manusia,setuju
-516,omdo,umum,komunikasi,model,,,manusia,setuju
+516,omdo,umum,komunikasi,model,,2,manusia,setuju
 517,ngomong doang,umum,komunikasi,model,516,,manusia,setuju
 518,cuma ngomong,umum,komunikasi,model,516,,manusia,setuju
 519,janji doang,umum,komunikasi,model,,,manusia,setuju
-520,janji mulu,umum,komunikasi,model,519,,manusia,setuju
+520,janji mulu,umum,komunikasi,model,519,2,manusia,setuju
 521,janji kosong,umum,komunikasi,model,519,,manusia,setuju
 522,obral janji,umum,komunikasi,model,,,manusia,setuju
 523,lupa janji,umum,komunikasi,model,,,manusia,setuju
 524,cuma bisa prihatin,umum,komunikasi,model,,,manusia,setuju
-525,prihatin doang,umum,komunikasi,model,524,,manusia,setuju
+525,prihatin doang,umum,komunikasi,model,524,2,manusia,setuju
 526,cuma mengimbau,umum,komunikasi,model,,,manusia,setuju
 527,cuma bisa mengimbau,umum,komunikasi,model,526,,manusia,setuju
 528,alergi kritik,umum,komunikasi,model,,,manusia,setuju
 529,takut dikritik,umum,komunikasi,model,528,,manusia,setuju
 530,baper dikritik,umum,komunikasi,model,528,,manusia,setuju
-531,akal akalan,umum,komunikasi,model,,,manusia,setuju
-532,cari panggung,umum,komunikasi,model,,,manusia,setuju
+531,akal akalan,umum,komunikasi,model,,2,manusia,setuju
+532,cari panggung,umum,komunikasi,model,,2,manusia,setuju
 533,cari aman,umum,komunikasi,model,,,manusia,setuju
 534,cari kambing hitam,umum,komunikasi,model,,,manusia,setuju
 535,buang badan,umum,komunikasi,model,,,manusia,setuju
 536,gelagapan,umum,komunikasi,model,,,manusia,setuju
 537,malah joget,umum,komunikasi,model,,,manusia,setuju
-538,malah ketawa,umum,komunikasi,model,537,,manusia,setuju
+538,malah ketawa,umum,komunikasi,model,537,1,manusia,setuju
 539,ngelawak,umum,komunikasi,model,,,manusia,setuju
-540,haus kekuasaan,umum,lainnya,model,,,manusia,setuju
-541,mabuk kekuasaan,umum,lainnya,model,540,,manusia,setuju
+540,haus kekuasaan,umum,lainnya,model,,3,manusia,setuju
+541,mabuk kekuasaan,umum,lainnya,model,540,3,manusia,setuju
 542,haus pujian,umum,lainnya,model,,,manusia,setuju
-543,aji mumpung,umum,lainnya,model,,,manusia,setuju
+543,aji mumpung,umum,lainnya,model,,2,manusia,setuju
 544,lupa daratan,umum,lainnya,model,,,manusia,setuju
 545,rebutan jabatan,umum,lainnya,model,,,manusia,setuju
 546,rebutan kursi,umum,lainnya,model,545,,manusia,setuju
-547,kayak penjajah,umum,lainnya,model,,,manusia,setuju
+547,kayak penjajah,umum,lainnya,model,,3,manusia,setuju
 548,mending mundur,umum,lainnya,model,,,manusia,setuju
-549,mundur aja,umum,lainnya,model,548,,manusia,setuju
-550,muka badak,umum,lainnya,model,,,manusia,setuju
-551,malu maluin,umum,lainnya,model,,,manusia,setuju
+549,mundur aja,umum,lainnya,model,548,2,manusia,setuju
+550,muka badak,umum,lainnya,model,,2,manusia,setuju
+551,malu maluin,umum,lainnya,model,,2,manusia,setuju
 552,sontoloyo,umum,lainnya,model,,,manusia,setuju
-553,geblek,umum,lainnya,model,,,manusia,setuju
-554,koplak,umum,lainnya,model,,,manusia,setuju
-555,belagu,umum,lainnya,model,,,manusia,setuju
-556,sotoy,umum,lainnya,model,,,manusia,setuju
+553,geblek,umum,lainnya,model,,2,manusia,setuju
+554,koplak,umum,lainnya,model,,2,manusia,setuju
+555,belagu,umum,lainnya,model,,1,manusia,setuju
+556,sotoy,umum,lainnya,model,,1,manusia,setuju
 557,pengecut,umum,lainnya,model,,,manusia,setuju
 558,nggak pernah,umum,layanan,model,,,manusia,setuju
 559,gak pernah,umum,layanan,model,558,,manusia,setuju
-560,ga pernah,umum,layanan,model,558,,manusia,setuju
+560,ga pernah,umum,layanan,model,558,1,manusia,setuju
 561,nggak kelar kelar,umum,layanan,model,,,manusia,setuju
-562,gak kelar kelar,umum,layanan,model,561,,manusia,setuju
+562,gak kelar kelar,umum,layanan,model,561,1,manusia,setuju
 563,nggak siap,umum,bencana,model,,,manusia,setuju
 564,gak siap,umum,bencana,model,563,,manusia,setuju
 565,nggak punya rencana,umum,layanan,model,,,manusia,setuju
@@ -548,49 +548,49 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 569,merasa paling benar,umum,komunikasi,model,,,manusia,setuju
 570,ngotot,umum,komunikasi,model,,,manusia,setuju
 571,nyalahin,umum,komunikasi,model,,,manusia,tolak
-572,ke mana aja,umum,bencana,model,,,manusia,setuju
+572,ke mana aja,umum,bencana,model,,1,manusia,setuju
 573,kemana aja,umum,bencana,model,572,,manusia,setuju
 574,diam saja,umum,bencana,model,,,manusia,setuju
 575,diem aja,umum,bencana,model,574,,manusia,setuju
-576,angkat tangan,umum,bencana,model,,,manusia,setuju
+576,angkat tangan,umum,bencana,model,,1,manusia,setuju
 577,tidur pas sidang,umum,layanan,model,,,manusia,setuju
-578,tidur saat sidang,umum,layanan,model,577,,manusia,setuju
+578,tidur saat sidang,umum,layanan,model,577,2,manusia,setuju
 579,sibuk rapat,umum,komunikasi,model,,,manusia,setuju
 580,sibuk bikin,umum,komunikasi,model,579,,manusia,setuju
-581,cuma sidak,umum,komunikasi,model,,,manusia,setuju
+581,cuma sidak,umum,komunikasi,model,,2,manusia,setuju
 582,cuma pas,umum,komunikasi,model,581,,manusia,setuju
 583,pelit,umum,ekonomi,model,,,manusia,setuju
 584,malah ngutang,umum,ekonomi,model,,,manusia,setuju
-585,lebih mentingin,umum,ekonomi,model,,,manusia,setuju
+585,lebih mentingin,umum,ekonomi,model,,1,manusia,setuju
 586,tanpa solusi,umum,infrastruktur,model,,,manusia,setuju
 587,main larang,umum,hukum,model,,,manusia,setuju
 588,menolak diaudit,umum,hukum,model,,,manusia,setuju
-589,itu itu juga,umum,lainnya,model,,,manusia,setuju
+589,itu itu juga,umum,lainnya,model,,1,manusia,setuju
 590,itu itu aja,umum,lainnya,model,589,,manusia,setuju
-591,no viral no justice,jelas,hukum,model,,,manusia,setuju
+591,no viral no justice,jelas,hukum,model,,2,manusia,setuju
 592,keadilan bisa dibeli,jelas,hukum,model,,,manusia,setuju
-593,demokrasi mati,jelas,hukum,model,,,manusia,setuju
-594,matinya demokrasi,jelas,hukum,model,593,,manusia,setuju
-595,reformasi dikorupsi,jelas,hukum,model,,,manusia,setuju
-596,kritik dibungkam,jelas,hukum,model,,,manusia,setuju
+593,demokrasi mati,jelas,hukum,model,,3,manusia,setuju
+594,matinya demokrasi,jelas,hukum,model,593,3,manusia,setuju
+595,reformasi dikorupsi,jelas,hukum,model,,3,manusia,setuju
+596,kritik dibungkam,jelas,hukum,model,,3,manusia,setuju
 597,membohongi rakyat,jelas,lainnya,model,,,manusia,setuju
 598,bohongi rakyat,jelas,lainnya,model,597,,manusia,setuju
-599,rakyat dibohongi,jelas,lainnya,model,597,,manusia,setuju
-600,menipu rakyat,jelas,lainnya,model,,,manusia,setuju
+599,rakyat dibohongi,jelas,lainnya,model,597,3,manusia,setuju
+600,menipu rakyat,jelas,lainnya,model,,3,manusia,setuju
 601,rakyat ditipu,jelas,lainnya,model,600,,manusia,setuju
 602,menyengsarakan rakyat,jelas,lainnya,model,,,manusia,setuju
-603,nyusahin rakyat,jelas,lainnya,model,602,,manusia,setuju
+603,nyusahin rakyat,jelas,lainnya,model,602,2,manusia,setuju
 604,nggak mikirin rakyat,jelas,lainnya,model,,,manusia,setuju
 605,gak mikirin rakyat,jelas,lainnya,model,604,,manusia,setuju
-606,negeri konoha,jelas,lainnya,model,,,manusia,setuju
-607,apa apa dipajaki,jelas,ekonomi,model,,,manusia,setuju
-608,dikit dikit pajak,jelas,ekonomi,model,607,,manusia,setuju
+606,negeri konoha,jelas,lainnya,model,,2,manusia,setuju
+607,apa apa dipajaki,jelas,ekonomi,model,,2,manusia,setuju
+608,dikit dikit pajak,jelas,ekonomi,model,607,2,manusia,setuju
 609,percuma bayar pajak,jelas,ekonomi,model,,,manusia,setuju
 610,uang pajak ke mana,jelas,ekonomi,model,,,manusia,setuju
 611,anggaran siluman,jelas,ekonomi,model,,,manusia,setuju
 612,rakyat disuruh sabar,jelas,layanan,model,,,manusia,setuju
 613,negara nggak hadir,jelas,bencana,model,,,manusia,setuju
-614,negara gak hadir,jelas,bencana,model,613,,manusia,setuju
+614,negara gak hadir,jelas,bencana,model,613,3,manusia,setuju
 615,negara tidak hadir,jelas,bencana,model,613,,manusia,setuju
 616,tidak diam saja,kecuali,bencana,model,,,manusia,setuju
 617,tidak ribet,kecuali,layanan,model,,,manusia,setuju

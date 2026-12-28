@@ -12,7 +12,7 @@
 | `topik` | ekonomi, infrastruktur, layanan, hukum, bencana, komunikasi, lainnya |
 | `sumber` | `manual`, `gemini`, `model`, `medsos` (ide frasa dari postingan publik, tanpa menyimpan teks atau nama akun), `dataset` (dari dataset publik) |
 | `induk` | `id` frasa inti kalau ini varian |
-| `bobot` | ketajaman kritik, 1 sampai 3. Kosong selama belum dinilai, dan selalu kosong untuk `kecuali` |
+| `bobot` | ketajaman kritik, 1 sampai 3. Kosong selama belum dinilai, dan font menganggapnya 2. Selalu kosong untuk `kecuali` |
 | `penilai` | `manusia` atau `juri`. Kosong selama masih `usulan` |
 | `status` | `usulan`, `setuju`, `tolak` |
 
@@ -161,6 +161,7 @@ Dikerjakan di Tahap 9. Claude mengusulkan, dua AI dari vendor berbeda menilai. [
 2. Tempel setiap paket ke dua AI beda vendor selain Claude, dalam obrolan baru. Simpan jawabannya di `data/mentah/juri/jawaban/<vendor>_<model>/`, misalnya `google_helium/01.txt`.
 3. `python training/jury.py periksa` melaporkan jawaban yang rusak dan menguji jurinya. Juri dipakai kalau menolak minimal 90% jebakan dan menerima minimal 80% frasa lama. Nama atau pemicu yang belum dijawab tidak menahan penilaian frasa.
 4. `python training/jury.py terapkan frasa` menyimpan nilai mentah ke `nilai.csv`, lalu mengisi `status`, `penilai`, dan `bobot`. Pilihan lainnya `pemicu` dan `nama`. Hanya baris `usulan` yang berubah.
+5. `python training/jury.py bobot` mengisi bobot kosong di frasa lama yang ikut dinilai kedua juri sebagai pembanding. Nilai mentahnya masuk `nilai.csv`, sedangkan status dan penilainya tetap.
 
 Aturan keputusannya ditetapkan sebelum ada jawaban, kecuali batas minimal 50 dan hitungan jebakan `kecuali` yang ditambahkan di putaran kedua:
 

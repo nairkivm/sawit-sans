@@ -7,7 +7,7 @@ import shutil
 import pytest
 
 from jury import (
-    LISTS, OLD, TRAP, TRAPS, apply, build_items, calibrate, decide, find_examples, make_packs,
+    LISTS, OLD, TRAP, TRAPS, apply, build_items, calibrate, decide, fill_weights, find_examples, make_packs,
     find_missing, load_rounds, read_answers, read_jury, read_rows, write_packs,
 )
 from sawit_sans.build import DATA
@@ -164,3 +164,19 @@ def test_missing_answers_are_reported_per_list():
     items = [{"daftar": "frasa"}, {"daftar": "nama"}, {"daftar": "nama"}]
     jury = {"openai/a": {1: {}, 2: {}, 3: {}}, "google/b": {1: {}}}
     assert find_missing(items, jury) == {"nama": ["google/b: 2 nama belum dijawab, mulai dari nomor 2"]}
+
+
+def test_weights_come_from_both_judges(copy):
+    chosen = ["lama satu", "lama dua", "lama tiga", "lama empat"]
+    with open(copy / "phrases.csv", "a", encoding="utf-8", newline="") as file:
+        file.writelines(f"{i},{t},umum,lainnya,manual,,,manusia,setuju\n" for i, t in enumerate(chosen, 10))
+    rows = read_rows("frasa", copy)
+    items = [{"daftar": "frasa", "teks": t, "asal": OLD} for t in chosen[:3]]
+    items.append({"daftar": "frasa", "teks": chosen[3], "asal": "usulan"})
+    weights = {"openai/a": ("3", "1", "2", "3"), "google/b": ("2", "1", "", "3")}
+    jury = {name: {n: verdict(80, weight=w) for n, w in enumerate(ws, 1)} for name, ws in weights.items()}
+    before = {r["frasa"]: r["status"] for r in rows}
+    filled, _ = fill_weights([(items, jury)], copy)
+    after = {r["frasa"]: r for r in read_rows("frasa", copy)}
+    assert [after[t]["bobot"] for t in chosen] == ["2", "1", "", ""] and filled == {"2": 1, "1": 1}
+    assert {t: r["status"] for t, r in after.items()} == before
