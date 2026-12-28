@@ -266,6 +266,11 @@ def load_verdicts(path):
             date.fromisoformat(row["tanggal"])
         except ValueError:
             yield f"tanggal harus TTTT-BB-HH: {row['tanggal']!r}"
+        # Putaran bobot hanya menanyakan bobot, jadi skor dan kelasnya kosong.
+        if row["bobot"] and not row["skor"] and not row["kelas"]:
+            if row["bobot"] not in WEIGHTS:
+                yield f"bobot harus 1 sampai 3 atau kosong: {row['bobot']!r}"
+            return
         if not re.fullmatch(r"\d{1,3}", row["skor"]) or int(row["skor"]) > 100:
             yield f"skor harus 0 sampai 100: {row['skor']!r}"
         if row["kelas"] not in VERDICT_KINDS.get(row["daftar"], (row["kelas"],)):
@@ -290,7 +295,9 @@ def _cross_check(phrases, triggers, names, verdicts):
     for row in verdicts:
         if row["teks"] not in known[row["daftar"]]:
             yield f"nilai.csv: {row['daftar']} {row['teks']!r} tidak ada di daftarnya"
-        vendors.setdefault((row["daftar"], row["teks"]), set()).add(row["juri"].split("/")[0])
+        # Nilai yang hanya berisi bobot tidak bisa menjadi dasar status.
+        if row["skor"]:
+            vendors.setdefault((row["daftar"], row["teks"]), set()).add(row["juri"].split("/")[0])
     for listing, rows in known.items():
         for text, row in rows.items():
             if row["penilai"] == JURY and len(vendors.get((listing, text), ())) < MIN_VENDORS:

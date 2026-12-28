@@ -170,6 +170,26 @@ Aturan keputusannya ditetapkan sebelum ada jawaban, kecuali batas minimal 50 dan
 - Kalau satu juri memilih `jelas` dan yang lain `umum`, dipakai `umum`. Beda kelas lainnya tetap `usulan`.
 - Bobot memakai nilai yang lebih kecil.
 
+### Putaran bobot
+
+Untuk frasa `setuju` yang bobotnya masih kosong. Paketnya dibuat 29 Desember 2026 dan aturannya ditulis sebelum ada jawaban.
+
+1. `python training/weights.py paket` menulis 4 paket ke `data/mentah/bobot/paket/`: 418 frasa tanpa bobot, dicampur 84 frasa pembanding yang bobotnya sudah ada, 28 untuk tiap bobot.
+2. Tempel setiap paket ke dua AI beda vendor selain Claude, dalam obrolan baru. Simpan jawabannya di `data/mentah/bobot/jawaban/<vendor>_<model>/01.txt` sampai `04.txt`.
+3. `python training/weights.py periksa` menguji jurinya. Bobot dipakai kalau tiap juri memberi bobot yang sama di minimal 60% pembanding. Juri yang selalu menjawab angka yang sama hanya mendapat 33%. Bobot pembanding juga berasal dari ChatGPT dan Gemini, jadi yang diuji adalah konsistensinya, bukan kebenarannya. Gemini menolak menjawab paket ini, jadi diganti DeepSeek sebelum ada jawaban yang masuk. Batasnya tetap 60%.
+4. `python training/weights.py terapkan` mengisi bobot dengan nilai yang lebih kecil. Status, kelas, dan penilai tidak berubah. Di `nilai.csv`, skor dan kelasnya kosong karena tidak ditanyakan.
+
+Hasilnya, 29 Desember 2026:
+
+| Juri | Pembanding dengan bobot sama |
+|---|---|
+| ChatGPT 6.3 Astra Light | 76% |
+| DeepSeek (mode biasa) | 62% |
+
+Kedua juri memberi bobot yang sama di 70% dari 502 frasa. Bobot yang terisi: 128 frasa berbobot 1, 209 berbobot 2, dan 81 berbobot 3.
+
+DeepSeek lolos tipis, dan paket 02-nya lemah: tidak ada satu pun bobot 1, dan hanya 8 dari 23 pembanding yang sama. Jawabannya tidak diulang, karena batasnya berlaku untuk keempat paket sekaligus dan mengulang setelah melihat hasil berarti memilih jawaban. Dampaknya kecil: DeepSeek cenderung lebih tinggi, sedangkan yang dipakai nilai yang lebih kecil. Satu baris di paket itu memakai nomor milik paket 01 dan diabaikan.
+
 Hasil putaran pertama, 28 Desember 2026, dengan ambang 55:
 
 | Juri | Jebakan ditolak | Frasa lama diterima |

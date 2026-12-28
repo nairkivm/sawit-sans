@@ -31,7 +31,7 @@ Kata pemicu adalah kata seperti "pemerintah", "menteri", dan "DPR". Pengaruhnya 
 
 Kata pemutus adalah nama negara lain atau sebutan seperti "negara tetangga". Pemicu di sisa kalimatnya tidak berlaku, jadi "Pemerintah Jepang tidak becus" tidak ditandai.
 
-Tiap frasa punya bobot 1 sampai 3. Makin tajam kritiknya, makin besar pohon sawitnya. Halaman demo menjumlahkan bobot per kalimat: 1 berarti Bibit, 2 sampai 3 Kebun, dan mulai 4 Ekspansi Lahan. Sebagian frasa belum dinilai bobotnya dan dianggap 2.
+Tiap frasa punya bobot 1 sampai 3. Makin tajam kritiknya, makin besar pohon sawitnya. Halaman demo menjumlahkan bobot per kalimat: 1 berarti Bibit, 2 sampai 3 Kebun, dan mulai 4 Ekspansi Lahan.
 
 Nama tokoh publik punya tiga perlakuan:
 
@@ -69,7 +69,7 @@ Warna merahnya memakai tabel warna font (COLR dan CPAL), sedangkan hurufnya teta
 ### Dari daftar frasa ke font
 
 1. Usulan frasa dikumpulkan di `data/phrases.csv`, nama tokoh di `data/names.csv`, serta kata pemicu, pemutus, dan pujian di `data/triggers.csv`.
-2. Setiap baris dinilai pemilik proyek atau dua AI beda vendor (ChatGPT dan Gemini). Claude membantu mengusulkan, tapi tidak ikut menilai. Hanya yang berstatus `setuju` yang masuk font.
+2. Setiap baris dinilai pemilik proyek atau dua AI beda vendor (ChatGPT dan Gemini, atau ChatGPT dan DeepSeek untuk sebagian bobot). Claude membantu mengusulkan, tapi tidak ikut menilai. Hanya yang berstatus `setuju` yang masuk font.
 3. `src/sawit_sans/fea.py` mengubah daftar itu menjadi aturan OpenType.
 4. fontTools memasukkan aturan dan kembaran hurufnya ke font Inter, lalu menyimpannya sebagai TTF dan WOFF2.
 
