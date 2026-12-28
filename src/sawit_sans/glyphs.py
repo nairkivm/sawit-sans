@@ -10,6 +10,9 @@ GOV = ".gov"
 FLAG = ".flag"
 # Huruf terakhir sebuah kata. Hanya dipakai selama aturan `calt` berjalan.
 END = ".end"
+# Spasi, koma, angka, dan tanda hubung sesudah pujian, tanpa dan dengan konteks pemerintah.
+PRAISED = ".puji"
+PRAISED_GOV = ".duo"
 
 # Basic Latin, spasi tanpa putus, dan tanda baca umum.
 UNICODES = [*range(0x20, 0x7F), 0xA0, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026]
@@ -62,6 +65,10 @@ def body_glyphs(cmap):
     """Semua glyph yang punya kembaran `.gov` dan `.flag`."""
     letters = [n for pair in letter_glyphs(cmap).values() for n in pair]
     return list(dict.fromkeys(letters + [cmap[ord(c)] for c in CONNECTORS]))
+
+
+def connector_glyphs(cmap):
+    return list(dict.fromkeys(cmap[ord(c)] for c in CONNECTORS))
 
 
 def _draw(pen, points):
@@ -135,6 +142,8 @@ def _composite(parts, known):
 def add_twins(font, body, letters):
     """Menambah `.gov` dan `.flag` untuk setiap glyph di `body`, dan `.end` untuk hurufnya.
 
+    Glyph selain huruf mendapat `.puji` dan `.duo`, tempat font mengingat kata pujian.
+
     Outline `.flag` sudah memuat garis sawit, jadi aplikasi tanpa COLR menampilkan
     garis berwarna teks. COLR menggambar garis yang sama dengan warna merah, di bawah
     lapisan huruf supaya kaki huruf seperti g dan p tetap utuh.
@@ -153,8 +162,8 @@ def add_twins(font, body, letters):
         shape = [name] if glyf[name].numberOfContours else []
         known = {*glyf.keys(), *new}
         new[name + GOV] = (_composite([(n, 0) for n in shape], known), width)
-        if name in letters:
-            new[name + END] = (_composite([(n, 0) for n in shape], known), width)
+        for suffix in (END,) if name in letters else (PRAISED, PRAISED_GOV):
+            new[name + suffix] = (_composite([(n, 0) for n in shape], known), width)
         new[name + FLAG] = (_composite([(n, 0) for n in (*shape, row)], known), width)
         layers[name + FLAG] = [(row, 0)] + [(n, TEXT_COLOR) for n in shape]
 

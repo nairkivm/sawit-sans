@@ -60,7 +60,7 @@ Keterbatasan yang diterima di v1:
 
 - Sasaran di belakang, misalnya "Tidak becus pemerintah ini", tidak terdeteksi.
 - Pemicu yang salah sasaran tetap menandai, misalnya "Pemerintah menegur kurir yang tidak becus".
-- Sarkasme, misalnya "Hebat, banjir lagi", tidak terdeteksi.
+- Sebagian besar sarkasme tidak terdeteksi. Yang dikenali hanya pujian lalu kabar buruk yang ada di daftar, misalnya "Hebat, banjir lagi".
 - Perbandingan, misalnya "Jepang saja bisa, pemerintah kita lamban", tidak terdeteksi karena ada kata pemutus.
 
 ## Target v1
@@ -96,7 +96,7 @@ Nama tokoh sudah ada di font, sisanya belum. Urutan kerjanya ada di `PLAN.md`, d
 ### Sarkasme
 
 - Sindiran tetap, misalnya "luar biasa sekali negeri ini", masuk sebagai frasa biasa. Frasa tidak bisa memuat koma, jadi sindiran yang terpotong koma memakai cara berikutnya.
-- Frasa kelas `sindir` ditandai kalau ada kata pujian sebelumnya di kalimat yang sama. Contoh: di "Hebat, banjir lagi" yang ditandai "banjir lagi". Tanpa pujian, "Banjir lagi" tidak ditandai.
+- Frasa kelas `sindir` ditandai kalau ada kata pujian sebelumnya di kalimat yang sama. Contoh: di "Hebat, banjir lagi" yang ditandai "banjir lagi". Tanpa pujian, "Banjir lagi" tidak ditandai. Pujian harus cocok utuh, dan kata pemutus juga mematikannya.
 - Sarkasme yang butuh pengetahuan tentang kejadian nyata, misalnya "Wah, jalannya mulus sekali", tetap tidak terdeteksi.
 
 ### Skor
@@ -123,6 +123,7 @@ Dicek 28 Desember 2026, bukan nasihat hukum. Mahkamah Konstitusi [membatalkan pa
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-29 | 9 kata pujian dan 30 frasa `sindir` masuk font | Disetujui pemilik proyek, kecuali "alhamdulillah". Ini bagian dari lelucon, bukan untuk menaikkan recall: polanya tidak muncul di data latihan |
 | 2026-12-29 | Lanjut ke tahap berikutnya walau presisi 85,7% dan 85,4%, di bawah target 90% | Keputusan pemilik proyek setelah buang frasa, kata pemutus, batas jarak, dan hitung suara dicoba. Target tidak diturunkan, dan angkanya ditulis apa adanya di README dan demo saat rilis |
 | 2026-12-29 | Hitung suara kata sekitar tidak dipakai untuk menaikkan presisi | Presisi hanya 85% dengan 70% kritik tersisa, di bawah batas 90% yang ditetapkan sebelumnya; rinciannya di `docs/DATA.md` |
 | 2026-12-29 | 61 kata pemutus "negara lain" masuk font | Disetujui pemilik proyek; di data latihan 6 salah tanda hilang dan 1 kritik ikut hilang |

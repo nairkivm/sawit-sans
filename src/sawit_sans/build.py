@@ -6,8 +6,10 @@ Pakai: python -m sawit_sans.build [--out dist]
 import argparse
 import shutil
 from pathlib import Path
+from unittest.mock import patch
 
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.otlLib.builder import ChainContextSubstBuilder
 from fontTools.ttLib import TTFont
 
 from .fea import build_fea
@@ -50,7 +52,19 @@ def _rename(font):
     font["OS/2"].achVendID = "NONE"
 
 
-def build_font(phrases, triggers, blockers=(), source=SOURCE):
+_compiled_size = ChainContextSubstBuilder.getCompiledSize_
+
+
+def _fewest_subtables(self, subtables):
+    """Pengganti ukuran saat fontTools memilih format aturan.
+
+    Untuk daftar pendek, bawaannya menulis satu subtabel per aturan. Filenya hemat
+    beberapa KB, tapi semua subtabel itu diperiksa di setiap awal kata.
+    """
+    return len(subtables), _compiled_size(self, subtables)
+
+
+def build_font(phrases, triggers, blockers=(), praises=(), source=SOURCE):
     # Tanpa cap waktu baru supaya hasil build selalu sama.
     font = TTFont(source, recalcTimestamp=False)
     subset_inter(font)
@@ -64,8 +78,9 @@ def build_font(phrases, triggers, blockers=(), source=SOURCE):
     letters = letter_glyphs(cmap)
     add_twins(font, body, {name for pair in letters.values() for name in pair})
     extend_kerning(font, body)
-    fea = build_fea(phrases, triggers, letters, body, blockers)
-    addOpenTypeFeaturesFromString(font, fea, tables=["GSUB"])
+    fea = build_fea(phrases, triggers, letters, body, blockers, praises)
+    with patch.object(ChainContextSubstBuilder, "getCompiledSize_", _fewest_subtables):
+        addOpenTypeFeaturesFromString(font, fea, tables=["GSUB"])
     _rename(font)
     font["post"].formatType = 3.0
     return font, fea
@@ -95,15 +110,15 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     try:
-        phrases, triggers, blockers = load_data(DATA)
+        phrases, triggers, blockers, praises = load_data(DATA)
     except ValueError as problem:
         raise SystemExit(str(problem))
     if not phrases:
         raise SystemExit("Belum ada frasa atau nama berstatus setuju di data/.")
     if not triggers and any(p.kind == GENERAL for p in phrases):
         print("Peringatan: belum ada pemicu setuju, jadi frasa kelas umum tidak akan ditandai.")
-    font, fea = build_font(phrases, triggers, blockers)
-    print(f"{len(phrases)} frasa, {len(triggers)} pemicu, {len(blockers)} pemutus")
+    font, fea = build_font(phrases, triggers, blockers, praises)
+    print(f"{len(phrases)} frasa, {len(triggers)} pemicu, {len(blockers)} pemutus, {len(praises)} pujian")
     paths = save(font, fea, args.out)
     copy_to_demo(paths)
     for path in paths:

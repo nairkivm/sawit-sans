@@ -74,8 +74,8 @@ class Phrase:
 
 
 class NameTrigger(str):
-    """Nama yang menjadi pemicu, atau kata pemutus. Boleh beberapa kata, dan harus cocok
-    utuh tanpa akhiran."""
+    """Nama yang menjadi pemicu, kata pemutus, atau pujian. Boleh beberapa kata, dan harus
+    cocok utuh tanpa akhiran."""
 
 
 def check_trigger(word):
@@ -88,12 +88,15 @@ def check_trigger(word):
 
 
 def ordered_phrases(phrases):
-    """Urutan pencocokan: terpanjang dulu. Untuk teks sama, `kecuali` lalu `jelas` menang."""
-    priority = {EXCEPT: 0, CLEAR: 1, GENERAL: 2}
+    """Urutan pencocokan: terpanjang dulu. Untuk teks sama, `kecuali` lalu `jelas` menang.
+
+    Frasa `sindir` selalu paling depan, karena di font aturannya butuh subtabel sendiri.
+    """
+    priority = {EXCEPT: 0, CLEAR: 1, GENERAL: 2, SARCASM: 3}
     unique = {}
     for p in sorted(phrases, key=lambda p: (-len(p.text), priority[p.kind], p.text)):
         unique.setdefault(p.text, p)
-    return list(unique.values())
+    return sorted(unique.values(), key=lambda p: p.kind != SARCASM)
 
 
 def _read(path, columns):
@@ -191,7 +194,8 @@ def _phrase_rows(path):
 def _trigger_rows(path):
     def problems(row):
         try:
-            check_trigger(NameTrigger(row["kata"]) if row["jenis"] == BLOCKER else row["kata"])
+            whole = row["jenis"] in (BLOCKER, PRAISE)
+            check_trigger(NameTrigger(row["kata"]) if whole else row["kata"])
         except ValueError as problem:
             yield str(problem)
         yield from _unknown(row, jenis=TRIGGER_KINDS)
@@ -286,22 +290,11 @@ def _cross_check(phrases, triggers, names, verdicts):
             if row["penilai"] == JURY and len(vendors.get((listing, text), ())) < MIN_VENDORS:
                 yield f"{listing} {text!r} butuh nilai dari {MIN_VENDORS} vendor juri di nilai.csv"
 
-    # Tanpa ini, baris yang sudah disetujui akan hilang diam-diam dari font.
-    waiting = {
-        "frasa sindir": [(r["frasa"], r) for r in phrases if r["kelas"] == SARCASM],
-        "pemicu pujian": [(r["kata"], r) for r in triggers if r["jenis"] == PRAISE],
-    }
-    for label, rows in waiting.items():
-        for text, row in rows:
-            if row["status"] == APPROVED:
-                yield f"{text!r} sudah setuju, tapi {label} belum didukung font (docs/PLAN.md)"
-
 
 def load_data(folder, status=APPROVED):
-    """Frasa, pemicu, dan kata pemutus yang bisa masuk font, dari semua berkas di `folder`.
+    """Frasa, pemicu, kata pemutus, dan pujian yang bisa masuk font, dari semua berkas di `folder`.
 
     Nama aktivis dan ejekan menjadi frasa `jelas`. Nama pejabat dan ejekan menjadi pemicu.
-    Baris yang belum didukung font dilewati selama belum `setuju`.
     """
     folder = Path(folder)
     phrases = _phrase_rows(folder / "phrases.csv")
@@ -312,10 +305,10 @@ def load_data(folder, status=APPROVED):
     )))
     names, triggers = _with_status(names, status), _with_status(triggers, status)
     return (
-        [Phrase(r["frasa"], r["kelas"]) for r in _with_status(phrases, status)
-         if r["kelas"] != SARCASM]
+        [Phrase(r["frasa"], r["kelas"]) for r in _with_status(phrases, status)]
         + [Phrase(r["nama"], CLEAR) for r in names if r["jenis"] in (ACTIVIST, NICKNAME)],
         [r["kata"] for r in triggers if r["jenis"] == GOVERNMENT]
         + [NameTrigger(r["nama"]) for r in names if r["jenis"] in (OFFICIAL, NICKNAME)],
         [NameTrigger(r["kata"]) for r in triggers if r["jenis"] == BLOCKER],
+        [NameTrigger(r["kata"]) for r in triggers if r["jenis"] == PRAISE],
     )

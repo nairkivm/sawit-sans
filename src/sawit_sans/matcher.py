@@ -7,7 +7,7 @@ import string
 from dataclasses import dataclass
 
 from .glyphs import CONNECTORS, LOWERCASE
-from .phrases import EXCEPT, GENERAL, NameTrigger, Phrase, ordered_phrases
+from .phrases import EXCEPT, GENERAL, SARCASM, NameTrigger, Phrase, ordered_phrases
 
 # Hanya A-Z, supaya panjang teks tidak pernah berubah.
 _LOWER = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
@@ -23,7 +23,8 @@ class Match:
 
 
 class Matcher:
-    def __init__(self, phrases, triggers, blockers=()):
+    def __init__(self, phrases, triggers, blockers=(), praises=()):
+        self.praises = praises
         self.blockers = blockers
         self.triggers = tuple(t for t in triggers if not isinstance(t, NameTrigger))
         self.names = [t for t in triggers if isinstance(t, NameTrigger)]
@@ -35,10 +36,10 @@ class Matcher:
     def find(self, text):
         """Semua bagian teks yang ditandai font."""
         text = text.translate(_LOWER)
-        context = self._context(text)
+        context, praised = self._context(text), self._context(text, praise=True)
         matches, i = [], 0
         while i < len(text):
-            phrase = self._phrase_at(text, i, i > 0 and context[i - 1])
+            phrase = self._phrase_at(text, i, i > 0 and context[i - 1], i > 0 and praised[i - 1])
             if phrase is None:
                 i += 1
                 continue
@@ -52,8 +53,9 @@ class Matcher:
         """Apakah ada pemicu yang berlaku di teks ini."""
         return any(self._context(text.translate(_LOWER)))
 
-    def _context(self, text):
-        """BLOCK sampai UNSTOP: posisi yang membawa konteks pemerintah."""
+    def _context(self, text, praise=False):
+        """BLOCK sampai UNSTOP: posisi yang membawa konteks pemerintah, atau konteks pujian."""
+        triggers, names = ((), self.praises) if praise else (self.triggers, self.names)
         context, active, stopped = [], False, False
         for i, char in enumerate(text):
             # Kata pemutus mematikan semua pemicu sampai akhir kalimat.
@@ -69,13 +71,13 @@ class Matcher:
                 active = char in _BODY
             else:
                 active = self._starts_word(text, i) and (
-                    text.startswith(self.triggers, i)
-                    or any(self._is_whole(text, i, name) for name in self.names)
+                    text.startswith(triggers, i)
+                    or any(self._is_whole(text, i, name) for name in names)
                 )
             context.append(active)
         return context
 
-    def _phrase_at(self, text, i, has_context):
+    def _phrase_at(self, text, i, has_context, has_praise):
         """PHR: frasa terpanjang yang utuh dan syarat konteksnya terpenuhi."""
         if not self._starts_word(text, i):
             return None
@@ -83,6 +85,8 @@ class Matcher:
             if not self._is_whole(text, i, phrase.text):
                 continue
             if phrase.kind == GENERAL and not has_context:
+                continue
+            if phrase.kind == SARCASM and not has_praise:
                 continue
             return phrase
         return None

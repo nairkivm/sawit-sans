@@ -113,9 +113,10 @@ Juri layak dipakai kalau menolak minimal 90% jebakan dan menerima minimal 80% fr
 
 ## Tahap 10: Sarkasme
 
-- [ ] Sindiran tetap, sebagai frasa biasa
-- [ ] Konteks pujian di font, untuk frasa kelas `sindir`
-- [ ] Model hitung suara ala Sopan Sans, hanya kalau dua cara di atas kurang
+- [x] Sindiran tetap dicari di data latihan, tapi hampir tidak ada yang berulang
+- [x] Konteks pujian di font, untuk frasa kelas `sindir` (9 pujian, 30 frasa)
+- [x] Hitung suara ala Sopan Sans sudah dicoba di Tahap 9 dan tidak dipakai
+- [ ] Presisi minimal 90% (belum tercapai: 85,7% dan 85,4%, tidak berubah oleh tahap ini)
 
 Selesai kalau presisi tetap minimal 90%. Recall sarkasme dilaporkan tanpa target.
 
