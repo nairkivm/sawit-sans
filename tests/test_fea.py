@@ -7,7 +7,7 @@ import pytest
 from conftest import PROTOTYPE_TRIGGERS
 from sawit_sans.build import build_font
 from sawit_sans.fea import MAX_SUBTABLE, phrase_rules
-from sawit_sans.phrases import CLEAR, GENERAL, Phrase
+from sawit_sans.phrases import CLEAR, GENERAL, NameTrigger, Phrase
 
 BREAK = "subtable;"
 
@@ -42,6 +42,17 @@ def test_rules_are_grouped_by_class(count):
         for s in groups for rule_set in s.ChainSubClassSet if rule_set
     )
     assert rules == count
+
+
+def test_name_rules_stay_grouped():
+    """Batas kanan nama tidak boleh membuat pemicu ditulis satu subtabel per aturan."""
+    # Untuk daftar kecil fontTools memilih format 3, dan itu tidak masalah.
+    names = [NameTrigger(p.text) for p in make_phrases(200)]
+    font, _ = build_font(make_phrases(20), PROTOTYPE_TRIGGERS + names)
+    gsub = font["GSUB"].table
+    first = gsub.FeatureList.FeatureRecord[0].Feature.LookupListIndex[0]
+    subtables = [getattr(s, "ExtSubTable", s) for s in gsub.LookupList.Lookup[first].SubTable]
+    assert [s.Format for s in subtables] == [3, 2]
 
 
 def test_splitting_keeps_the_order():

@@ -24,6 +24,7 @@ Ada tiga kelas frasa.
 Aturan tambahan:
 
 - **Pemicu** adalah kata sasaran seperti pemerintah, menteri, DPR, atau topik yang dekat dengan pemerintah seperti bansos, proyek, kebijakan. Akhiran boleh menempel: "pemerintahan", "menterinya".
+- **Kata pemutus** adalah nama negara lain atau sebutan seperti "negara tetangga". Pemicu di sisa kalimat itu tidak berlaku, jadi "Pemerintah Jepang lamban" tidak ditandai. Frasa `jelas` tetap ditandai.
 - **Batas kalimat** adalah titik, tanda tanya, tanda seru, dan baris baru. Koma, spasi, angka, dan tanda hubung meneruskan konteks. Karakter lain, termasuk tanda kurung dan kutip, memutus konteks di v1.
 - **Batas kata** wajib di kedua sisi frasa. "Percuma pencitraan" tidak memicu "cuma pencitraan".
 - Huruf besar dan kecil dianggap sama.
@@ -60,6 +61,7 @@ Keterbatasan yang diterima di v1:
 - Sasaran di belakang, misalnya "Tidak becus pemerintah ini", tidak terdeteksi.
 - Pemicu yang salah sasaran tetap menandai, misalnya "Pemerintah menegur kurir yang tidak becus".
 - Sarkasme, misalnya "Hebat, banjir lagi", tidak terdeteksi.
+- Perbandingan, misalnya "Jepang saja bisa, pemerintah kita lamban", tidak terdeteksi karena ada kata pemutus.
 
 ## Target v1
 
@@ -77,7 +79,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 ## Versi 2.0
 
-Bagian ini belum ada di font. Urutan kerjanya ada di `PLAN.md`, dan kasus ujinya pindah ke tabel wajib saat tahapnya dikerjakan.
+Nama tokoh sudah ada di font, sisanya belum. Urutan kerjanya ada di `PLAN.md`, dan kasus ujinya pindah ke tabel wajib saat tahapnya dikerjakan.
 
 ### Nama tokoh
 
@@ -121,6 +123,17 @@ Dicek 28 Desember 2026, bukan nasihat hukum. Mahkamah Konstitusi [membatalkan pa
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-29 | Lanjut ke tahap berikutnya walau presisi 85,7% dan 85,4%, di bawah target 90% | Keputusan pemilik proyek setelah buang frasa, kata pemutus, batas jarak, dan hitung suara dicoba. Target tidak diturunkan, dan angkanya ditulis apa adanya di README dan demo saat rilis |
+| 2026-12-29 | Hitung suara kata sekitar tidak dipakai untuk menaikkan presisi | Presisi hanya 85% dengan 70% kritik tersisa, di bawah batas 90% yang ditetapkan sebelumnya; rinciannya di `docs/DATA.md` |
+| 2026-12-29 | 61 kata pemutus "negara lain" masuk font | Disetujui pemilik proyek; di data latihan 6 salah tanda hilang dan 1 kritik ikut hilang |
+| 2026-12-28 | Batas jarak pemicu ke frasa tidak dipakai | Di data latihan salah tanda sama dekatnya dengan kritik; rinciannya di `docs/DATA.md` |
+| 2026-12-28 | 15 frasa yang sering salah tanda di data latihan ditolak, misalnya "buzzer pemerintah" dan "diktator". "Wowo" dan pemicu "negara" tetap | Keputusan pemilik proyek dari label dua juri AI; rinciannya di `docs/DATA.md` |
+| 2026-12-28 | Jebakan yang diberi kelas `kecuali` dihitung ditolak | Keputusan pemilik proyek setelah Gemini gagal di putaran kedua (83%); kelas itu tidak pernah memunculkan tanda, dan penjelasannya di paket kurang jelas |
+| 2026-12-28 | Ambang skor juri minimal 50 | Akibat perubahan di atas, rumusnya turun ke 30, padahal paket menyebut 50 sebagai batas layak; ditetapkan setelah melihat jawaban, tetapi arahnya lebih ketat |
+| 2026-12-28 | 45 nama dan 2 pemicu dinilai pemilik proyek, bukan juri | Gemini tidak mau menjawab paket nama tokoh; "yusril", "mulyono", "mukidi", dan "bahlul" ditolak |
+| 2026-12-28 | Ambang skor juri dihitung dari jebakan dan frasa lama, dan usulan yang diperselisihkan tidak masuk font | Ditetapkan sebelum ada jawaban, supaya ambangnya tidak bisa disesuaikan dengan usulan |
+| 2026-12-28 | Label data uji kedua memakai suara terbanyak dari tiga AI. Status frasa tetap butuh dua juri | Kesepakatan dua AI hanya menghasilkan 108 sarkas dari 200 yang dibutuhkan; ditetapkan sebelum font diukur dengan data ini |
+| 2026-12-28 | Data uji kedua diambil dari dataset publik Reddit dan Twitter, bukan dari Panggil | Uji coba Panggil: X kosong dan komentar Reddit Rp7,8 per buah; dataset gratis menyediakan 5.257 calon bertopik publik |
 | 2026-12-28 | Nama pejabat dan ejekannya boleh dipakai: nama pejabat menjadi pemicu, ejekan menjadi pemicu sekaligus ditandai | Permintaan pemilik proyek; menggantikan keputusan 27 Desember tentang nama sebagai pemicu |
 | 2026-12-28 | Status boleh ditetapkan dua juri AI beda vendor selain Claude, tidak lagi harus manusia | Permintaan pemilik proyek supaya lebih objektif; Claude yang mengusulkan, jadi tidak ikut menilai |
 | 2026-12-28 | Data dari Reddit dan X boleh diambil lewat Panggil.net, maksimal Rp10.000 | Permintaan pemilik proyek; teks mentah tidak di-commit karena tulisan orang lain |

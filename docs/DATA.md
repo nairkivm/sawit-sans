@@ -24,7 +24,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 4,tidak lambat,kecuali,layanan,manual,,,manusia,setuju
 ```
 
-`data/triggers.csv` berisi `kata,jenis,penilai,status`. `jenis` bernilai `pemerintah` untuk sasaran kritik, atau `pujian` untuk kata seperti "hebat" yang membuka konteks frasa `sindir`. Pemicu selalu satu kata dan boleh diberi akhiran.
+`data/triggers.csv` berisi `kata,jenis,penilai,status`. `jenis` bernilai `pemerintah` untuk sasaran kritik, atau `pujian` untuk kata seperti "hebat" yang membuka konteks frasa `sindir`. `pemutus` untuk nama negara lain, yang mematikan pemicu di sisa kalimatnya. Pemicu selalu satu kata dan boleh diberi akhiran. Pemutus boleh beberapa kata dan harus cocok utuh.
 
 `data/names.csv` adalah satu-satunya tempat nama orang.
 
@@ -55,7 +55,7 @@ Hanya baris `setuju` yang masuk font. Semua baris tetap diperiksa saat build: ko
 - teks yang sama ada di `phrases.csv` dan `names.csv`;
 - baris `penilai=juri` belum punya nilai dari dua vendor berbeda;
 - `nilai.csv` memuat teks yang tidak ada di daftarnya;
-- ada frasa `sindir`, pemicu `pujian`, nama pejabat, atau ejekan yang sudah `setuju`, selama font belum mendukungnya.
+- ada frasa `sindir`, atau pemicu `pujian` yang sudah `setuju`, selama font belum mendukungnya.
 
 ## Kalimat latihan
 
@@ -125,18 +125,28 @@ Simpan API key di Colab Secrets, jangan di notebook atau repo. Langganan Google 
 
 ## Data dari Reddit dan X
 
-Dikerjakan di Tahap 8. Total biaya Panggil.net maksimal Rp10.000.
+Total biaya Panggil.net maksimal Rp10.000. Terpakai sampai 28 Desember 2026: Rp115,24.
 
-1. Pakai yang gratis dulu: [dataset sarkasme r/indonesia](https://huggingface.co/datasets/w11wo/reddit_indonesia_sarcastic), berlisensi Apache-2.0. Lisensi versi Twitter-nya belum ketemu, jadi jangan dipakai sebelum jelas.
-2. Uji coba maksimal Rp500, untuk memastikan tarif dan jumlah hasil per permintaan.
-3. Pengambilan utama, berhenti di Rp9.000.
+Sumber utamanya dua dataset gratis berlisensi Apache-2.0: [Reddit](https://huggingface.co/datasets/w11wo/reddit_indonesia_sarcastic) dan [Twitter](https://huggingface.co/datasets/w11wo/twitter_indonesia_sarcastic). `python training/collect.py` mengunduhnya, membuang nama akun dan tautan, lalu menulis `uji-calon.jsonl` dan `latih.jsonl` ke `data/mentah/`. Dari berkas mentah Reddit yang berukuran 1,2 GB hanya diambil 12 potongan, dan hanya komentar bertopik publik.
 
-| Data | Permintaan | Tarif saat dicek 28 Desember 2026 | Perkiraan |
-|---|---|---|---|
-| Postingan Reddit, sampai 100 per permintaan | 40 | Rp4,15 | Rp166 |
-| Komentar Reddit | 40 | mulai Rp77,93 | Rp3.117 |
-| Pencarian X | 300 | mulai Rp11,05 | Rp3.316 |
-| Cadangan | | | Rp3.401 |
+| Kelompok | Calon uji | Latihan |
+|---|---|---|
+| Topik publik, sarkas | 289 | 285 |
+| Topik publik, bukan sarkas | 4.968 | 4.958 |
+| Topik lain | 6.848 | 6.901 |
+
+"Sarkas" di tabel ini berasal dari penanda `/s` atau label datasetnya, bukan penilaian juri. Komentar Reddit-nya dari 2020 sampai 2023, jadi istilah yang lebih baru belum terwakili.
+
+Hasil uji coba Panggil, 28 Desember 2026:
+
+| Permintaan | Hasil | Biaya |
+|---|---|---|
+| Postingan Reddit, minta 100 | 7 judul tanpa isi | Rp4,15 |
+| Pencarian X dengan filter | kosong | Rp11,05 |
+| Pencarian X tanpa filter, minta 5 halaman | kosong | Rp22,11 |
+| Komentar Reddit, 1 halaman | 10 komentar | Rp77,93 |
+
+Karena itu pengambilan utama lewat Panggil tidak dijalankan. Hasilnya juga lewat percakapan Claude, bukan langsung ke berkas, jadi hanya boleh dipakai untuk latihan. Kalau nanti dibutuhkan, gunanya mencari istilah baru.
 
 Aturan penyimpanannya:
 
@@ -148,13 +158,131 @@ Aturan penyimpanannya:
 
 Dikerjakan di Tahap 9. Claude mengusulkan, dua AI dari vendor berbeda menilai. [Riset tentang panel juri](https://arxiv.org/abs/2404.18796) menunjukkan beberapa model beragam lebih tidak bias daripada satu juri.
 
-1. Juri menerima teks, contoh kalimat, dan rubrik dari Panduan meninjau. Asal frasa dan pendapat Claude tidak disertakan.
-2. Sekitar 100 frasa jebakan yang seharusnya ditolak dicampur ke dalam daftar, bersama frasa lama yang sudah disetujui. Juri dipakai kalau menolak minimal 90% jebakan dan menerima minimal 80% frasa lama.
-3. Skrip mengisi `status`, `penilai`, dan `bobot` dari `nilai.csv`. Kalau nilai kedua juri berbeda jauh, barisnya tetap `usulan`. Ambangnya ditetapkan dari hasil langkah 2, sebelum usulan dinilai.
+1. `python training/jury.py paket` menulis paket ke `data/mentah/juri/paket/`. Kalau dijalankan lagi, usulan yang belum pernah dipaketkan masuk putaran berikutnya di `data/mentah/juri-2/` dan seterusnya. Isinya usulan, 100 frasa lama yang sudah disetujui, dan 100 frasa jebakan dari `training/jebakan.csv`, semuanya diacak. Juri tidak diberi tahu asal frasanya atau pendapat Claude. Contoh kalimatnya diambil dari data latihan, tidak pernah dari data uji.
+2. Tempel setiap paket ke dua AI beda vendor selain Claude, dalam obrolan baru. Simpan jawabannya di `data/mentah/juri/jawaban/<vendor>_<model>/`, misalnya `google_helium/01.txt`.
+3. `python training/jury.py periksa` melaporkan jawaban yang rusak dan menguji jurinya. Juri dipakai kalau menolak minimal 90% jebakan dan menerima minimal 80% frasa lama. Nama atau pemicu yang belum dijawab tidak menahan penilaian frasa.
+4. `python training/jury.py terapkan frasa` menyimpan nilai mentah ke `nilai.csv`, lalu mengisi `status`, `penilai`, dan `bobot`. Pilihan lainnya `pemicu` dan `nama`. Hanya baris `usulan` yang berubah.
+
+Aturan keputusannya ditetapkan sebelum ada jawaban, kecuali batas minimal 50 dan hitungan jebakan `kecuali` yang ditambahkan di putaran kedua:
+
+- Ambang skornya minimal 50 dan dihitung hanya dari jebakan dan frasa lama, yaitu ambang yang paling banyak menghasilkan jawaban benar. Kalau seri, dipakai yang tertinggi.
+- Kedua juri di atas ambang berarti `setuju`, dan keduanya di bawah berarti `tolak`. Selain itu tetap `usulan`.
+- Kalau satu juri memilih `jelas` dan yang lain `umum`, dipakai `umum`. Beda kelas lainnya tetap `usulan`.
+- Bobot memakai nilai yang lebih kecil.
+
+Hasil putaran pertama, 28 Desember 2026, dengan ambang 55:
+
+| Juri | Jebakan ditolak | Frasa lama diterima |
+|---|---|---|
+| Gemini Helium | 91% | 89% |
+| ChatGPT 6.3 Astra Light | 100% | 83% |
+
+Dari 316 usulan frasa, 285 disetujui, 7 ditolak, dan 24 tetap `usulan` karena jurinya berbeda. Dengan frasa itu, data uji pertama mendapat presisi 91,1% dan recall 20,5%, dan data uji kedua 81,6% dan 5,2%. Gemini tidak mau menjawab paket 05 yang berisi 45 nama dan 2 pemicu, jadi keduanya dinilai pemilik proyek: 41 nama serta "presiden" dan "wapres" disetujui, 4 nama ditolak.
+
+Di putaran kedua, 28 Desember 2026, Gemini awalnya tidak lolos uji di ambang mana pun. Di ambang 50, Gemini menolak 83% jebakan dan menerima 96% frasa lama, sedangkan ChatGPT 99% dan 86%. Dari 17 jebakan yang diterima Gemini, 14 adalah pujian atau kalimat netral yang diberi kelas `kecuali` dengan skor tinggi. Penjelasan kelas `kecuali` di paket memang bisa dibaca begitu.
+
+Pemilik proyek lalu memutuskan jebakan berkelas `kecuali` dihitung ditolak, setelah melihat hasil itu. Ambangnya juga dibatasi minimal 50. Dengan aturan ini Gemini menolak 97% jebakan dan ChatGPT 100% di ambang 50. Dari 213 usulan, 149 disetujui, 8 ditolak, dan 56 tetap `usulan`. Hasil putaran pertama tidak berubah.
+
+Presisi dan recall font per tahap:
+
+| Isi font | Uji pertama | Uji kedua |
+|---|---|---|
+| Versi 1.1.1 | 90,9% dan 20% | 81,1% dan 5,0% |
+| + frasa putaran pertama | 91,1% dan 20,5% | 81,6% dan 5,2% |
+| + frasa putaran kedua | 86,3% dan 22,0% | 83,3% dan 7,5% |
+| + nama dan 2 pemicu | 86,8% dan 23,0% | 82,5% dan 7,8% |
+| - 15 frasa yang sering salah tanda | 86,0% dan 21,5% | 84,0% dan 7,0% |
+| + 61 kata pemutus | 85,7% dan 21,0% | 85,4% dan 6,8% |
+
+Presisi di kedua data uji masih di bawah target 90%. Frasa tidak dipilih ulang berdasarkan salah tandanya, supaya data uji tetap jujur.
+
+Juri diuji ulang di setiap putaran, dengan jebakan yang sama dan contoh frasa lama yang berbeda.
+
+Usulan putaran kedua, 213 frasa bersumber `dataset`, dipilih Claude setelah membaca komentar latihan dan menguji sekitar 730 calon. Hanya calon yang benar-benar muncul di data latihan yang diusulkan. Kalau semuanya disetujui, komentar latihan bertopik publik yang tertandai naik dari 134 ke 259 dari 5.243. Angka ini jangkauan, bukan presisi, karena data latihan tidak berlabel.
+
+Frasa jebakan dan nama ditulis Claude. Nama tidak punya jebakan sendiri, jadi daftarnya tetap dibaca pemilik proyek sebelum rilis. Jabatan di `names.csv` dicek 28 Desember 2026, kecuali pimpinan DPR yang sumber terbarunya dari 2025.
+
+### Mencari frasa yang sering salah tanda
+
+Data uji tidak boleh dipakai untuk memilih frasa, jadi salah tandanya dicari di data latihan.
+
+1. `python training/audit.py paket` mengambil semua komentar latihan yang ditandai font, lalu mencampurnya dengan komentar publik yang tidak ditandai. Paket pertama, 28 Desember 2026, berisi 265 komentar bertanda dan 135 tidak bertanda, dalam 2 paket. Juri tidak diberi tahu mana yang bertanda.
+2. Tempel ke dua AI beda vendor selain Claude. Simpan jawabannya di `data/mentah/audit/jawaban/<vendor>_<model>/`.
+3. `python training/audit.py periksa` menampilkan frasa yang lebih sering salah daripada benar. Komentar yang diperselisihkan kedua juri tidak dihitung.
+
+Aturan ini ditetapkan sebelum ada jawaban. Frasa yang muncul di daftar itu belum otomatis dibuang. Pemilik proyek yang memutuskan, karena kebanyakan frasa hanya punya satu sampai tiga contoh. Setelah itu kedua data uji diukur sekali lagi.
+
+Hasilnya, 28 Desember 2026: dari 265 komentar bertanda, 143 kritik, 86 bukan, dan 36 diperselisihkan. Presisinya 62,4% dari komentar yang disepakati, lebih rendah daripada di data uji. Separuh isi data uji kedua sengaja dipilih kritik, sedangkan di sini tidak. Sebaliknya, sebagian frasa memang dipilih dari komentar latihan ini, jadi angka ini juga bukan ukuran yang netral.
+
+Pemilik proyek membuang 15 dari 16 frasa yang salah minimal dua kali dan disarankan dibuang. "Wowo" (2 benar, 5 salah) dan pemicu "negara" tetap dipakai atas keputusannya. "Lambat" juga dipertahankan. Di komentar yang sama presisinya menjadi 73,3%, dan angka ini terlalu bagus karena frasanya dipilih dari situ juga.
+
+### Batas jarak pemicu, dicoba dan tidak dipakai
+
+Dicoba 28 Desember 2026 pada komentar bertanda di atas, tanpa mengubah font. Jaraknya jumlah kata dari pemicu terdekat ke frasa.
+
+| Batas | Kritik tertandai | Salah tanda | Presisi |
+|---|---|---|---|
+| Tanpa batas | 140 | 51 | 73,3% |
+| 8 kata | 132 | 45 | 74,6% |
+| 5 kata | 126 | 43 | 74,6% |
+| 3 kata | 111 | 37 | 75,0% |
+| Tanpa batas, koma memutus | 123 | 44 | 73,7% |
+
+Jarak tidak membedakan keduanya: median jaraknya satu kata, baik untuk kritik maupun salah tanda. Selisih presisinya juga masih dalam rentang kebetulan.
+
+### Kata pemutus "negara lain"
+
+Prototipenya mencoba 61 nama negara dan sebutan seperti "negara lain". Kalau salah satunya muncul, pemicu di sisa kalimat itu tidak berlaku. Daftarnya diusulkan Claude dan disetujui pemilik proyek, 29 Desember 2026.
+
+Di komentar latihan yang sama, salah tanda turun dari 51 ke 45 dan kritik dari 140 ke 139, jadi presisinya naik dari 73,3% ke 75,5%. Polanya ditemukan di komentar ini juga, jadi angkanya terlalu bagus. Data uji tidak dipakai untuk memilih katanya. Perbandingan seperti "Amerika saja bisa, pemerintah kita lamban" ikut tidak ditandai.
+
+### Hitung suara kata sekitar, baru simulasi
+
+Idenya dari [Sopan Sans](https://github.com/clarsbyte/sopan-sans): setiap kata di komentar memberi suara berupa bilangan bulat -7 sampai 7, lalu jumlahnya memutuskan apakah tanda dari daftar frasa jadi dipasang. Diuji 29 Desember 2026 dengan validasi silang di 184 komentar latihan yang tertandai dan disepakati dua AI (139 kritik, 45 bukan). Data uji tidak dipakai, dan font belum diubah.
+
+| Kritik yang dipertahankan | Presisi |
+|---|---|
+| 100% (tanpa suara) | 76% |
+| 80% | 78% |
+| 60% | 86% |
+| 50% | 89% |
+
+Batas skornya dipilih setelah melihat hasil, jadi angkanya agak terlalu bagus. AUC-nya 0,66, sedangkan tebakan acak ada di 0,40 sampai 0,61. Kalau hanya dilatih dengan `data/sentences/`, AUC-nya 0,48, sama dengan menebak. Di kumpulan latihan ada 3.695 komentar berpemicu, dan sebagian besar belum dilabeli.
+
+Percobaan berikutnya, dengan label tambahan:
+
+1. `python training/audit.py paket suara` memilih 1.000 komentar berpemicu yang belum dilabeli, dalam 5 paket. Paket dibuat 29 Desember 2026. Tidak ada yang bertanda, karena semua komentar bertanda sudah masuk paket audit.
+2. Tempel ke ChatGPT dan Gemini. Simpan jawabannya di `data/mentah/suara/jawaban/<vendor>_<model>/`.
+3. `python training/audit.py periksa suara` memeriksa jawabannya, lalu simulasinya diulang.
+
+Batas yang ditetapkan sebelum ada jawaban: lanjut ke font hanya kalau presisi minimal 90% dengan minimal 70% kritik tetap ditandai.
+
+Hasilnya, 29 Desember 2026: batas itu tidak tercapai, jadi hitung suara tidak dipakai. Dua AI sepakat di 903 dari 1.000 komentar (223 kritik, 680 bukan). Setelah label itu ditambahkan, AUC naik dari 0,66 ke 0,70, dan presisi di 70% kritik hanya 85% (selang 95%: 76% sampai 92%). Dari beberapa varian yang dicoba, tidak ada yang melewati 85% di titik itu. Kalau batas skornya dipilih tanpa melihat komentar yang diuji, presisinya 89% dengan 44% kritik tetap ditandai.
 
 ## Data uji
 
-Bagian ini menjelaskan data uji pertama, `data/test/uji.jsonl`, yang sudah beku. Data uji kedua dibuat di Tahap 8 dari postingan publik dan berlabel dari juri. Isinya tetap tulisan manusia, tetapi hanya disimpan di `data/mentah/`. Sidik jari SHA-256-nya di-commit sebagai bukti bahwa isinya tidak berubah.
+Bagian ini menjelaskan data uji pertama, `data/test/uji.jsonl`, yang sudah beku. Data uji kedua dibuat di Tahap 8 dari dataset publik dan berlabel dari juri. Isinya tetap tulisan manusia, tetapi hanya disimpan di `data/mentah/`. Sidik jari SHA-256-nya di-commit sebagai bukti bahwa isinya tidak berubah.
+
+Cara melabeli data uji kedua:
+
+1. `python training/label.py paket` menulis paket berisi 200 kalimat ke `data/mentah/paket/`.
+2. Tempel setiap paket ke tiga AI dari vendor berbeda selain Claude, dalam obrolan baru. Simpan jawabannya di `data/mentah/jawaban/<nama AI>/` dengan nama yang sama, misalnya `jawaban/gemini/01.txt`.
+3. `python training/label.py periksa` melaporkan jawaban yang kurang atau rusak dan hasil suara terbanyak. Kalimat dihitung kritik kalau minimal dua AI menjawab K atau S, dan sarkas kalau minimal dua menjawab S.
+4. `python training/label.py bekukan` memilih 400 kritik langsung, 200 kritik sarkas, dan 600 bukan, lalu menulis sidik jarinya ke `data/test/uji2.sha256`.
+
+Komentar bertopik publik dan sarkas sengaja diperbanyak, jadi presisi di data ini tidak menggambarkan percakapan sehari-hari.
+
+Ada 16 paket berisi 3.189 kalimat, dinilai 28 Desember 2026 oleh ChatGPT 6.3 Astra Light, Gemini Helium, dan DeepSeek (tanpa mode berpikir dan pencarian). Nama model dicatat sesuai keterangan pemilik proyek. Paket 05 DeepSeek diulang sekali karena jumlah kritiknya janggal, dan yang dipakai jawaban ulangannya.
+
+| Pasangan | Sepakat kritik atau bukan | Kappa |
+|---|---|---|
+| ChatGPT dan Gemini | 89,5% | 0,70 |
+| Gemini dan DeepSeek | 87,3% | 0,64 |
+| ChatGPT dan DeepSeek | 85,7% | 0,56 |
+
+Suara terbanyaknya 481 kritik langsung, 208 sarkas, dan 2.500 bukan. Dari situ dibekukan 1.200 kalimat. `python training/label.py ukur` mengukur font pada data ini dan hanya mencetak angka, supaya kalimatnya tidak ikut memengaruhi pilihan frasa.
+
+Isi paket 01 sampai 12 tidak teracak rata: kalimat topik lain menumpuk di paket awal, dan paket 12 seluruhnya komentar publik bertanda sarkas. Nomornya dibiarkan karena sudah dijawab. Paket 13 dan seterusnya serta pemilihan saat pembekuan memakai pengacakan yang sudah diperbaiki.
 
 Data uji harus tulisan manusia, bukan keluaran model apa pun. Kalau sumbernya sama dengan data latihan, skornya akan terlihat lebih bagus dari kenyataan.
 

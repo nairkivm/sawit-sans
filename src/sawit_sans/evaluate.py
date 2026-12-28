@@ -106,12 +106,13 @@ def report(result, phrase_count, trigger_count, size):
 def main():
     samples = load_frozen()
     try:
-        phrases, triggers = load_data(DATA)
+        phrases, triggers, blockers = load_data(DATA)
     except ValueError as problem:
         raise SystemExit(str(problem))
     font = ROOT / "dist" / f"{FILE_NAME}.woff2"
     size = f"{font.stat().st_size / 1024:.1f} KB" if font.exists() else "belum dibuat"
-    text = report(evaluate(samples, Matcher(phrases, triggers)), len(phrases), len(triggers), size)
+    result = evaluate(samples, Matcher(phrases, triggers, blockers))
+    text = report(result, len(phrases), len(triggers), size)
     path = ROOT / "reports" / f"{date.today().isoformat()}.md"
     path.parent.mkdir(exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")

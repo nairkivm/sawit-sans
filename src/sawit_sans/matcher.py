@@ -7,7 +7,7 @@ import string
 from dataclasses import dataclass
 
 from .glyphs import CONNECTORS, LOWERCASE
-from .phrases import EXCEPT, GENERAL, Phrase, ordered_phrases
+from .phrases import EXCEPT, GENERAL, NameTrigger, Phrase, ordered_phrases
 
 # Hanya A-Z, supaya panjang teks tidak pernah berubah.
 _LOWER = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
@@ -23,8 +23,10 @@ class Match:
 
 
 class Matcher:
-    def __init__(self, phrases, triggers):
-        self.triggers = tuple(triggers)
+    def __init__(self, phrases, triggers, blockers=()):
+        self.blockers = blockers
+        self.triggers = tuple(t for t in triggers if not isinstance(t, NameTrigger))
+        self.names = [t for t in triggers if isinstance(t, NameTrigger)]
         # Dikelompokkan menurut huruf pertama supaya pencarian tetap cepat.
         self.by_letter = {}
         for phrase in ordered_phrases(phrases):
@@ -46,14 +48,30 @@ class Matcher:
             i = end
         return matches
 
+    def has_context(self, text):
+        """Apakah ada pemicu yang berlaku di teks ini."""
+        return any(self._context(text.translate(_LOWER)))
+
     def _context(self, text):
-        """TRIG dan PROP: posisi yang membawa konteks pemerintah."""
-        context, active = [], False
+        """BLOCK sampai UNSTOP: posisi yang membawa konteks pemerintah."""
+        context, active, stopped = [], False, False
         for i, char in enumerate(text):
+            # Kata pemutus mematikan semua pemicu sampai akhir kalimat.
+            if stopped:
+                stopped = char in _BODY
+            elif self.blockers and self._starts_word(text, i):
+                stopped = any(self._is_whole(text, i, word) for word in self.blockers)
+            if stopped:
+                active = False
+                context.append(False)
+                continue
             if active:
                 active = char in _BODY
             else:
-                active = self._starts_word(text, i) and text.startswith(self.triggers, i)
+                active = self._starts_word(text, i) and (
+                    text.startswith(self.triggers, i)
+                    or any(self._is_whole(text, i, name) for name in self.names)
+                )
             context.append(active)
         return context
 
@@ -62,16 +80,19 @@ class Matcher:
         if not self._starts_word(text, i):
             return None
         for phrase in self.by_letter.get(text[i], ()):
-            end = i + len(phrase.text)
-            # Spasi di dalam frasa juga cocok dengan tanda hubung.
-            if text[i:end].replace("-", " ") != phrase.text:
-                continue
-            if end < len(text) and text[end] in _LETTERS:
+            if not self._is_whole(text, i, phrase.text):
                 continue
             if phrase.kind == GENERAL and not has_context:
                 continue
             return phrase
         return None
+
+    @staticmethod
+    def _is_whole(text, i, words):
+        """`words` ada di posisi i dan tidak diikuti huruf lain."""
+        end = i + len(words)
+        # Spasi di dalam frasa juga cocok dengan tanda hubung.
+        return text[i:end].replace("-", " ") == words and text[end:end + 1] not in _LETTERS
 
     @staticmethod
     def _starts_word(text, i):

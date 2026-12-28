@@ -21,3 +21,48 @@ id,nama,jenis,peran,sumber,induk,penilai,status
 20,refly harun,aktivis,pakar hukum tata negara,model,,manusia,setuju
 21,refli harun,aktivis,,model,20,manusia,setuju
 22,said didu,aktivis,mantan sekretaris Kementerian BUMN,model,,manusia,setuju
+23,prabowo subianto,pejabat,presiden,model,,manusia,setuju
+24,prabowo,pejabat,,model,23,manusia,setuju
+25,wowo,ejekan,,model,23,manusia,setuju
+26,andi amran sulaiman,pejabat,wakil presiden sejak Desember 2026,model,,manusia,setuju
+27,amran sulaiman,pejabat,,model,26,manusia,setuju
+28,joko widodo,pejabat,mantan presiden,model,,manusia,setuju
+29,jokowi,pejabat,,model,28,manusia,setuju
+30,mulyono,ejekan,,model,28,manusia,tolak
+31,mukidi,ejekan,,model,28,manusia,tolak
+32,gibran rakabuming raka,pejabat,mantan wakil presiden,model,,manusia,setuju
+33,gibran,pejabat,,model,32,manusia,setuju
+34,fufufafa,ejekan,,model,32,manusia,setuju
+35,bahlil lahadalia,pejabat,menko hilirisasi dan transisi energi,model,,manusia,setuju
+36,bahlil,pejabat,,model,35,manusia,setuju
+37,bahlul,ejekan,,model,35,manusia,tolak
+38,dudung abdurachman,pejabat,menko politik dan keamanan,model,,manusia,setuju
+39,dudung abdurahman,pejabat,,model,38,manusia,setuju
+40,yusril ihza mahendra,pejabat,menko hukum dan HAM,model,,manusia,setuju
+41,yusril,pejabat,,model,40,manusia,tolak
+42,airlangga hartarto,pejabat,menko perekonomian,model,,manusia,setuju
+43,zulkifli hasan,pejabat,menko pangan,model,,manusia,setuju
+44,zulhas,pejabat,,model,43,manusia,setuju
+45,agus harimurti yudhoyono,pejabat,menko infrastruktur,model,,manusia,setuju
+46,ahy,pejabat,,model,45,manusia,setuju
+47,muhaimin iskandar,pejabat,menko pemberdayaan masyarakat,model,,manusia,setuju
+48,cak imin,pejabat,,model,47,manusia,setuju
+49,tito karnavian,pejabat,menteri dalam negeri,model,,manusia,setuju
+50,suahasil nazara,pejabat,menteri keuangan,model,,manusia,setuju
+51,purbaya yudhi sadewa,pejabat,mantan menteri keuangan,model,,manusia,setuju
+52,purbaya,pejabat,,model,51,manusia,setuju
+53,sri mulyani,pejabat,mantan menteri keuangan,model,,manusia,setuju
+54,raja juli antoni,pejabat,menteri kehutanan,model,,manusia,setuju
+55,natalius pigai,pejabat,menteri HAM,model,,manusia,setuju
+56,pigai,pejabat,,model,55,manusia,setuju
+57,fadli zon,pejabat,menteri kebudayaan,model,,manusia,setuju
+58,meutya hafid,pejabat,menteri komunikasi dan digital,model,,manusia,setuju
+59,maruarar sirait,pejabat,menteri perumahan,model,,manusia,setuju
+60,budi gunadi sadikin,pejabat,menteri kesehatan,model,,manusia,setuju
+61,nusron wahid,pejabat,menteri agraria,model,,manusia,setuju
+62,teddy indra wijaya,pejabat,sekretaris kabinet,model,,manusia,setuju
+63,hasan nasbi,pejabat,penasihat khusus presiden bidang komunikasi,model,,manusia,setuju
+64,suyudi ario seto,pejabat,kapolri,model,,manusia,setuju
+65,puan maharani,pejabat,ketua DPR,model,,manusia,setuju
+66,sufmi dasco ahmad,pejabat,wakil ketua DPR,model,,manusia,setuju
+67,dasco,pejabat,,model,66,manusia,setuju

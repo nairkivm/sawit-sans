@@ -47,15 +47,20 @@ Semua ada di fitur `calt`, dengan urutan berikut.
 
 | Urutan | Lookup | Tugas |
 |---|---|---|
-| 1 | `TRIG` | Mengubah kata pemicu menjadi `.gov` |
-| 2 | `PROP` | Meneruskan `.gov` ke kanan sampai batas kalimat |
-| 3 | `WORDEND` | Mengubah huruf terakhir setiap kata menjadi `.end` |
-| 4 | `PHR` | Mengubah frasa yang cocok menjadi `.flag` |
-| 5 | `CLEAN` | Mengembalikan sisa `.gov` dan `.end` ke glyph biasa |
+| 1 | `BLOCK` | Mengubah kata pemutus menjadi `.flag` untuk sementara |
+| 2 | `SPREAD` | Meneruskannya ke kanan sampai batas kalimat |
+| 3 | `TRIG` | Mengubah kata pemicu menjadi `.gov` |
+| 4 | `PROP` | Meneruskan `.gov` ke kanan sampai batas kalimat |
+| 5 | `UNSTOP` | Mengembalikan `.flag` sementara ke glyph biasa |
+| 6 | `WORDEND` | Mengubah huruf terakhir setiap kata menjadi `.end` |
+| 7 | `PHR` | Mengubah frasa yang cocok menjadi `.flag` |
+| 8 | `CLEAN` | Mengembalikan sisa `.gov` dan `.end` ke glyph biasa |
+
+`BLOCK` meminjam `.flag` supaya tidak butuh glyph baru. `TRIG` dan `PROP` tidak mengenali glyph itu, jadi pemicu di bagian yang terputus tidak berlaku. Frasa `jelas` tetap ditandai karena `UNSTOP` berjalan sebelum `PHR`.
 
 `PROP` bekerja karena GSUB memproses dari kiri ke kanan, dan konteks belakang melihat glyph yang sudah diganti. Satu aturan cukup untuk satu kalimat penuh.
 
-Potongan aturannya (`@L_x` berisi huruf kecil, besar, dan versi `.gov` dari huruf x; `@E_x` berisi versi `.end`-nya; spasi di dalam frasa menjadi `@GAP`, yaitu spasi atau tanda hubung):
+Potongan aturan tanpa kata pemutus (`@L_x` berisi huruf kecil, besar, dan versi `.gov` dari huruf x; `@E_x` berisi versi `.end`-nya; spasi di dalam frasa menjadi `@GAP`, yaitu spasi atau tanda hubung):
 
 ```fea
 lookup TOGOV { sub @B by @G; } TOGOV;
@@ -91,7 +96,9 @@ feature calt {
 } calt;
 ```
 
-Batas kata kanan diperiksa oleh `.end`: "lambatnya" tidak punya `t.end`, jadi "lambat" tidak cocok. Kalau frasa panjang tidak cocok, frasa pendek yang berawalan sama dicoba di aturan berikutnya.
+Pemicu dari `names.csv` harus cocok utuh, sedangkan `.end` belum ada saat `TRIG` berjalan. Jadi setiap nama didahului `ignore sub <nama> @LETTER;`. Nama yang menyambung huruf nama lain ditulis lebih dulu, karena `ignore` juga menghentikan aturan sesudahnya. `@LETTER` di sini hanya dipakai sebagai konteks belakang, jadi tidak bertumpuk dengan `@L_x` dan format 2 tetap bisa dipakai. Ejekan ditulis dua kali, sebagai pemicu dan sebagai frasa `jelas`.
+
+Batas kata kanan frasa diperiksa oleh `.end`: "lambatnya" tidak punya `t.end`, jadi "lambat" tidak cocok. Kalau frasa panjang tidak cocok, frasa pendek yang berawalan sama dicoba di aturan berikutnya.
 
 Pengecualian harus berada sebelum frasa yang lebih pendek. Urutan terpanjang lebih dulu sudah menjaminnya.
 
@@ -116,7 +123,6 @@ Jangan mengandalkan `aalt`, `liga`, atau JavaScript untuk penandaan.
 
 Belum dikerjakan. Perilakunya ada di `SPEC.md`.
 
-- **Nama pejabat dan ejekan (Tahap 9).** Pemicu dari `names.csv` bisa beberapa kata dan harus cocok utuh, jadi butuh batas kata kanan. `TRIG` sekarang berjalan sebelum `WORDEND`, sehingga urutannya perlu diubah. Ejekan tidak butuh glyph baru: `@L_x` di `PHR` sudah mengenali huruf `.gov`.
 - **Sarkasme (Tahap 10).** Kata pujian menyalakan konteks sendiri seperti `.gov`. Pujian dan pemicu bisa muncul di kalimat yang sama, jadi butuh kembaran untuk pujian dan untuk gabungan keduanya.
 - **Skor (Tahap 11).** Frasa berbobot berbeda memakai glyph `.flag` yang berbeda. Fitur `ss01` di GPOS melebarkan satu huruf per frasa sebesar bobotnya.
 

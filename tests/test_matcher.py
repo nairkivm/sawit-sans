@@ -51,11 +51,11 @@ def random_sentence(rng, phrases, triggers):
 
 def test_same_as_font(renderer):
     """Memakai semua baris data, apa pun statusnya. Font ini tidak pernah disimpan."""
-    phrases, triggers = load_data(DATA, status=None)
-    family = renderer.load(build_font(phrases, triggers)[0])
-    matcher = Matcher(phrases, triggers)
+    phrases, triggers, blockers = load_data(DATA, status=None)
+    family = renderer.load(build_font(phrases, triggers, blockers)[0])
+    matcher = Matcher(phrases, triggers, blockers)
     rng = random.Random(1)
-    lines = [random_sentence(rng, phrases, triggers) for _ in range(SENTENCES)]
+    lines = [random_sentence(rng, phrases, triggers + blockers) for _ in range(SENTENCES)]
 
     marks = 0
     for i in range(0, SENTENCES, LINES_PER_SHOT):
