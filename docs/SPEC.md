@@ -123,8 +123,9 @@ Dicek 28 Desember 2026, bukan nasihat hukum. Mahkamah Konstitusi [membatalkan pa
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-29 | Bobot 418 frasa terakhir diisi dari ChatGPT dan DeepSeek | Gemini menolak menjawab. Kedua juri lolos batas 60% yang ditetapkan sebelumnya (76% dan 62%); rinciannya di `docs/DATA.md` |
 | 2026-12-29 | Bibit 1, Kebun 2 sampai 3, Ekspansi Lahan mulai 4 | Usulan Claude. Satu frasa paling jauh sampai Kebun, jadi Ekspansi Lahan butuh minimal dua frasa |
-| 2026-12-29 | Bobot kosong dianggap 2 | 418 frasa belum dinilai siapa pun; 2 sama dengan ukuran pohon di versi 1, dan datanya tetap ditulis kosong |
+| 2026-12-29 | Bobot kosong dianggap 2 | Waktu itu 418 frasa belum dinilai siapa pun; 2 sama dengan ukuran pohon di versi 1, dan datanya tetap ditulis kosong |
 | 2026-12-29 | Bobot 162 frasa lama diisi dari nilai dua juri AI | Nilainya sudah ada dari putaran juri, waktu frasa itu dipakai sebagai pembanding; status dan penilainya tidak berubah |
 | 2026-12-29 | 9 kata pujian dan 30 frasa `sindir` masuk font | Disetujui pemilik proyek, kecuali "alhamdulillah". Ini bagian dari lelucon, bukan untuk menaikkan recall: polanya tidak muncul di data latihan |
 | 2026-12-29 | Lanjut ke tahap berikutnya walau presisi 85,7% dan 85,4%, di bawah target 90% | Keputusan pemilik proyek setelah buang frasa, kata pemutus, batas jarak, dan hitung suara dicoba. Target tidak diturunkan, dan angkanya ditulis apa adanya di README dan demo saat rilis |

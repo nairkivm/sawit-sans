@@ -122,7 +122,7 @@ Selesai kalau presisi tetap minimal 90%. Recall sarkasme dilaporkan tanpa target
 
 ## Tahap 11: Skor
 
-- [x] Ukuran pohon mengikuti bobot frasa (418 frasa belum punya bobot dan dianggap 2)
+- [x] Ukuran pohon mengikuti bobot frasa (bobot 418 frasa terakhir diisi dari ChatGPT dan DeepSeek)
 - [x] Fitur `ss01` yang menyimpan bobot di lebar huruf
 - [x] Demo menampilkan total per kalimat: Bibit, Kebun, atau Ekspansi Lahan
 

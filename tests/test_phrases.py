@@ -201,6 +201,10 @@ def test_jury_needs_two_vendors(folder):
         "frasa,lambat,google/gemini-3-pro,2026-12-28,85,umum,1,")
     with pytest.raises(ValueError, match="butuh nilai dari 2 vendor"):
         load_data(path)
+    # Nilai yang hanya berisi bobot tidak dihitung.
+    add("nilai.csv", "frasa,lambat,deepseek/x,2026-12-28,,,1,")
+    with pytest.raises(ValueError, match="butuh nilai dari 2 vendor"):
+        load_data(path)
     add("nilai.csv", "frasa,lambat,openai/gpt-5,2026-12-28,75,umum,1,")
     assert "lambat" in [p.text for p in load_data(path)[0]]
 
