@@ -130,6 +130,27 @@ Selesai kalau lebar teks normal tetap sama dan layout 1.000 kata di bawah 20 ms.
 
 ## Tahap 12: Rilis 2.0
 
-- [ ] Daftar nama dan ejekan dibaca sekali oleh pemilik proyek **[manusia]**
-- [ ] README, teks demo, dan paket unduhan diperbarui
-- [ ] Semua tes lolos, ukuran dan kecepatan dilaporkan
+- [x] Daftar nama dan ejekan dibaca sekali oleh pemilik proyek **[manusia]**
+- [x] README, teks demo, dan paket unduhan diperbarui
+- [x] Semua tes lolos, ukuran dan kecepatan dilaporkan: WOFF2 28,7 KB, layout 1.000 kata 16,2 ms
+- [ ] Rilis 2.0.0 diterbitkan di GitHub setelah disetujui pemilik proyek
+
+## Tahap 13: Tidak hanya mencocokkan frasa
+
+Permintaan pemilik proyek, 29 Desember 2026: sebisa mungkin rilis baru tidak hanya mencocokkan frasa. Rilis 2.0.0 ditahan dulu; bahannya sudah siap. Idenya, setiap kata punya nilai yang dipelajari dari data, lalu font menjumlahkannya sepanjang kalimat. Daftar frasa tetap menjadi dasar.
+
+- [x] Dataset komentar MBG diunduh setelah disetujui pemilik proyek, lalu diuji di komentar latihan kita: labelnya tidak membantu, lihat `docs/DATA.md`
+- [x] Tabel nilai kata dilatih, langsung dari label dan lewat IndoBERT
+- [x] Hasilnya diukur di komentar latihan bertopik campuran, dengan validasi silang: syarat tidak tercapai (recall non-sarkas 16,2%, presisi 73,0%), lihat `docs/DATA.md`
+- [ ] Kalau lolos, prototipe di font, dengan batas 20 ms dan 150 KB
+- [ ] Kedua data uji diukur sekali, lalu pemilik proyek memutuskan rilisnya
+
+Sarkasme dinilai terpisah, atas usul pemilik proyek. Yang menentukan lanjut atau tidak adalah kritik non-sarkas:
+
+| Ukuran di komentar latihan | Font sekarang | Syarat lanjut (usulan) |
+|---|---|---|
+| Presisi, semua tanda | 75,5% | tidak lebih rendah |
+| Recall kritik non-sarkas | 15,0% | minimal 30% |
+| Recall kritik sarkas | 11,8% | dilaporkan, tanpa syarat |
+
+Presisi tidak dipisah, karena tanda di kritik sarkas juga benar. Kritik dihitung sarkas atau non-sarkas kalau kedua juri sepakat: 305 non-sarkas, 51 sarkas, dan 23 diperselisihkan. Target presisi 90% untuk data uji tidak berubah.
