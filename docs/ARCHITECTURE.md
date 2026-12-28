@@ -5,7 +5,7 @@
 ```
 kalimat sintetis + tulisan manusia
   -> model kecil mengusulkan frasa
-  -> manusia menyetujui (data/phrases.csv)
+  -> juri AI atau manusia menyetujui (data/phrases.csv, triggers.csv, names.csv)
   -> generator menulis calt.fea
   -> fontTools mengompilasi ke Inter
   -> dist/SawitSans.ttf + .woff2
@@ -17,7 +17,7 @@ Model berhenti di tahap usulan. Font hanya berisi daftar aturan hasil kompilasi.
 
 ```
 src/sawit_sans/   phrases.py  fea.py  glyphs.py  kerning.py  build.py  matcher.py  testset.py  evaluate.py
-data/             phrases.csv  triggers.csv  sentences/  test/
+data/             phrases.csv  triggers.csv  names.csv  nilai.csv  sentences/  test/  mentah/ (tidak di-commit)
 training/         sentences.py  mine.py
 tests/            unit dan render Chrome
 demo/             index.html
@@ -111,6 +111,14 @@ Satu subtabel juga dibatasi offset 16 bit. `fea.py` membagi aturan rata ke beber
 Dengan data yang lebih besar (dicoba mulai 900 frasa), build mencetak "Contextual format 3 ... overflowed". Itu hanya calon format yang gugur, bukan tanda font rusak.
 
 Jangan mengandalkan `aalt`, `liga`, atau JavaScript untuk penandaan.
+
+## Rencana versi 2.0
+
+Belum dikerjakan. Perilakunya ada di `SPEC.md`.
+
+- **Nama pejabat dan ejekan (Tahap 9).** Pemicu dari `names.csv` bisa beberapa kata dan harus cocok utuh, jadi butuh batas kata kanan. `TRIG` sekarang berjalan sebelum `WORDEND`, sehingga urutannya perlu diubah. Ejekan tidak butuh glyph baru: `@L_x` di `PHR` sudah mengenali huruf `.gov`.
+- **Sarkasme (Tahap 10).** Kata pujian menyalakan konteks sendiri seperti `.gov`. Pujian dan pemicu bisa muncul di kalimat yang sama, jadi butuh kembaran untuk pujian dan untuk gabungan keduanya.
+- **Skor (Tahap 11).** Frasa berbobot berbeda memakai glyph `.flag` yang berbeda. Fitur `ss01` di GPOS melebarkan satu huruf per frasa sebesar bobotnya.
 
 ## GPOS
 

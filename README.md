@@ -10,7 +10,7 @@ Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan
 
 ## Status
 
-Versi 1.1.1. Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat ini ada 620 frasa dan 99 pemicu. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
+Versi 1.1.1. Font dibuat dari daftar di `data/`. Saat ini ada 620 frasa, termasuk nama tokoh, dan 99 pemicu. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
 
 ## Cara kerja
 
@@ -53,7 +53,7 @@ Warna merahnya memakai tabel warna font (COLR dan CPAL), sedangkan hurufnya teta
 
 ### Dari daftar frasa ke font
 
-1. Usulan frasa dikumpulkan di `data/phrases.csv`, dan kata pemicu di `data/triggers.csv`.
+1. Usulan frasa dikumpulkan di `data/phrases.csv`, nama tokoh di `data/names.csv`, dan kata pemicu di `data/triggers.csv`.
 2. Manusia meninjau setiap baris. Hanya yang berstatus `setuju` yang masuk font.
 3. `src/sawit_sans/fea.py` mengubah daftar itu menjadi aturan OpenType.
 4. fontTools memasukkan aturan dan kembaran hurufnya ke font Inter, lalu menyimpannya sebagai TTF dan WOFF2.

@@ -13,13 +13,13 @@ sawit-sans adalah font OpenType parodi. Saat orang mengetik bahasa Indonesia, fr
 ## Aturan keras
 
 1. Teks tidak pernah berubah. Font hanya menambah garis bawah. Jangan mengganti, menyensor, menyisipkan, atau menyembunyikan huruf.
-2. Lebar huruf bertanda harus sama persis dengan huruf biasa.
-3. Font akhir tidak memuat WASM, model yang berjalan live, atau akses jaringan.
-4. Model hanya mengusulkan frasa. Frasa masuk font setelah manusia mengisi `status=setuju`. Jangan mengisi status itu sendiri.
-5. Nama orang di daftar frasa hanya boleh untuk tokoh publik terkenal yang dikenal mengkritik kebijakan pemerintah, dan tetap menunggu `status=setuju` dari pemilik proyek. Nama orang lain tidak boleh. Pemicu tidak memuat nama orang; jabatan dan lembaga boleh.
-6. Jangan membuat ekstensi browser, scraper, atau fitur yang memindai, menilai, atau mendata tulisan orang lain.
+2. Lebar huruf bertanda harus sama persis dengan huruf biasa. Satu-satunya pengecualian adalah fitur skor `ss01`, yang mati secara bawaan dan hanya dinyalakan di salinan teks tersembunyi.
+3. Font akhir tidak memuat WASM, model yang berjalan live, atau akses jaringan. JavaScript di demo boleh mengukur lebar teks untuk menampilkan skor, tetapi tidak boleh mendeteksi atau menandai frasa.
+4. Claude boleh mengusulkan, tetapi tidak menilai. Isi `data/` masuk font setelah berstatus `setuju`, yang ditetapkan pemilik proyek (`penilai=manusia`) atau skrip dari nilai dua juri AI beda vendor selain Claude (`penilai=juri`, nilainya di `data/nilai.csv`). Jangan mengarang status, nilai, atau bobot.
+5. Nama orang hanya boleh ada di `data/names.csv`, dan hanya untuk tokoh publik: aktivis yang dikenal mengkritik pemerintah, pejabat, dan ejekan untuk pejabat. Nama warga biasa tidak boleh. Ejekan yang memuat SARA atau hinaan fisik juga tidak boleh.
+6. Jangan membuat ekstensi browser atau fitur yang memindai, menilai, atau mendata orang. Data dari Reddit dan X hanya boleh diambil lewat Panggil.net untuk data latihan dan data uji, dengan total biaya maksimal Rp10.000. Teks mentahnya hanya disimpan di `data/mentah/`, yang tidak ikut di-commit, tanpa nama akun.
 7. Jangan memakai logo Bakom, lambang Garuda, atau tampilan yang menyerupai situs resmi. Halaman demo selalu memuat teks parodi dari `docs/SPEC.md`.
-8. Jangan mengubah data uji atau menurunkan target supaya tes lolos. Laporkan angkanya apa adanya.
+8. Jangan mengubah data uji atau menurunkan target supaya tes lolos. Laporkan angkanya apa adanya. Data uji dibekukan sebelum ada frasa yang dipilih dari data baru.
 
 ## Stack
 
@@ -29,7 +29,7 @@ Python 3.11+, `fonttools[woff]`, `scikit-learn`, `pytest`, Playwright dengan Chr
 
 Target perintah berikut dibuat di tahap 1. Perbarui bagian ini kalau namanya berubah.
 
-- `make build`: memeriksa `data/`, lalu membuat font ke `dist/` dari baris `setuju`. Berhenti kalau CSV salah atau belum ada frasa `setuju`
+- `make build`: memeriksa `data/`, lalu membuat font ke `dist/` dari baris `setuju`. Berhenti kalau CSV salah, belum ada frasa `setuju`, atau ada baris `setuju` yang belum didukung font
 - `make test`: menjalankan tes unit dan tes render di Chrome
 - `make eval`: menghitung presisi dan recall dari data uji
 - `make speed`: mengukur waktu layout 1.000 kata di Chrome

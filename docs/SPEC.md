@@ -75,6 +75,38 @@ Angka berikut adalah target awal, bukan hasil pengukuran.
 
 Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lolos tidak terasa.
 
+## Versi 2.0
+
+Bagian ini belum ada di font. Urutan kerjanya ada di `PLAN.md`, dan kasus ujinya pindah ke tabel wajib saat tahapnya dikerjakan.
+
+### Nama tokoh
+
+| Jenis | Ditandai | Menjadi pemicu |
+|---|---|---|
+| `aktivis` | Ya, tanpa butuh pemicu | Tidak |
+| `pejabat` | Tidak | Ya |
+| `ejekan` | Ya, tanpa butuh pemicu | Ya |
+
+- Nama harus cocok utuh di kedua sisi, berbeda dari pemicu biasa yang boleh diberi akhiran.
+- Nama boleh terdiri dari beberapa kata.
+- Nama yang juga nama pasaran, misalnya "Mulyono", hanya masuk kalau presisinya terbukti aman di data uji.
+
+### Sarkasme
+
+- Sindiran tetap, misalnya "luar biasa sekali negeri ini", masuk sebagai frasa biasa. Frasa tidak bisa memuat koma, jadi sindiran yang terpotong koma memakai cara berikutnya.
+- Frasa kelas `sindir` ditandai kalau ada kata pujian sebelumnya di kalimat yang sama. Contoh: di "Hebat, banjir lagi" yang ditandai "banjir lagi". Tanpa pujian, "Banjir lagi" tidak ditandai.
+- Sarkasme yang butuh pengetahuan tentang kejadian nyata, misalnya "Wah, jalannya mulus sekali", tetap tidak terdeteksi.
+
+### Skor
+
+- Setiap frasa punya bobot 1 sampai 3. Makin besar bobotnya, makin besar pohon sawitnya. Nama yang ditandai selalu berbobot 1.
+- Skor kalimat adalah jumlah bobot frasa yang ditandai. Demo menampilkannya sebagai Bibit, Kebun, atau Ekspansi Lahan. Batasnya ditentukan di Tahap 11.
+- Font menyimpan bobot di lebar huruf lewat fitur `ss01`, yang mati secara bawaan. Demo menyalakannya di salinan teks tersembunyi, lalu mengukur selisih lebarnya. Caranya meniru Slop Sans.
+
+### Catatan hukum
+
+Dicek 28 Desember 2026, bukan nasihat hukum. Mahkamah Konstitusi [membatalkan pasal penghinaan pemerintah dan lembaga negara](https://www.hukumonline.com/berita/a/mk-batalkan-pasal-penghinaan-pemerintah--apa-dampaknya-bagi-kebebasan-kritik-lt6abfa0d6577d8) pada 2026. Pasal penghinaan presiden dan wakil presiden masih berlaku, tetapi [hanya bisa dituntut lewat aduan mereka sendiri](https://www.mkri.id/berita/delik-penghinaan-presiden-hanya-dapat-dituntut-berdasarkan-aduan-presiden-wapres-25579). Karena itu daftar nama dan ejekan dibaca pemilik proyek sebelum rilis.
+
 ## Halaman demo
 
 - Kotak ketik besar dengan contoh kalimat yang bisa diklik.
@@ -89,6 +121,12 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-28 | Nama pejabat dan ejekannya boleh dipakai: nama pejabat menjadi pemicu, ejekan menjadi pemicu sekaligus ditandai | Permintaan pemilik proyek; menggantikan keputusan 27 Desember tentang nama sebagai pemicu |
+| 2026-12-28 | Status boleh ditetapkan dua juri AI beda vendor selain Claude, tidak lagi harus manusia | Permintaan pemilik proyek supaya lebih objektif; Claude yang mengusulkan, jadi tidak ikut menilai |
+| 2026-12-28 | Data dari Reddit dan X boleh diambil lewat Panggil.net, maksimal Rp10.000 | Permintaan pemilik proyek; teks mentah tidak di-commit karena tulisan orang lain |
+| 2026-12-28 | Versi 2.0 mengenali pola sarkasme dan punya skor | Permintaan pemilik proyek; menjadi pembeda dari Wowo Sans dan Sopan Sans, yang mengganti kata |
+| 2026-12-28 | Semua nama orang dipindah ke `data/names.csv` dengan kolom peran publik | Satu tempat untuk ditinjau; ejekan wajib menunjuk ke seorang pejabat, jadi warga biasa tidak bisa masuk |
+| 2026-12-28 | Build berhenti kalau ada baris `setuju` yang belum didukung font | Baris yang disetujui tidak boleh hilang diam-diam dari font |
 | 2026-12-28 | Versi naik ke 1.1.1 | Aturan font lebih cepat dan berkasnya lebih kecil dengan tanda yang sama, dan README paket menjelaskan bahwa CapCut di HP tidak didukung |
 | 2026-12-28 | Aturan font dikelompokkan per kelas huruf, dan `compact.py` dihapus | Layout sekitar dua kali lebih cepat dan WOFF2 turun dari 39 ke 19 KB, dengan tanda yang sama persis; salinan yang dulu dipadatkan tidak muncul lagi |
 | 2026-12-27 | Halaman demo memuat tautan dukungan ke Trakteer | Permintaan pemilik proyek; hanya tautan biasa, jadi CSP tetap menutup semua koneksi selain font |
@@ -128,7 +166,6 @@ Tanyakan ke pemilik proyek saat tahapnya tiba. Pakai usulan sebagai nilai sement
 
 | Pertanyaan | Usulan | Diperlukan di |
 |---|---|---|
-| Apakah "presiden" jadi pemicu | Tidak di v1, karena pasalnya diatur terpisah dari lembaga negara | Tahap 2 |
+| Apakah kata "presiden" dan "wapres" jadi pemicu | Ya, dinilai juri bersama nama pejabat | Tahap 9 |
 | BUMN, polisi, TNI jadi pemicu | Nanti | Setelah v1 |
-| Skor "tingkat kritik" | Tunda ke v2 | Tahap 6 |
 | Angka dan simbol di frasa atau pemicu: "11 + 6 = 17", "8 + 2 = 11", "warga penghasilan 22 ribu", "warga penghasilan 22000", "voter 02" | Belum didukung, jadi tidak ada di `data/` | Setelah v1 |

@@ -8,7 +8,7 @@ from datetime import date
 
 from .build import DATA, FILE_NAME, ROOT
 from .matcher import Matcher
-from .phrases import CLEAR, GENERAL, load_phrases, load_triggers
+from .phrases import CLEAR, GENERAL, load_data
 from .testset import CRITIC, load_frozen
 
 TARGET_PRECISION = 0.9
@@ -106,8 +106,7 @@ def report(result, phrase_count, trigger_count, size):
 def main():
     samples = load_frozen()
     try:
-        phrases = load_phrases(DATA / "phrases.csv")
-        triggers = load_triggers(DATA / "triggers.csv")
+        phrases, triggers = load_data(DATA)
     except ValueError as problem:
         raise SystemExit(str(problem))
     font = ROOT / "dist" / f"{FILE_NAME}.woff2"

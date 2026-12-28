@@ -6,7 +6,7 @@ import pytest
 
 from sawit_sans.build import DATA, build_font
 from sawit_sans.matcher import Matcher
-from sawit_sans.phrases import load_phrases, load_triggers
+from sawit_sans.phrases import load_data
 from conftest import PROTOTYPE_PHRASES, PROTOTYPE_TRIGGERS
 from test_render import spec_cases
 
@@ -51,8 +51,7 @@ def random_sentence(rng, phrases, triggers):
 
 def test_same_as_font(renderer):
     """Memakai semua baris data, apa pun statusnya. Font ini tidak pernah disimpan."""
-    phrases = load_phrases(DATA / "phrases.csv", status=None)
-    triggers = load_triggers(DATA / "triggers.csv", status=None)
+    phrases, triggers = load_data(DATA, status=None)
     family = renderer.load(build_font(phrases, triggers)[0])
     matcher = Matcher(phrases, triggers)
     rng = random.Random(1)

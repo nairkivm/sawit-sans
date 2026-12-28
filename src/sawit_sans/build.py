@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 from .fea import build_fea
 from .glyphs import add_twins, body_glyphs, letter_glyphs, subset_inter
 from .kerning import extend_kerning
-from .phrases import GENERAL, load_phrases, load_triggers
+from .phrases import GENERAL, load_data
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -95,12 +95,11 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     try:
-        phrases = load_phrases(DATA / "phrases.csv")
-        triggers = load_triggers(DATA / "triggers.csv")
+        phrases, triggers = load_data(DATA)
     except ValueError as problem:
         raise SystemExit(str(problem))
     if not phrases:
-        raise SystemExit("Belum ada frasa berstatus setuju di data/phrases.csv.")
+        raise SystemExit("Belum ada frasa atau nama berstatus setuju di data/.")
     if not triggers and any(p.kind == GENERAL for p in phrases):
         print("Peringatan: belum ada pemicu setuju, jadi frasa kelas umum tidak akan ditandai.")
     font, fea = build_font(phrases, triggers)

@@ -6,4 +6,6 @@ dist/
 demo/fonts/
 training/prompts/
 reports/sampel.csv
+# Teks mentah dari Reddit dan X, lihat aturan 6 di AGENTS.md.
+data/mentah/
 bakom-sans-docs.zip

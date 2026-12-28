@@ -1,0 +1,23 @@
+id,nama,jenis,peran,sumber,induk,penilai,status
+1,pandji pragiwaksono,aktivis,komika,manual,,manusia,setuju
+2,panji pragiwaksono,aktivis,,model,1,manusia,setuju
+3,pandji,aktivis,,model,1,manusia,setuju
+4,zainal arifin mochtar,aktivis,dosen hukum tata negara,manual,,manusia,setuju
+5,zainal arifin muchtar,aktivis,,model,4,manusia,setuju
+6,zainal mochtar,aktivis,,model,4,manusia,setuju
+7,feri amsari,aktivis,dosen hukum tata negara,manual,,manusia,setuju
+8,ferry amsari,aktivis,,model,7,manusia,setuju
+9,fery amsari,aktivis,,model,7,manusia,setuju
+10,bivitri susanti,aktivis,dosen hukum tata negara,model,,manusia,setuju
+11,bivitri,aktivis,,model,10,manusia,setuju
+12,rocky gerung,aktivis,pengamat politik,model,,manusia,tolak
+13,roky gerung,aktivis,,model,12,manusia,tolak
+14,haris azhar,aktivis,pegiat HAM,model,,manusia,setuju
+15,haris azar,aktivis,,model,14,manusia,setuju
+16,usman hamid,aktivis,pegiat HAM,model,,manusia,setuju
+17,dandhy laksono,aktivis,pembuat film dokumenter,model,,manusia,setuju
+18,dandhy dwi laksono,aktivis,,model,17,manusia,setuju
+19,dandi laksono,aktivis,,model,17,manusia,setuju
+20,refly harun,aktivis,pakar hukum tata negara,model,,manusia,setuju
+21,refli harun,aktivis,,model,20,manusia,setuju
+22,said didu,aktivis,mantan sekretaris Kementerian BUMN,model,,manusia,setuju
