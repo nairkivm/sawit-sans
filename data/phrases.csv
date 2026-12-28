@@ -71,13 +71,13 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 92,keparat,umum,lainnya,model,,,manusia,setuju
 93,kampret,umum,lainnya,model,,,manusia,setuju
 94,begundal,umum,lainnya,model,,,manusia,setuju
-95,anjing,umum,lainnya,medsos,,,manusia,setuju
+95,anjing,umum,lainnya,medsos,,,manusia,tolak
 96,anjir,umum,lainnya,model,95,,manusia,setuju
 97,anjeng,umum,lainnya,model,95,,manusia,setuju
 98,anjg,umum,lainnya,model,95,,manusia,setuju
 99,anying,umum,lainnya,model,95,,manusia,setuju
 100,babi,umum,lainnya,model,,,manusia,setuju
-101,asu,umum,lainnya,model,,,manusia,setuju
+101,asu,umum,lainnya,model,,,manusia,tolak
 102,tai,umum,lainnya,medsos,,,manusia,setuju
 103,taik,umum,lainnya,model,102,,manusia,setuju
 104,taek,umum,lainnya,model,102,,manusia,setuju
@@ -92,7 +92,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 113,ngentod,umum,lainnya,model,112,,manusia,setuju
 114,ndasmu,umum,lainnya,medsos,,,manusia,setuju
 115,matamu,umum,lainnya,model,,,manusia,setuju
-116,bacot,umum,lainnya,model,,,manusia,setuju
+116,bacot,umum,lainnya,model,,,manusia,tolak
 117,banyak bacot,umum,lainnya,model,116,,manusia,setuju
 118,songong,umum,lainnya,medsos,,,manusia,setuju
 119,badut,umum,lainnya,model,,,manusia,setuju
@@ -130,7 +130,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 151,bukan pembohong,kecuali,lainnya,model,,,manusia,setuju
 152,cuma pencitraan,jelas,komunikasi,manual,,,manusia,setuju
 153,janji palsu,jelas,komunikasi,manual,,,manusia,setuju
-154,omong doang,jelas,komunikasi,manual,,,manusia,setuju
+154,omong doang,jelas,komunikasi,manual,,,manusia,tolak
 155,pajak naik terus,jelas,ekonomi,manual,,,manusia,setuju
 156,lambat,umum,layanan,manual,,,manusia,setuju
 157,gagal total,umum,lainnya,manual,,,manusia,setuju
@@ -174,7 +174,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 195,pejabat titipan,jelas,lainnya,model,,,manusia,setuju
 196,berkedok dinas,jelas,lainnya,model,,,manusia,setuju
 197,birokrasinya berbelit,jelas,layanan,model,,,manusia,setuju
-198,salah sasaran,umum,ekonomi,model,,,manusia,setuju
+198,salah sasaran,umum,ekonomi,model,,,manusia,tolak
 199,foya foya,umum,ekonomi,model,,,manusia,setuju
 200,dipersulit,umum,ekonomi,model,,,manusia,setuju
 201,memeras,umum,ekonomi,model,,,manusia,setuju
@@ -204,7 +204,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 225,semrawut,umum,infrastruktur,model,,,manusia,setuju
 226,setipis kerupuk,umum,infrastruktur,model,,,manusia,setuju
 227,kayak kubangan,umum,infrastruktur,model,,,manusia,setuju
-228,mercusuar,umum,infrastruktur,model,,,manusia,setuju
+228,mercusuar,umum,infrastruktur,model,,,manusia,tolak
 229,saling lempar,umum,infrastruktur,model,,,manusia,setuju
 230,lempar tanggung jawab,umum,infrastruktur,model,,,manusia,setuju
 231,saling tunjuk,umum,infrastruktur,model,,,manusia,setuju
@@ -227,7 +227,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 248,keteteran,umum,layanan,model,,,manusia,setuju
 249,jutek,umum,layanan,model,,,manusia,setuju
 250,semaunya,umum,layanan,model,,,manusia,setuju
-251,seenaknya,umum,layanan,model,,,manusia,setuju
+251,seenaknya,umum,layanan,model,,,manusia,tolak
 252,setengah hati,umum,layanan,model,,,manusia,setuju
 253,nunggu viral,umum,layanan,model,,,manusia,setuju
 254,telat terus,umum,layanan,model,,,manusia,setuju
@@ -237,7 +237,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 258,bikin emosi,umum,layanan,model,,,manusia,setuju
 259,ngaco,umum,layanan,model,,,manusia,setuju
 260,payah,umum,layanan,model,,,manusia,setuju
-261,kacau,umum,layanan,model,,,manusia,setuju
+261,kacau,umum,layanan,model,,,manusia,tolak
 262,kacau balau,umum,layanan,model,,,manusia,setuju
 263,berantakan,umum,layanan,model,,,manusia,setuju
 264,bobrok,umum,layanan,model,,,manusia,setuju
@@ -304,7 +304,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 325,sok bijak,umum,komunikasi,model,,,manusia,setuju
 326,malah bercanda,umum,komunikasi,model,,,manusia,setuju
 327,malah curhat,umum,komunikasi,model,,,manusia,setuju
-328,buzzer,umum,komunikasi,model,,,manusia,setuju
+328,buzzer,umum,komunikasi,model,,,manusia,tolak
 329,sibuk ngonten,umum,komunikasi,model,,,manusia,setuju
 330,klarifikasi terus,umum,komunikasi,model,,,manusia,setuju
 331,hasilnya nol,umum,komunikasi,model,,,manusia,setuju
@@ -547,7 +547,7 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 568,nggak bisa dipegang,umum,komunikasi,model,,,manusia,setuju
 569,merasa paling benar,umum,komunikasi,model,,,manusia,setuju
 570,ngotot,umum,komunikasi,model,,,manusia,setuju
-571,nyalahin,umum,komunikasi,model,,,manusia,setuju
+571,nyalahin,umum,komunikasi,model,,,manusia,tolak
 572,ke mana aja,umum,bencana,model,,,manusia,setuju
 573,kemana aja,umum,bencana,model,572,,manusia,setuju
 574,diam saja,umum,bencana,model,,,manusia,setuju
@@ -599,319 +599,532 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 620,jangan sampai kecolongan,kecuali,bencana,model,,,manusia,setuju
 621,tidak kecolongan,kecuali,bencana,model,620,,manusia,setuju
 622,bukan akal akalan,kecuali,komunikasi,model,,,manusia,setuju
-623,gk becus,umum,layanan,model,23,,,usulan
-624,tdk becus,umum,layanan,model,23,,,usulan
-625,gk jelas,umum,komunikasi,model,390,,,usulan
+623,gk becus,umum,layanan,model,23,2,juri,setuju
+624,tdk becus,umum,layanan,model,23,2,juri,setuju
+625,gk jelas,umum,komunikasi,model,390,1,juri,setuju
 626,tdk jelas,umum,komunikasi,model,390,,,usulan
-627,gk peduli,umum,layanan,model,360,,,usulan
-628,tdk peduli,umum,layanan,model,360,,,usulan
-629,gk adil,umum,hukum,model,363,,,usulan
-630,tdk adil,umum,hukum,model,363,,,usulan
-631,gk transparan,umum,ekonomi,model,348,,,usulan
-632,tdk transparan,umum,ekonomi,model,348,,,usulan
-633,gk masuk akal,umum,ekonomi,model,345,,,usulan
-634,tdk masuk akal,umum,ekonomi,model,345,,,usulan
-635,gk kompeten,umum,layanan,model,53,,,usulan
-636,tdk kompeten,umum,layanan,model,53,,,usulan
-637,gk peka,umum,komunikasi,model,38,,,usulan
-638,ga peka,umum,komunikasi,model,38,,,usulan
-639,tdk peka,umum,komunikasi,model,38,,,usulan
-640,gk punya malu,umum,lainnya,model,46,,,usulan
-641,gk tau malu,umum,lainnya,model,46,,,usulan
-642,gk punya otak,umum,lainnya,model,135,,,usulan
-643,gk ada otak,umum,lainnya,model,135,,,usulan
-644,gk punya hati,umum,bencana,model,375,,,usulan
-645,gk punya empati,umum,bencana,model,378,,,usulan
-646,ga punya empati,umum,bencana,model,378,,,usulan
-647,gk ada empati,umum,bencana,model,381,,,usulan
-648,ga ada empati,umum,bencana,model,381,,,usulan
-649,gk guna,umum,layanan,model,457,,,usulan
-650,tdk berguna,umum,layanan,model,457,,,usulan
-651,kagak guna,umum,layanan,model,457,,,usulan
-652,gk beres,umum,layanan,model,466,,,usulan
-653,tidak beres,umum,layanan,model,466,,,usulan
-654,gk nyambung,umum,komunikasi,model,384,,,usulan
-655,gk serius,umum,layanan,model,462,,,usulan
-656,gk mikir,umum,lainnya,model,483,,,usulan
-657,tidak mikir,umum,lainnya,model,483,,,usulan
-658,gk amanah,umum,hukum,model,471,,,usulan
-659,tidak amanah,umum,hukum,model,471,,,usulan
-660,gk tau diri,umum,lainnya,model,476,,,usulan
-661,gk konsisten,umum,komunikasi,model,387,,,usulan
-662,ga konsisten,umum,komunikasi,model,387,,,usulan
-663,gk manusiawi,umum,layanan,model,357,,,usulan
-664,ga manusiawi,umum,layanan,model,357,,,usulan
-665,gk tepat sasaran,umum,ekonomi,model,351,,,usulan
-666,ga tepat sasaran,umum,ekonomi,model,351,,,usulan
-667,pencitraan doang,umum,komunikasi,model,305,,,usulan
-668,pencitraan mulu,umum,komunikasi,model,305,,,usulan
-669,pencitraan terus,umum,komunikasi,model,305,,,usulan
-670,pencitraan murahan,umum,komunikasi,model,305,,,usulan
-671,wacana doang,umum,komunikasi,model,306,,,usulan
-672,wacana mulu,umum,komunikasi,model,306,,,usulan
-673,wacana terus,umum,komunikasi,model,306,,,usulan
-674,blunder mulu,umum,komunikasi,model,320,,,usulan
-675,blunder terus,umum,komunikasi,model,320,,,usulan
-676,ngeles mulu,umum,komunikasi,model,317,,,usulan
-677,ngeles terus,umum,komunikasi,model,317,,,usulan
-678,bacot doang,umum,lainnya,model,116,,,usulan
-679,modal bacot,umum,lainnya,model,116,,,usulan
-680,gobloknya,umum,lainnya,model,73,,,usulan
-681,tololnya,umum,lainnya,model,77,,,usulan
+627,gk peduli,umum,layanan,model,360,1,juri,setuju
+628,tdk peduli,umum,layanan,model,360,2,juri,setuju
+629,gk adil,umum,hukum,model,363,2,juri,setuju
+630,tdk adil,umum,hukum,model,363,2,juri,setuju
+631,gk transparan,umum,ekonomi,model,348,2,juri,setuju
+632,tdk transparan,umum,ekonomi,model,348,2,juri,setuju
+633,gk masuk akal,umum,ekonomi,model,345,1,juri,setuju
+634,tdk masuk akal,umum,ekonomi,model,345,1,juri,setuju
+635,gk kompeten,umum,layanan,model,53,2,juri,setuju
+636,tdk kompeten,umum,layanan,model,53,2,juri,setuju
+637,gk peka,umum,komunikasi,model,38,1,juri,setuju
+638,ga peka,umum,komunikasi,model,38,1,juri,setuju
+639,tdk peka,umum,komunikasi,model,38,1,juri,setuju
+640,gk punya malu,umum,lainnya,model,46,3,juri,setuju
+641,gk tau malu,umum,lainnya,model,46,3,juri,setuju
+642,gk punya otak,umum,lainnya,model,135,2,juri,setuju
+643,gk ada otak,umum,lainnya,model,135,3,juri,setuju
+644,gk punya hati,umum,bencana,model,375,2,juri,setuju
+645,gk punya empati,umum,bencana,model,378,2,juri,setuju
+646,ga punya empati,umum,bencana,model,378,2,juri,setuju
+647,gk ada empati,umum,bencana,model,381,2,juri,setuju
+648,ga ada empati,umum,bencana,model,381,2,juri,setuju
+649,gk guna,umum,layanan,model,457,2,juri,setuju
+650,tdk berguna,umum,layanan,model,457,2,juri,setuju
+651,kagak guna,umum,layanan,model,457,2,juri,setuju
+652,gk beres,umum,layanan,model,466,2,juri,setuju
+653,tidak beres,umum,layanan,model,466,2,juri,setuju
+654,gk nyambung,umum,komunikasi,model,384,1,juri,setuju
+655,gk serius,umum,layanan,model,462,1,juri,setuju
+656,gk mikir,umum,lainnya,model,483,2,juri,setuju
+657,tidak mikir,umum,lainnya,model,483,2,juri,setuju
+658,gk amanah,umum,hukum,model,471,2,juri,setuju
+659,tidak amanah,umum,hukum,model,471,2,juri,setuju
+660,gk tau diri,umum,lainnya,model,476,2,juri,setuju
+661,gk konsisten,umum,komunikasi,model,387,2,juri,setuju
+662,ga konsisten,umum,komunikasi,model,387,1,juri,setuju
+663,gk manusiawi,umum,layanan,model,357,3,juri,setuju
+664,ga manusiawi,umum,layanan,model,357,2,juri,setuju
+665,gk tepat sasaran,umum,ekonomi,model,351,2,juri,setuju
+666,ga tepat sasaran,umum,ekonomi,model,351,1,juri,setuju
+667,pencitraan doang,umum,komunikasi,model,305,2,juri,setuju
+668,pencitraan mulu,umum,komunikasi,model,305,2,juri,setuju
+669,pencitraan terus,umum,komunikasi,model,305,2,juri,setuju
+670,pencitraan murahan,umum,komunikasi,model,305,2,juri,setuju
+671,wacana doang,umum,komunikasi,model,306,2,juri,setuju
+672,wacana mulu,umum,komunikasi,model,306,2,juri,setuju
+673,wacana terus,umum,komunikasi,model,306,2,juri,setuju
+674,blunder mulu,umum,komunikasi,model,320,2,juri,setuju
+675,blunder terus,umum,komunikasi,model,320,2,juri,setuju
+676,ngeles mulu,umum,komunikasi,model,317,2,juri,setuju
+677,ngeles terus,umum,komunikasi,model,317,2,juri,setuju
+678,bacot doang,umum,lainnya,model,116,2,juri,setuju
+679,modal bacot,umum,lainnya,model,116,2,juri,setuju
+680,gobloknya,umum,lainnya,model,73,3,juri,setuju
+681,tololnya,umum,lainnya,model,77,3,juri,setuju
 682,begonya,umum,lainnya,model,78,,,usulan
-683,ngawurnya,umum,lainnya,model,42,,,usulan
-684,arogannya,umum,lainnya,model,45,,,usulan
+683,ngawurnya,umum,lainnya,model,42,2,juri,setuju
+684,arogannya,umum,lainnya,model,45,2,juri,setuju
 685,leletnya,umum,layanan,model,244,,,usulan
 686,lemotnya,umum,layanan,model,245,,,usulan
-687,negeri wakanda,jelas,lainnya,model,,,,usulan
-688,negeri dagelan,jelas,lainnya,model,,,,usulan
-689,negeri lawak,jelas,lainnya,model,,,,usulan
-690,negeri sirkus,jelas,lainnya,model,,,,usulan
-691,republik dagelan,jelas,lainnya,model,,,,usulan
-692,indonesia gelap,jelas,lainnya,model,,,,usulan
+687,negeri wakanda,jelas,lainnya,model,,2,juri,setuju
+688,negeri dagelan,jelas,lainnya,model,,2,juri,setuju
+689,negeri lawak,jelas,lainnya,model,,2,juri,setuju
+690,negeri sirkus,jelas,lainnya,model,,3,juri,setuju
+691,republik dagelan,jelas,lainnya,model,,3,juri,setuju
+692,indonesia gelap,jelas,lainnya,model,,2,juri,setuju
 693,kabur aja dulu,jelas,lainnya,model,,,,usulan
 694,peringatan darurat,jelas,hukum,model,,,,usulan
-695,darurat demokrasi,jelas,hukum,model,,,,usulan
-696,darurat hukum,jelas,hukum,model,,,,usulan
-697,darurat akal sehat,jelas,lainnya,model,,,,usulan
-698,rakyat dipalak,jelas,ekonomi,model,,,,usulan
-699,dipalak negara,jelas,ekonomi,model,,,,usulan
-700,pemalakan berkedok pajak,jelas,ekonomi,model,,,,usulan
-701,pajak naik layanan bobrok,jelas,ekonomi,model,,,,usulan
-702,pajak mahal layanan bobrok,jelas,ekonomi,model,,,,usulan
-703,uang pajak dikorupsi,jelas,ekonomi,model,,,,usulan
-704,duit pajak dikorupsi,jelas,ekonomi,model,703,,,usulan
-705,duit rakyat dihamburkan,jelas,ekonomi,model,161,,,usulan
-706,duit rakyat dikorupsi,jelas,ekonomi,model,,,,usulan
-707,maling duit rakyat,jelas,ekonomi,model,140,,,usulan
-708,nyolong duit rakyat,jelas,ekonomi,model,140,,,usulan
-709,bakar uang rakyat,jelas,ekonomi,model,,,,usulan
-710,hambur hamburkan uang rakyat,jelas,ekonomi,model,,,,usulan
-711,efisiensi cuma buat rakyat,jelas,ekonomi,model,,,,usulan
-712,rakyat disuruh efisiensi,jelas,ekonomi,model,,,,usulan
-713,rakyat disuruh ikat pinggang,jelas,ekonomi,model,,,,usulan
-714,rakyat makin susah,jelas,ekonomi,model,,,,usulan
-715,rakyat makin melarat,jelas,ekonomi,model,,,,usulan
-716,rakyat makin miskin,jelas,ekonomi,model,,,,usulan
-717,bikin rakyat susah,jelas,ekonomi,model,,,,usulan
-718,menyulitkan rakyat,jelas,ekonomi,model,,,,usulan
-719,mencekik rakyat,jelas,ekonomi,model,,,,usulan
-720,nyekik rakyat,jelas,ekonomi,model,719,,,usulan
-721,memeras rakyat,jelas,ekonomi,model,,,,usulan
-722,peras rakyat,jelas,ekonomi,model,721,,,usulan
-723,bansos salah sasaran,jelas,ekonomi,model,,,,usulan
-724,bansos dikorupsi,jelas,ekonomi,model,,,,usulan
-725,sunat bansos,jelas,ekonomi,model,,,,usulan
-726,potong bansos,jelas,ekonomi,model,725,,,usulan
-727,sunat anggaran,jelas,ekonomi,model,,,,usulan
-728,proyek bancakan,jelas,infrastruktur,model,,,,usulan
-729,anggaran bengkak,jelas,ekonomi,model,,,,usulan
-730,anggaran janggal,jelas,ekonomi,model,,,,usulan
-731,pro oligarki,jelas,hukum,model,,,,usulan
-732,antek oligarki,jelas,lainnya,model,142,,,usulan
-733,budak oligarki,jelas,lainnya,model,142,,,usulan
-734,tunduk sama oligarki,jelas,lainnya,model,,,,usulan
-735,pesanan oligarki,jelas,hukum,model,,,,usulan
+695,darurat demokrasi,jelas,hukum,model,,3,juri,setuju
+696,darurat hukum,jelas,hukum,model,,2,juri,setuju
+697,darurat akal sehat,umum,lainnya,model,,2,juri,setuju
+698,rakyat dipalak,jelas,ekonomi,model,,3,juri,setuju
+699,dipalak negara,jelas,ekonomi,model,,3,juri,setuju
+700,pemalakan berkedok pajak,jelas,ekonomi,model,,3,juri,setuju
+701,pajak naik layanan bobrok,jelas,ekonomi,model,,3,juri,setuju
+702,pajak mahal layanan bobrok,jelas,ekonomi,model,,3,juri,setuju
+703,uang pajak dikorupsi,jelas,ekonomi,model,,3,juri,setuju
+704,duit pajak dikorupsi,jelas,ekonomi,model,703,3,juri,setuju
+705,duit rakyat dihamburkan,jelas,ekonomi,model,161,3,juri,setuju
+706,duit rakyat dikorupsi,jelas,ekonomi,model,,3,juri,setuju
+707,maling duit rakyat,jelas,ekonomi,model,140,3,juri,setuju
+708,nyolong duit rakyat,jelas,ekonomi,model,140,3,juri,setuju
+709,bakar uang rakyat,jelas,ekonomi,model,,3,juri,setuju
+710,hambur hamburkan uang rakyat,jelas,ekonomi,model,,3,juri,setuju
+711,efisiensi cuma buat rakyat,jelas,ekonomi,model,,2,juri,setuju
+712,rakyat disuruh efisiensi,jelas,ekonomi,model,,2,juri,setuju
+713,rakyat disuruh ikat pinggang,jelas,ekonomi,model,,2,juri,setuju
+714,rakyat makin susah,jelas,ekonomi,model,,2,juri,setuju
+715,rakyat makin melarat,jelas,ekonomi,model,,3,juri,setuju
+716,rakyat makin miskin,jelas,ekonomi,model,,2,juri,setuju
+717,bikin rakyat susah,jelas,ekonomi,model,,3,juri,setuju
+718,menyulitkan rakyat,jelas,ekonomi,model,,2,juri,setuju
+719,mencekik rakyat,jelas,ekonomi,model,,3,juri,setuju
+720,nyekik rakyat,jelas,ekonomi,model,719,3,juri,setuju
+721,memeras rakyat,jelas,ekonomi,model,,3,juri,setuju
+722,peras rakyat,jelas,ekonomi,model,721,3,juri,setuju
+723,bansos salah sasaran,jelas,ekonomi,model,,2,juri,setuju
+724,bansos dikorupsi,jelas,ekonomi,model,,3,juri,setuju
+725,sunat bansos,jelas,ekonomi,model,,3,juri,setuju
+726,potong bansos,jelas,ekonomi,model,725,2,juri,setuju
+727,sunat anggaran,umum,ekonomi,model,,2,juri,setuju
+728,proyek bancakan,umum,infrastruktur,model,,3,juri,setuju
+729,anggaran bengkak,umum,ekonomi,model,,2,juri,setuju
+730,anggaran janggal,umum,ekonomi,model,,2,juri,setuju
+731,pro oligarki,umum,hukum,model,,3,juri,setuju
+732,antek oligarki,jelas,lainnya,model,142,3,juri,setuju
+733,budak oligarki,umum,lainnya,model,142,3,juri,setuju
+734,tunduk sama oligarki,jelas,lainnya,model,,3,juri,setuju
+735,pesanan oligarki,jelas,hukum,model,,3,juri,setuju
 736,politik dinasti,jelas,hukum,model,,,,usulan
 737,dinasti politik,jelas,hukum,model,736,,,usulan
-738,hukum pesanan,jelas,hukum,model,,,,usulan
-739,hukum tebang pilih,jelas,hukum,model,,,,usulan
-740,hukum tumpul,jelas,hukum,model,,,,usulan
-741,hukum bisa diatur,jelas,hukum,model,,,,usulan
-742,pasal pesanan,jelas,hukum,model,,,,usulan
-743,undang undang pesanan,jelas,hukum,model,,,,usulan
-744,disahkan diam diam,jelas,hukum,model,,,,usulan
-745,ketok palu diam diam,jelas,hukum,model,,,,usulan
-746,koruptor dilindungi,jelas,hukum,model,,,,usulan
-747,ramah koruptor,jelas,hukum,model,,,,usulan
-748,anti rakyat,jelas,lainnya,model,,,,usulan
-749,tidak pro rakyat,jelas,lainnya,model,,,,usulan
-750,gak pro rakyat,jelas,lainnya,model,749,,,usulan
-751,nggak pro rakyat,jelas,lainnya,model,749,,,usulan
-752,ga pro rakyat,jelas,lainnya,model,749,,,usulan
-753,gk pro rakyat,jelas,lainnya,model,749,,,usulan
-754,mengkhianati rakyat,jelas,lainnya,model,,,,usulan
-755,khianati rakyat,jelas,lainnya,model,754,,,usulan
-756,menzalimi rakyat,jelas,hukum,model,,,,usulan
-757,zalimi rakyat,jelas,hukum,model,756,,,usulan
-758,dzolimi rakyat,jelas,hukum,model,756,,,usulan
-759,menindas rakyat,jelas,hukum,model,,,,usulan
-760,tindas rakyat,jelas,hukum,model,759,,,usulan
-761,rakyat kecil ditindas,jelas,hukum,model,,,,usulan
-762,rakyat kecil selalu kalah,jelas,hukum,model,,,,usulan
-763,bodo amat sama rakyat,jelas,komunikasi,model,,,,usulan
-764,cuek sama rakyat,jelas,komunikasi,model,,,,usulan
-765,nggak dengerin rakyat,jelas,komunikasi,model,,,,usulan
-766,gak dengerin rakyat,jelas,komunikasi,model,765,,,usulan
-767,ga dengerin rakyat,jelas,komunikasi,model,765,,,usulan
-768,lupa sama rakyat,jelas,komunikasi,model,,,,usulan
-769,rakyat cuma diingat pas pemilu,jelas,lainnya,model,,,,usulan
-770,ingat rakyat pas pemilu,jelas,lainnya,model,769,,,usulan
-771,inget rakyat pas pemilu,jelas,lainnya,model,769,,,usulan
-772,butuh suara doang,jelas,lainnya,model,,,,usulan
-773,wakil rakyat kok gini,jelas,lainnya,model,,,,usulan
-774,katanya wakil rakyat,jelas,lainnya,model,,,,usulan
-775,mental pejabat,jelas,lainnya,model,,,,usulan
-776,mental feodal,jelas,lainnya,model,,,,usulan
-777,bagi bagi proyek,jelas,infrastruktur,model,,,,usulan
+738,hukum pesanan,jelas,hukum,model,,3,juri,setuju
+739,hukum tebang pilih,jelas,hukum,model,,3,juri,setuju
+740,hukum tumpul,jelas,hukum,model,,2,juri,setuju
+741,hukum bisa diatur,jelas,hukum,model,,3,juri,setuju
+742,pasal pesanan,jelas,hukum,model,,3,juri,setuju
+743,undang undang pesanan,jelas,hukum,model,,3,juri,setuju
+744,disahkan diam diam,jelas,hukum,model,,2,juri,setuju
+745,ketok palu diam diam,jelas,hukum,model,,2,juri,setuju
+746,koruptor dilindungi,jelas,hukum,model,,3,juri,setuju
+747,ramah koruptor,jelas,hukum,model,,3,juri,setuju
+748,anti rakyat,jelas,lainnya,model,,3,juri,setuju
+749,tidak pro rakyat,jelas,lainnya,model,,2,juri,setuju
+750,gak pro rakyat,jelas,lainnya,model,749,2,juri,setuju
+751,nggak pro rakyat,jelas,lainnya,model,749,2,juri,setuju
+752,ga pro rakyat,jelas,lainnya,model,749,2,juri,setuju
+753,gk pro rakyat,jelas,lainnya,model,749,2,juri,setuju
+754,mengkhianati rakyat,jelas,lainnya,model,,3,juri,setuju
+755,khianati rakyat,jelas,lainnya,model,754,3,juri,setuju
+756,menzalimi rakyat,jelas,hukum,model,,3,juri,setuju
+757,zalimi rakyat,jelas,hukum,model,756,3,juri,setuju
+758,dzolimi rakyat,jelas,hukum,model,756,3,juri,setuju
+759,menindas rakyat,jelas,hukum,model,,3,juri,setuju
+760,tindas rakyat,jelas,hukum,model,759,3,juri,setuju
+761,rakyat kecil ditindas,jelas,hukum,model,,3,juri,setuju
+762,rakyat kecil selalu kalah,jelas,hukum,model,,2,juri,setuju
+763,bodo amat sama rakyat,jelas,komunikasi,model,,2,juri,setuju
+764,cuek sama rakyat,jelas,komunikasi,model,,2,juri,setuju
+765,nggak dengerin rakyat,jelas,komunikasi,model,,2,juri,setuju
+766,gak dengerin rakyat,jelas,komunikasi,model,765,2,juri,setuju
+767,ga dengerin rakyat,jelas,komunikasi,model,765,2,juri,setuju
+768,lupa sama rakyat,jelas,komunikasi,model,,2,juri,setuju
+769,rakyat cuma diingat pas pemilu,jelas,lainnya,model,,2,juri,setuju
+770,ingat rakyat pas pemilu,jelas,lainnya,model,769,2,juri,setuju
+771,inget rakyat pas pemilu,jelas,lainnya,model,769,3,juri,setuju
+772,butuh suara doang,umum,lainnya,model,,2,juri,setuju
+773,wakil rakyat kok gini,jelas,lainnya,model,,2,juri,setuju
+774,katanya wakil rakyat,jelas,lainnya,model,,2,juri,setuju
+775,mental pejabat,jelas,lainnya,model,,2,juri,setuju
+776,mental feodal,umum,lainnya,model,,2,juri,setuju
+777,bagi bagi proyek,umum,infrastruktur,model,,2,juri,setuju
 778,bagi bagi kue,jelas,ekonomi,model,,,,usulan
-779,bagi bagi kekuasaan,jelas,hukum,model,,,,usulan
-780,ternak buzzer,jelas,komunikasi,model,,,,usulan
-781,bayar buzzer,jelas,komunikasi,model,,,,usulan
-782,buzzerp,jelas,komunikasi,model,,,,usulan
-783,kebijakan ngawur,jelas,lainnya,model,,,,usulan
-784,kebijakan blunder,jelas,lainnya,model,,,,usulan
-785,kebijakan amburadul,jelas,lainnya,model,,,,usulan
-786,kebijakan ugal ugalan,jelas,lainnya,model,,,,usulan
-787,kebijakan setengah matang,jelas,lainnya,model,,,,usulan
-788,kebijakan nggak jelas,jelas,komunikasi,model,,,,usulan
-789,kebijakan gak jelas,jelas,komunikasi,model,788,,,usulan
-790,kebijakan ga jelas,jelas,komunikasi,model,788,,,usulan
-791,kebijakan tidak jelas,jelas,komunikasi,model,788,,,usulan
-792,out of touch,umum,komunikasi,model,,,,usulan
-793,nggak napak tanah,umum,komunikasi,model,,,,usulan
-794,gak napak tanah,umum,komunikasi,model,793,,,usulan
-795,ga napak tanah,umum,komunikasi,model,793,,,usulan
-796,gk napak tanah,umum,komunikasi,model,793,,,usulan
-797,tidak napak tanah,umum,komunikasi,model,793,,,usulan
-798,gaslighting,umum,komunikasi,model,,,,usulan
-799,playing victim,umum,komunikasi,model,,,,usulan
-800,overclaim,umum,komunikasi,model,,,,usulan
-801,sirkus,umum,komunikasi,model,,,,usulan
-802,dagelan,umum,komunikasi,model,,,,usulan
+779,bagi bagi kekuasaan,jelas,hukum,model,,2,juri,setuju
+780,ternak buzzer,umum,komunikasi,model,,2,juri,setuju
+781,bayar buzzer,umum,komunikasi,model,,2,juri,setuju
+782,buzzerp,umum,komunikasi,model,,2,juri,setuju
+783,kebijakan ngawur,jelas,lainnya,model,,2,juri,setuju
+784,kebijakan blunder,umum,lainnya,model,,2,juri,setuju
+785,kebijakan amburadul,jelas,lainnya,model,,2,juri,setuju
+786,kebijakan ugal ugalan,jelas,lainnya,model,,3,juri,setuju
+787,kebijakan setengah matang,umum,lainnya,model,,2,juri,setuju
+788,kebijakan nggak jelas,umum,komunikasi,model,,2,juri,setuju
+789,kebijakan gak jelas,jelas,komunikasi,model,788,2,juri,setuju
+790,kebijakan ga jelas,umum,komunikasi,model,788,2,juri,setuju
+791,kebijakan tidak jelas,jelas,komunikasi,model,788,2,juri,setuju
+792,out of touch,umum,komunikasi,model,,2,juri,setuju
+793,nggak napak tanah,umum,komunikasi,model,,2,juri,setuju
+794,gak napak tanah,umum,komunikasi,model,793,2,juri,setuju
+795,ga napak tanah,umum,komunikasi,model,793,2,juri,setuju
+796,gk napak tanah,umum,komunikasi,model,793,2,juri,setuju
+797,tidak napak tanah,umum,komunikasi,model,793,2,juri,setuju
+798,gaslighting,umum,komunikasi,model,,2,juri,setuju
+799,playing victim,umum,komunikasi,model,,1,juri,setuju
+800,overclaim,umum,komunikasi,model,,1,juri,setuju
+801,sirkus,umum,komunikasi,model,,,juri,tolak
+802,dagelan,umum,komunikasi,model,,2,juri,setuju
 803,komedi,umum,komunikasi,model,,,,usulan
-804,ngelawak mulu,umum,komunikasi,model,539,,,usulan
-805,pengalihan isu,umum,komunikasi,model,,,,usulan
-806,alihkan isu,umum,komunikasi,model,805,,,usulan
-807,mengalihkan isu,umum,komunikasi,model,805,,,usulan
-808,framing murahan,umum,komunikasi,model,,,,usulan
-809,narasi palsu,umum,komunikasi,model,,,,usulan
-810,gimik murahan,umum,komunikasi,model,316,,,usulan
-811,gimmick murahan,umum,komunikasi,model,316,,,usulan
-812,kebanyakan gimik,umum,komunikasi,model,,,,usulan
-813,kebanyakan gimmick,umum,komunikasi,model,812,,,usulan
-814,kebanyakan wacana,umum,komunikasi,model,,,,usulan
-815,kebanyakan drama,umum,komunikasi,model,,,,usulan
-816,kebanyakan seremoni,umum,komunikasi,model,,,,usulan
-817,kebanyakan rapat,umum,komunikasi,model,,,,usulan
-818,seremonial doang,umum,komunikasi,model,,,,usulan
-819,cuma seremonial,umum,komunikasi,model,818,,,usulan
-820,cuma seremoni,umum,komunikasi,model,818,,,usulan
-821,minim riset,umum,lainnya,model,,,,usulan
-822,tanpa riset,umum,lainnya,model,821,,,usulan
-823,minim kajian,umum,lainnya,model,,,,usulan
-824,tanpa kajian,umum,lainnya,model,823,,,usulan
-825,nirfaedah,umum,lainnya,model,,,,usulan
-826,nirsubstansi,umum,komunikasi,model,,,,usulan
-827,cacat logika,umum,komunikasi,model,,,,usulan
-828,cacat prosedur,umum,hukum,model,,,,usulan
+804,ngelawak mulu,umum,komunikasi,model,539,2,juri,setuju
+805,pengalihan isu,umum,komunikasi,model,,2,juri,setuju
+806,alihkan isu,umum,komunikasi,model,805,2,juri,setuju
+807,mengalihkan isu,umum,komunikasi,model,805,2,juri,setuju
+808,framing murahan,umum,komunikasi,model,,2,juri,setuju
+809,narasi palsu,umum,komunikasi,model,,2,juri,setuju
+810,gimik murahan,umum,komunikasi,model,316,2,juri,setuju
+811,gimmick murahan,umum,komunikasi,model,316,2,juri,setuju
+812,kebanyakan gimik,umum,komunikasi,model,,2,juri,setuju
+813,kebanyakan gimmick,umum,komunikasi,model,812,2,juri,setuju
+814,kebanyakan wacana,umum,komunikasi,model,,2,juri,setuju
+815,kebanyakan drama,umum,komunikasi,model,,1,juri,setuju
+816,kebanyakan seremoni,umum,komunikasi,model,,2,juri,setuju
+817,kebanyakan rapat,umum,komunikasi,model,,1,juri,setuju
+818,seremonial doang,umum,komunikasi,model,,2,juri,setuju
+819,cuma seremonial,umum,komunikasi,model,818,2,juri,setuju
+820,cuma seremoni,umum,komunikasi,model,818,2,juri,setuju
+821,minim riset,umum,lainnya,model,,1,juri,setuju
+822,tanpa riset,umum,lainnya,model,821,2,juri,setuju
+823,minim kajian,umum,lainnya,model,,2,juri,setuju
+824,tanpa kajian,umum,lainnya,model,823,2,juri,setuju
+825,nirfaedah,umum,lainnya,model,,2,juri,setuju
+826,nirsubstansi,umum,komunikasi,model,,2,juri,setuju
+827,cacat logika,umum,komunikasi,model,,1,juri,setuju
+828,cacat prosedur,umum,hukum,model,,2,juri,setuju
 829,cacat hukum,umum,hukum,model,,,,usulan
 830,maladministrasi,umum,layanan,model,,,,usulan
 831,tidak akuntabel,umum,hukum,model,,,,usulan
-832,nggak akuntabel,umum,hukum,model,831,,,usulan
-833,gak akuntabel,umum,hukum,model,831,,,usulan
-834,ga akuntabel,umum,hukum,model,831,,,usulan
-835,tidak solutif,umum,lainnya,model,,,,usulan
-836,nggak solutif,umum,lainnya,model,835,,,usulan
-837,gak solutif,umum,lainnya,model,835,,,usulan
-838,ga solutif,umum,lainnya,model,835,,,usulan
-839,nihil solusi,umum,infrastruktur,model,586,,,usulan
-840,minim solusi,umum,infrastruktur,model,586,,,usulan
-841,malah nambah masalah,umum,lainnya,model,,,,usulan
-842,bikin masalah baru,umum,lainnya,model,,,,usulan
-843,ugal ugalan,umum,hukum,model,,,,usulan
-844,mencla mencle,umum,komunikasi,model,,,,usulan
+832,nggak akuntabel,umum,hukum,model,831,2,juri,setuju
+833,gak akuntabel,umum,hukum,model,831,2,juri,setuju
+834,ga akuntabel,umum,hukum,model,831,2,juri,setuju
+835,tidak solutif,umum,lainnya,model,,1,juri,setuju
+836,nggak solutif,umum,lainnya,model,835,1,juri,setuju
+837,gak solutif,umum,lainnya,model,835,1,juri,setuju
+838,ga solutif,umum,lainnya,model,835,1,juri,setuju
+839,nihil solusi,umum,infrastruktur,model,586,2,juri,setuju
+840,minim solusi,umum,infrastruktur,model,586,1,juri,setuju
+841,malah nambah masalah,umum,lainnya,model,,2,juri,setuju
+842,bikin masalah baru,umum,lainnya,model,,2,juri,setuju
+843,ugal ugalan,umum,hukum,model,,2,juri,setuju
+844,mencla mencle,umum,komunikasi,model,,2,juri,setuju
 845,berubah ubah,umum,komunikasi,model,,,,usulan
-846,cawe cawe,umum,hukum,model,,,,usulan
-847,kongkalikong,umum,hukum,model,,,,usulan
+846,cawe cawe,umum,hukum,model,,1,juri,setuju
+847,kongkalikong,umum,hukum,model,,2,juri,setuju
 848,cuci tangan,umum,hukum,model,,,,usulan
-849,gila kuasa,umum,lainnya,model,,,,usulan
-850,gila proyek,umum,infrastruktur,model,,,,usulan
-851,feodal,umum,lainnya,model,,,,usulan
-852,kualitas jongkok,umum,infrastruktur,model,,,,usulan
-853,banyak pungli,umum,layanan,model,,,,usulan
-854,penuh pungli,umum,layanan,model,853,,,usulan
-855,marak pungli,umum,layanan,model,853,,,usulan
-856,sarang pungli,umum,layanan,model,853,,,usulan
-857,ladang pungli,umum,layanan,model,853,,,usulan
-858,penuh calo,umum,layanan,model,,,,usulan
-859,banyak calo,umum,layanan,model,858,,,usulan
-860,penuh nepotisme,umum,hukum,model,,,,usulan
-861,bau nepotisme,umum,hukum,model,860,,,usulan
-862,serampangan,umum,lainnya,model,,,,usulan
-863,sembrono,umum,lainnya,model,,,,usulan
-864,kebangetan,umum,lainnya,model,,,,usulan
+849,gila kuasa,umum,lainnya,model,,3,juri,setuju
+850,gila proyek,umum,infrastruktur,model,,2,juri,setuju
+851,feodal,umum,lainnya,model,,2,juri,setuju
+852,kualitas jongkok,umum,infrastruktur,model,,2,juri,setuju
+853,banyak pungli,umum,layanan,model,,2,juri,setuju
+854,penuh pungli,umum,layanan,model,853,3,juri,setuju
+855,marak pungli,umum,layanan,model,853,2,juri,setuju
+856,sarang pungli,umum,layanan,model,853,3,juri,setuju
+857,ladang pungli,umum,layanan,model,853,3,juri,setuju
+858,penuh calo,umum,layanan,model,,2,juri,setuju
+859,banyak calo,umum,layanan,model,858,1,juri,setuju
+860,penuh nepotisme,umum,hukum,model,,3,juri,setuju
+861,bau nepotisme,umum,hukum,model,860,2,juri,setuju
+862,serampangan,umum,lainnya,model,,2,juri,setuju
+863,sembrono,umum,lainnya,model,,2,juri,setuju
+864,kebangetan,umum,lainnya,model,,1,juri,setuju
 865,keterlaluan,umum,lainnya,model,,,,usulan
-866,kelewat batas,umum,lainnya,model,,,,usulan
-867,makin parah,umum,lainnya,model,,,,usulan
-868,makin bobrok,umum,lainnya,model,,,,usulan
-869,makin ngawur,umum,lainnya,model,,,,usulan
-870,makin amburadul,umum,lainnya,model,,,,usulan
-871,tambah parah,umum,lainnya,model,,,,usulan
-872,parah banget,umum,lainnya,model,,,,usulan
-873,parah bgt,umum,lainnya,model,872,,,usulan
-874,banyak alasan,umum,komunikasi,model,,,,usulan
-875,alasan mulu,umum,komunikasi,model,874,,,usulan
-876,alasan terus,umum,komunikasi,model,874,,,usulan
-877,seribu alasan,umum,komunikasi,model,874,,,usulan
-878,cuma di atas kertas,umum,komunikasi,model,,,,usulan
-879,bagus di atas kertas,umum,komunikasi,model,878,,,usulan
-880,indah di atas kertas,umum,komunikasi,model,878,,,usulan
-881,pelayanan nol,umum,layanan,model,,,,usulan
-882,pelayanan buruk,umum,layanan,model,,,,usulan
-883,pelayanan bobrok,umum,layanan,model,,,,usulan
-884,pelayanan amburadul,umum,layanan,model,,,,usulan
-885,kayak siput,umum,layanan,model,,,,usulan
+866,kelewat batas,umum,lainnya,model,,2,juri,setuju
+867,makin parah,umum,lainnya,model,,,juri,tolak
+868,makin bobrok,umum,lainnya,model,,2,juri,setuju
+869,makin ngawur,umum,lainnya,model,,2,juri,setuju
+870,makin amburadul,umum,lainnya,model,,2,juri,setuju
+871,tambah parah,umum,lainnya,model,,1,juri,setuju
+872,parah banget,umum,lainnya,model,,,juri,tolak
+873,parah bgt,umum,lainnya,model,872,1,juri,setuju
+874,banyak alasan,umum,komunikasi,model,,1,juri,setuju
+875,alasan mulu,umum,komunikasi,model,874,1,juri,setuju
+876,alasan terus,umum,komunikasi,model,874,1,juri,setuju
+877,seribu alasan,umum,komunikasi,model,874,1,juri,setuju
+878,cuma di atas kertas,umum,komunikasi,model,,2,juri,setuju
+879,bagus di atas kertas,umum,komunikasi,model,878,1,juri,setuju
+880,indah di atas kertas,umum,komunikasi,model,878,1,juri,setuju
+881,pelayanan nol,umum,layanan,model,,2,juri,setuju
+882,pelayanan buruk,umum,layanan,model,,2,juri,setuju
+883,pelayanan bobrok,umum,layanan,model,,2,juri,setuju
+884,pelayanan amburadul,umum,layanan,model,,2,juri,setuju
+885,kayak siput,umum,layanan,model,,1,juri,setuju
 886,kayak kolam lele,umum,infrastruktur,model,,,,usulan
-887,server down mulu,umum,layanan,model,,,,usulan
-888,sistem error mulu,umum,layanan,model,,,,usulan
-889,website error mulu,umum,layanan,model,,,,usulan
-890,aplikasi abal abal,umum,layanan,model,,,,usulan
-891,aplikasi bobrok,umum,layanan,model,,,,usulan
-892,kerja gak bener,umum,layanan,model,,,,usulan
-893,kerja nggak bener,umum,layanan,model,892,,,usulan
-894,kerja ga bener,umum,layanan,model,892,,,usulan
-895,kerja tidak benar,umum,layanan,model,892,,,usulan
-896,kerja asal asalan,umum,layanan,model,,,,usulan
-897,cuma duduk manis,umum,layanan,model,,,,usulan
-898,duduk manis doang,umum,layanan,model,897,,,usulan
-899,asal serap anggaran,umum,ekonomi,model,,,,usulan
+887,server down mulu,umum,layanan,model,,1,juri,setuju
+888,sistem error mulu,umum,layanan,model,,1,juri,setuju
+889,website error mulu,umum,layanan,model,,1,juri,setuju
+890,aplikasi abal abal,umum,layanan,model,,2,juri,setuju
+891,aplikasi bobrok,umum,layanan,model,,2,juri,setuju
+892,kerja gak bener,umum,layanan,model,,2,juri,setuju
+893,kerja nggak bener,umum,layanan,model,892,2,juri,setuju
+894,kerja ga bener,umum,layanan,model,892,2,juri,setuju
+895,kerja tidak benar,umum,layanan,model,892,2,juri,setuju
+896,kerja asal asalan,umum,layanan,model,,2,juri,setuju
+897,cuma duduk manis,umum,layanan,model,,2,juri,setuju
+898,duduk manis doang,umum,layanan,model,897,2,juri,setuju
+899,asal serap anggaran,jelas,ekonomi,model,,2,juri,setuju
 900,kejar serapan anggaran,umum,ekonomi,model,,,,usulan
 901,proyek fiktif,umum,infrastruktur,model,,,,usulan
-902,proyek gagal,umum,infrastruktur,model,,,,usulan
+902,proyek gagal,umum,infrastruktur,model,,2,juri,setuju
 903,mark up,umum,ekonomi,model,,,,usulan
 904,markup,umum,ekonomi,model,903,,,usulan
-905,bikin resah,umum,komunikasi,model,,,,usulan
-906,bikin bingung,umum,komunikasi,model,,,,usulan
-907,bukan pengalihan isu,kecuali,komunikasi,model,,,,usulan
-908,tidak ugal ugalan,kecuali,hukum,model,,,,usulan
-909,nggak ugal ugalan,kecuali,hukum,model,908,,,usulan
-910,gak ugal ugalan,kecuali,hukum,model,908,,,usulan
-911,tidak serampangan,kecuali,lainnya,model,,,,usulan
-912,tidak sembrono,kecuali,lainnya,model,,,,usulan
-913,tidak mencla mencle,kecuali,komunikasi,model,,,,usulan
-914,tidak feodal,kecuali,lainnya,model,,,,usulan
-915,bukan dagelan,kecuali,komunikasi,model,,,,usulan
-916,bukan seremonial,kecuali,komunikasi,model,,,,usulan
-917,tidak cawe cawe,kecuali,hukum,model,,,,usulan
-918,bukan proyek fiktif,kecuali,infrastruktur,model,,,,usulan
-919,tanpa mark up,kecuali,ekonomi,model,,,,usulan
-920,bebas pungli,kecuali,layanan,model,,,,usulan
-921,tanpa pungli,kecuali,layanan,model,920,,,usulan
+905,bikin resah,umum,komunikasi,model,,1,juri,setuju
+906,bikin bingung,umum,komunikasi,model,,1,juri,setuju
+907,bukan pengalihan isu,kecuali,komunikasi,model,,,juri,setuju
+908,tidak ugal ugalan,kecuali,hukum,model,,,juri,setuju
+909,nggak ugal ugalan,kecuali,hukum,model,908,,juri,setuju
+910,gak ugal ugalan,kecuali,hukum,model,908,,juri,setuju
+911,tidak serampangan,kecuali,lainnya,model,,,juri,setuju
+912,tidak sembrono,kecuali,lainnya,model,,,juri,setuju
+913,tidak mencla mencle,kecuali,komunikasi,model,,,juri,setuju
+914,tidak feodal,kecuali,lainnya,model,,,juri,setuju
+915,bukan dagelan,kecuali,komunikasi,model,,,juri,setuju
+916,bukan seremonial,kecuali,komunikasi,model,,,juri,setuju
+917,tidak cawe cawe,kecuali,hukum,model,,,juri,setuju
+918,bukan proyek fiktif,kecuali,infrastruktur,model,,,juri,setuju
+919,tanpa mark up,kecuali,ekonomi,model,,,juri,setuju
+920,bebas pungli,kecuali,layanan,model,,,juri,setuju
+921,tanpa pungli,kecuali,layanan,model,920,,juri,setuju
 922,bebas calo,kecuali,layanan,model,,,,usulan
-923,tanpa calo,kecuali,layanan,model,922,,,usulan
-928,mbg beracun,umum,ekonomi,manual,,,,usulan
-929,mbg racun,umum,ekonomi,manual,,,,usulan
-930,kopdes merah putih,umum,ekonomi,manual,,,,usulan
-931,kdmp tidak berguna,umum,ekonomi,manual,,,,usulan
-932,mbg buang anggaran,umum,ekonomi,manual,,,,usulan
-933,mbg beban fiskal,umum,ekonomi,manual,,,,usulan
-934,gaji guru tidak layak,umum,layanan,manual,,,,usulan
+923,tanpa calo,kecuali,layanan,model,922,,juri,setuju
+928,mbg beracun,jelas,ekonomi,manual,,3,juri,setuju
+929,mbg racun,jelas,ekonomi,manual,,3,juri,setuju
+930,kopdes merah putih,umum,ekonomi,manual,,,juri,tolak
+931,kdmp tidak berguna,jelas,ekonomi,manual,,2,juri,setuju
+932,mbg buang anggaran,jelas,ekonomi,manual,,2,juri,setuju
+933,mbg beban fiskal,jelas,ekonomi,manual,,2,juri,setuju
+934,gaji guru tidak layak,jelas,layanan,manual,,2,juri,setuju
 937,buat apa sarjana kalau tidak makan,umum,layanan,manual,,,,usulan
-938,saking pintarnya jadi goblok,umum,lainnya,manual,,,,usulan
-939,londo ireng,umum,lainnya,manual,,,,usulan
-940,antek antek asing,umum,lainnya,manual,,,,usulan
-941,antek,umum,lainnya,manual,,,,usulan
-942,warga desa tidak pakai dolar,umum,ekonomi,manual,,,,usulan
+938,saking pintarnya jadi goblok,umum,lainnya,manual,,2,juri,setuju
+939,londo ireng,umum,lainnya,manual,,,juri,tolak
+940,antek antek asing,umum,lainnya,manual,,2,juri,setuju
+941,antek,umum,lainnya,manual,,2,juri,setuju
+942,warga desa tidak pakai dolar,umum,ekonomi,manual,,,juri,tolak
 944,kelapa sawit juga pohon,umum,lainnya,manual,,,,usulan
-945,warga desil satu,umum,ekonomi,manual,,,,usulan
+945,warga desil satu,umum,ekonomi,manual,,,juri,tolak
+946,korup,umum,hukum,dataset,,2,juri,setuju
+947,dikorupsi,umum,hukum,dataset,,2,juri,setuju
+948,dikorup,umum,hukum,dataset,,2,juri,setuju
+949,korupsi semua,umum,hukum,dataset,,3,juri,setuju
+950,terkorup,umum,hukum,dataset,,3,juri,setuju
+951,ditilap,umum,hukum,dataset,,2,juri,setuju
+952,nilep,umum,hukum,dataset,,2,juri,setuju
+953,ngerampok,umum,hukum,dataset,,3,juri,setuju
+954,dirampok,umum,hukum,dataset,,,,usulan
+955,merampok,umum,hukum,dataset,,3,juri,setuju
+956,perampok,umum,hukum,dataset,,,,usulan
+957,maling,umum,hukum,dataset,,,,usulan
+958,malingnya,umum,hukum,dataset,,,,usulan
+959,mental maling,umum,hukum,dataset,,3,juri,setuju
+960,nyolong,umum,hukum,dataset,,2,juri,setuju
+961,dicolong,umum,hukum,dataset,,,,usulan
+962,garong,umum,hukum,dataset,,3,juri,setuju
+963,begal,umum,hukum,dataset,,,juri,tolak
+964,disunat,umum,hukum,dataset,,2,juri,setuju
+965,ngembat,umum,hukum,dataset,,2,juri,setuju
+966,dikantongin,umum,hukum,dataset,,,,usulan
+967,masuk kantong,umum,hukum,dataset,,,,usulan
+968,makan duit,umum,hukum,dataset,,2,juri,setuju
+969,kkn,umum,hukum,dataset,,,,usulan
+970,kolusi,umum,hukum,dataset,,2,juri,setuju
+971,nepotisme,umum,hukum,dataset,,2,juri,setuju
+972,orang dalam,umum,hukum,dataset,,,,usulan
+973,mafia,umum,hukum,dataset,,,,usulan
+974,cukong,umum,hukum,dataset,,,,usulan
+975,disogok,umum,hukum,dataset,,2,juri,setuju
+976,nyogok,umum,hukum,dataset,,2,juri,setuju
+977,sogok,umum,hukum,dataset,,2,juri,setuju
+978,suap,umum,hukum,dataset,,,juri,tolak
+979,disuap,umum,hukum,dataset,,,,usulan
+980,suap menyuap,umum,hukum,dataset,,,,usulan
+981,pungli,umum,hukum,dataset,,,,usulan
+982,dipungli,umum,hukum,dataset,,2,juri,setuju
+983,dipalak,umum,hukum,dataset,,2,juri,setuju
+984,malak,umum,hukum,dataset,,2,juri,setuju
+985,palak,umum,hukum,dataset,,2,juri,setuju
+986,dipalakin,umum,hukum,dataset,,2,juri,setuju
+987,minta jatah,umum,hukum,dataset,,2,juri,setuju
+988,jatah kursi,umum,hukum,dataset,,,,usulan
+989,menindas,umum,hukum,dataset,,3,juri,setuju
+990,ditindas,umum,hukum,dataset,,2,juri,setuju
+991,tertindas,umum,hukum,dataset,,,,usulan
+992,otoriter,umum,hukum,dataset,,2,manusia,tolak
+993,diktator,umum,hukum,dataset,,3,manusia,tolak
+994,tiran,umum,hukum,dataset,,3,juri,setuju
+995,totaliter,umum,hukum,dataset,,3,juri,setuju
+996,fasis,umum,hukum,dataset,,3,manusia,tolak
+997,dzolim,umum,hukum,dataset,,3,juri,setuju
+998,mendzolimi,umum,hukum,dataset,,3,juri,setuju
+999,dibungkam,umum,hukum,dataset,,2,juri,setuju
+1000,dilemahkan,umum,hukum,dataset,,2,juri,setuju
+1001,gak demokratis,umum,hukum,dataset,,2,juri,setuju
+1002,dilaporin ke polisi,umum,hukum,dataset,,,juri,tolak
+1003,dikit dikit,umum,hukum,dataset,,,,usulan
+1004,hukum karet,jelas,hukum,dataset,,2,juri,setuju
+1005,pemborosan,umum,ekonomi,dataset,,2,juri,setuju
+1006,boros,umum,ekonomi,dataset,,,,usulan
+1007,buang duit,umum,ekonomi,dataset,,2,juri,setuju
+1008,bakar duit,umum,ekonomi,dataset,,2,juri,setuju
+1009,menghamburkan,umum,ekonomi,dataset,,2,juri,setuju
+1010,mata duitan,umum,ekonomi,dataset,,2,juri,setuju
+1011,gila duit,umum,ekonomi,dataset,,2,juri,setuju
+1012,tamak,umum,ekonomi,dataset,,2,juri,setuju
+1013,cari cuan,umum,ekonomi,dataset,,,juri,tolak
+1014,balik modal,umum,ekonomi,dataset,,,,usulan
+1015,memberatkan,umum,ekonomi,dataset,,,,usulan
+1016,merugikan,umum,ekonomi,dataset,,,juri,tolak
+1017,ngerugiin,umum,ekonomi,dataset,,2,juri,setuju
+1018,minta duit,umum,ekonomi,dataset,,,,usulan
+1019,menguap,umum,ekonomi,dataset,,,,usulan
+1020,bohong,umum,komunikasi,dataset,,2,juri,setuju
+1021,dibohongi,umum,komunikasi,dataset,,1,juri,setuju
+1022,dibohongin,umum,komunikasi,dataset,,1,juri,setuju
+1023,bohongin,umum,komunikasi,dataset,,1,juri,setuju
+1024,ngibul,umum,komunikasi,dataset,,2,juri,setuju
+1025,ngibulin,umum,komunikasi,dataset,,2,juri,setuju
+1026,ngibul doang,umum,komunikasi,dataset,,2,juri,setuju
+1027,tipu tipu,umum,komunikasi,dataset,,2,juri,setuju
+1028,nipu,umum,komunikasi,dataset,,2,juri,setuju
+1029,menipu,umum,komunikasi,dataset,,,,usulan
+1030,kena prank,umum,komunikasi,dataset,,1,juri,setuju
+1031,lip service,umum,komunikasi,dataset,,2,juri,setuju
+1032,php,umum,komunikasi,dataset,,,,usulan
+1033,banyak omong,umum,komunikasi,dataset,,2,juri,setuju
+1034,kebanyakan omong,umum,komunikasi,dataset,,1,juri,setuju
+1035,kebanyakan bacot,umum,komunikasi,dataset,,3,juri,setuju
+1036,bisanya cuma,umum,komunikasi,dataset,,2,juri,setuju
+1037,cuma bisa,umum,komunikasi,dataset,,,,usulan
+1038,lawak,umum,komunikasi,dataset,,1,juri,setuju
+1039,pelawak,umum,komunikasi,dataset,,,,usulan
+1040,guyonan,umum,komunikasi,dataset,,,,usulan
+1041,drama,umum,komunikasi,dataset,,,,usulan
+1042,settingan,umum,komunikasi,dataset,,2,juri,setuju
+1043,alibi,umum,komunikasi,dataset,,,,usulan
+1044,alesan,umum,komunikasi,dataset,,,,usulan
+1045,buzzernya,umum,komunikasi,dataset,,2,juri,setuju
+1046,tim buzzer,umum,komunikasi,dataset,,2,juri,setuju
+1047,propaganda,umum,komunikasi,dataset,,,,usulan
+1048,luar binasa,umum,komunikasi,dataset,,2,juri,setuju
+1049,ga mau ngaku,umum,komunikasi,dataset,,1,juri,setuju
+1050,ngomongnya sembarangan,umum,komunikasi,dataset,,2,juri,setuju
+1051,inkompeten,umum,layanan,dataset,,2,juri,setuju
+1052,incompetent,umum,layanan,dataset,,2,juri,setuju
+1053,kurang profesional,umum,layanan,dataset,,1,juri,setuju
+1054,tidak profesional,umum,layanan,dataset,,1,juri,setuju
+1055,ga profesional,umum,layanan,dataset,,2,juri,setuju
+1056,gabisa apa apa,umum,layanan,dataset,,2,juri,setuju
+1057,gak ngapa ngapain,umum,layanan,dataset,,2,juri,setuju
+1058,kerjanya cuma,umum,layanan,dataset,,2,juri,setuju
+1059,kerjaannya cuma,umum,layanan,dataset,,2,juri,setuju
+1060,kerjanya apa,umum,layanan,dataset,,,,usulan
+1061,kerja gak jelas,umum,layanan,dataset,,2,juri,setuju
+1062,ga jelas kerjanya,umum,layanan,dataset,,2,juri,setuju
+1063,ga kerja,umum,layanan,dataset,,2,juri,setuju
+1064,gak kerja,umum,layanan,dataset,,2,juri,setuju
+1065,tidak kerja,umum,layanan,dataset,,,,usulan
+1066,malas kerja,umum,layanan,dataset,,2,juri,setuju
+1067,ga niat,umum,layanan,dataset,,1,juri,setuju
+1068,gak niat,umum,layanan,dataset,,1,juri,setuju
+1069,nggak niat,umum,layanan,dataset,,1,juri,setuju
+1070,nyusahin,umum,layanan,dataset,,1,juri,setuju
+1071,menyusahkan,umum,layanan,dataset,,1,juri,setuju
+1072,menyulitkan,umum,layanan,dataset,,1,juri,setuju
+1073,mempersulit,umum,layanan,dataset,,,,usulan
+1074,ndadak,umum,layanan,dataset,,,,usulan
+1075,dadakan,umum,layanan,dataset,,,,usulan
+1076,gonta ganti,umum,layanan,dataset,,,,usulan
+1077,tarik ulur,umum,layanan,dataset,,,,usulan
+1078,tidak tegas,umum,layanan,dataset,,2,juri,setuju
+1079,tidak mampu,umum,layanan,dataset,,,,usulan
+1080,ga ada gunanya,umum,layanan,dataset,,2,juri,setuju
+1081,ga ada efeknya,umum,layanan,dataset,,1,juri,setuju
+1082,unfaedah,umum,layanan,dataset,,1,juri,setuju
+1083,mubazir,umum,layanan,dataset,,1,juri,setuju
+1084,gaptek,umum,layanan,dataset,,1,juri,setuju
+1085,kelalaian,umum,layanan,dataset,,,,usulan
+1086,ditelantarkan,umum,layanan,dataset,,2,juri,setuju
+1087,menelantarkan,umum,layanan,dataset,,2,juri,setuju
+1088,menganggap enteng,umum,layanan,dataset,,1,juri,setuju
+1089,gegabah,umum,layanan,dataset,,,,usulan
+1090,oon,umum,lainnya,dataset,,2,juri,setuju
+1091,bodo,umum,lainnya,dataset,,,,usulan
+1092,bodo amat,umum,lainnya,dataset,,,juri,tolak
+1093,ga ngotak,umum,lainnya,dataset,,2,juri,setuju
+1094,sarap,umum,lainnya,dataset,,2,juri,setuju
+1095,kacung,umum,lainnya,dataset,,3,juri,setuju
+1096,jongos,umum,lainnya,dataset,,2,juri,setuju
+1097,boneka,umum,lainnya,dataset,,,,usulan
+1098,boneka doang,umum,lainnya,dataset,,2,juri,setuju
+1099,sampah amat,umum,lainnya,dataset,,3,juri,setuju
+1100,busuk,umum,lainnya,dataset,,2,juri,setuju
+1101,borok,umum,lainnya,dataset,,2,juri,setuju
+1102,absurd,umum,lainnya,dataset,,1,juri,setuju
+1103,ancur,umum,lainnya,dataset,,2,manusia,tolak
+1104,sengsara,umum,lainnya,dataset,,,juri,tolak
+1105,tumbal,umum,lainnya,dataset,,,,usulan
+1106,licik,umum,lainnya,dataset,,2,juri,setuju
+1107,culas,umum,lainnya,dataset,,2,juri,setuju
+1108,bejat,umum,lainnya,dataset,,3,juri,setuju
+1109,biadab,umum,lainnya,dataset,,3,juri,setuju
+1110,jahat,umum,lainnya,dataset,,,,usulan
+1111,keji,umum,lainnya,dataset,,3,juri,setuju
+1112,picik,umum,lainnya,dataset,,2,juri,setuju
+1113,bangke,umum,lainnya,dataset,,3,juri,setuju
+1114,cocot,umum,lainnya,dataset,,2,juri,setuju
+1115,sok sibuk,umum,lainnya,dataset,,1,juri,setuju
+1116,sok jago,umum,lainnya,dataset,,2,juri,setuju
+1117,sok tau,umum,lainnya,dataset,,1,juri,setuju
+1118,pengkhianat,umum,lainnya,dataset,,3,juri,setuju
+1119,urat malu,umum,lainnya,dataset,,2,juri,setuju
+1120,malu dong,umum,lainnya,dataset,,2,juri,setuju
+1121,tidak malu,umum,lainnya,dataset,,,,usulan
+1122,bubarkan,umum,lainnya,dataset,,,,usulan
+1123,dibubarin aja,umum,lainnya,dataset,,2,juri,setuju
+1124,ngerusak,umum,lainnya,dataset,,,,usulan
+1125,sinetron,umum,lainnya,dataset,,,juri,tolak
+1126,jadi beban,umum,lainnya,dataset,,2,juri,setuju
+1127,beban negara,umum,lainnya,dataset,,2,juri,setuju
+1128,santuy,umum,lainnya,dataset,,,,usulan
+1129,gabener,jelas,lainnya,dataset,,2,juri,setuju
+1130,lawak ini negara,jelas,lainnya,dataset,,2,juri,setuju
+1131,negeri santuy,jelas,lainnya,dataset,,1,juri,setuju
+1132,pemerintah goblok,jelas,lainnya,dataset,,3,juri,setuju
+1133,pemerintah ga becus,jelas,lainnya,dataset,,3,juri,setuju
+1134,pemerintah zalim,jelas,lainnya,dataset,,3,juri,setuju
+1135,pemerintah otoriter,jelas,lainnya,dataset,,3,juri,setuju
+1136,kegagalan pemerintah,jelas,lainnya,dataset,,2,juri,setuju
+1137,indonesia bobrok,jelas,lainnya,dataset,,,,usulan
+1138,aturan goblok,umum,lainnya,dataset,,3,juri,setuju
+1139,pembodohan,umum,lainnya,dataset,,2,juri,setuju
+1140,membodohi rakyat,umum,lainnya,dataset,,3,juri,setuju
+1141,rakyat sengsara,jelas,lainnya,dataset,,2,juri,setuju
+1142,pejabat korup,jelas,lainnya,dataset,,3,juri,setuju
+1143,antek pemerintah,umum,lainnya,dataset,,2,juri,setuju
+1144,antek aseng,jelas,lainnya,dataset,,,,usulan
+1145,dwifungsi,jelas,lainnya,dataset,,,,usulan
+1146,duit rakyat,jelas,ekonomi,dataset,,,,usulan
+1147,pemborosan uang negara,jelas,ekonomi,dataset,,2,juri,setuju
+1148,duit pajak kita,jelas,ekonomi,dataset,,,,usulan
+1149,uang pajak kita,jelas,ekonomi,dataset,,,,usulan
+1150,buzzer pemerintah,jelas,komunikasi,dataset,,2,manusia,tolak
+1151,pelemahan kpk,jelas,hukum,dataset,,2,juri,setuju
+1152,melemahkan kpk,jelas,hukum,dataset,,2,juri,setuju
+1153,kpk dilemahkan,jelas,hukum,dataset,,2,juri,setuju
+1154,proyek korupsi,umum,hukum,dataset,,3,juri,setuju
+1155,gak korup,kecuali,hukum,dataset,,,juri,setuju
+1156,ga korup,kecuali,hukum,dataset,,,juri,setuju
+1157,anti korupsi,kecuali,hukum,dataset,,,juri,setuju
+1158,lambat laun,kecuali,lainnya,dataset,,,,usulan

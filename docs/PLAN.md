@@ -79,22 +79,35 @@ Selesai kalau validasi lolos dan font hasil build sama persis dengan versi 1.1.1
 
 ## Tahap 8: Data uji kedua dan data latihan baru
 
-- [ ] Dataset sarkasme r/indonesia diunduh lebih dulu, karena gratis
-- [ ] Uji coba Panggil maksimal Rp500, untuk memastikan tarif dan jumlah hasil per permintaan
-- [ ] Pengambilan utama, berhenti di Rp9.000
-- [ ] Data dibagi dua sebelum dibaca: untuk uji dan untuk latihan
-- [ ] Data uji kedua dibekukan: 600 kritik (200 di antaranya sarkasme) dan 600 bukan
+- [x] Dataset sarkasme Reddit dan Twitter diunduh lebih dulu, karena gratis
+- [x] Uji coba Panggil maksimal Rp500 (terpakai Rp115,24; X kosong, komentar Reddit hanya 10 per halaman)
+- [x] Pengambilan utama (lewat dataset gratis, bukan Panggil)
+- [x] Data dibagi dua sebelum dibaca: untuk uji dan untuk latihan
+- [x] Paket label untuk tiga juri AI, 2.389 kalimat dalam 12 paket
+- [x] Paket 01 sampai 12 dijawab ChatGPT, Gemini, dan DeepSeek **[manusia]**
+- [x] Paket tambahan 13 sampai 16, 800 kalimat, dijawab ketiga AI **[manusia]**
+- [x] Data uji kedua dibekukan: 600 kritik (200 di antaranya sarkasme) dan 600 bukan
+- [x] Presisi font 1.1.1 dicatat: 81,1%, recall 5,0% (`reports/2026-12-28-uji-kedua.md`)
 
 Selesai kalau data uji kedua beku dan presisi font 1.1.1 pada data itu sudah dicatat sebagai pembanding.
 
 ## Tahap 9: Juri AI dan tokoh
 
-- [ ] Paket penilaian buta dan rubriknya, siap tempel ke dua AI
-- [ ] Juri diuji dengan frasa lama yang disetujui dan sekitar 100 frasa jebakan
-- [ ] Skrip yang mengisi `status`, `penilai`, dan `bobot` dari `nilai.csv`
-- [ ] 316 usulan yang menunggu dinilai
-- [ ] Pemicu dua kata yang cocok utuh, untuk nama
-- [ ] Nama pejabat dan ejekan masuk font
+- [x] Paket penilaian buta dan rubriknya, siap tempel ke dua AI (563 butir dalam 5 paket)
+- [x] 45 nama pejabat dan ejekan serta pemicu "presiden" dan "wapres" diusulkan
+- [x] 213 frasa baru dari data latihan diusulkan (putaran kedua, 413 butir)
+- [x] Paket putaran kedua ditempel ke dua AI **[manusia]**
+- [x] Juri diuji dengan frasa lama yang disetujui dan sekitar 100 frasa jebakan
+- [x] Skrip yang mengisi `status`, `penilai`, dan `bobot` dari nilai juri
+- [x] 316 usulan frasa putaran pertama dinilai: 285 `setuju`, 7 `tolak`, 24 diperselisihkan
+- [x] 213 usulan frasa putaran kedua dinilai: 149 `setuju`, 8 `tolak`, 56 diperselisihkan
+- [x] 45 nama dan 2 pemicu dinilai pemilik proyek, karena Gemini menolak menjawab paketnya
+- [x] Pemicu dua kata yang cocok utuh, untuk nama
+- [x] Nama pejabat dan ejekan masuk font
+- [x] Alat dan 2 paket untuk mencari frasa yang sering salah tanda di data latihan
+- [x] Paket itu dinilai dua AI, lalu 15 frasa dibuang pemilik proyek
+- [x] 61 kata pemutus "negara lain"
+- [ ] Presisi minimal 90% di kedua data uji (belum tercapai: 85,7% dan 85,4%; pemilik proyek memutuskan lanjut, 29 Desember 2026)
 
 Juri layak dipakai kalau menolak minimal 90% jebakan dan menerima minimal 80% frasa lama. Tahap selesai kalau presisi tetap minimal 90% di kedua data uji.
 

@@ -8,7 +8,7 @@ import pytest
 from sawit_sans.build import DATA, build_font
 from sawit_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
 from sawit_sans.matcher import Matcher
-from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase, load_data
+from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, NameTrigger, Phrase, load_data
 from conftest import FONT_SIZE, build_prototype
 
 SPEC = Path(__file__).resolve().parents[1] / "docs" / "SPEC.md"
@@ -112,6 +112,81 @@ def hyphen_family(renderer):
 def test_hyphenated_phrases(renderer, hyphen_family, text, expected):
     assert renderer.marked(hyphen_family, text) == expected
     assert renderer.width(hyphen_family, text, True) == renderer.width(hyphen_family, text, False)
+
+
+NAME_DATA = (
+    [Phrase("lambat", GENERAL), Phrase("si contoh", CLEAR)],
+    # Dua nama terakhir berawalan sama, supaya urutan aturannya ikut diuji.
+    ["dpr", *map(NameTrigger, ("budi contoh", "si contoh", "ayu", "ayu lestari", "ayub"))],
+)
+
+
+@pytest.fixture(scope="module")
+def name_family(renderer):
+    return renderer.load(build_font(*NAME_DATA)[0])
+
+
+@pytest.mark.parametrize("text,expected", [
+    # Pejabat: namanya tidak ditandai, kritik sesudahnya ditandai.
+    ("Budi Contoh lambat", ["lambat"]),
+    ("BUDI-CONTOH, lambat", ["lambat"]),
+    ("Budi Contoh hadir. Kurirnya lambat", []),
+    # Nama harus utuh, berbeda dari pemicu biasa.
+    ("Budi Contohnya lambat", []),
+    ("Abudi contoh lambat", []),
+    ("Budi lambat", []),
+    ("DPRnya lambat", ["lambat"]),
+    # Ejekan: ditandai dan menjadi pemicu.
+    ("Si Contoh datang", ["Si Contoh"]),
+    ("Si Contoh memang lambat", ["Si Contoh", "lambat"]),
+    ("Si contohnya lambat", []),
+    ("Ayu lambat", ["lambat"]),
+    ("Ayub lambat", ["lambat"]),
+    ("Ayu Lestari lambat", ["lambat"]),
+    ("Ayu Lestarinya lambat", ["lambat"]),
+    ("Ayunan lambat", []),
+])
+def test_names(renderer, name_family, text, expected):
+    assert renderer.marked(name_family, text) == expected
+    assert renderer.width(name_family, text, True) == renderer.width(name_family, text, False)
+    assert [text[m.start:m.end] for m in Matcher(*NAME_DATA).find(text)] == expected
+
+
+BLOCK_DATA = (
+    [Phrase("lamban", GENERAL), Phrase("janji palsu", CLEAR)],
+    ["pemerintah", "birokrasi", NameTrigger("budi contoh")],
+    [*map(NameTrigger, ("jepang", "korea", "korea selatan", "negara lain"))],
+)
+
+
+@pytest.fixture(scope="module")
+def block_family(renderer):
+    return renderer.load(build_font(*BLOCK_DATA)[0])
+
+
+@pytest.mark.parametrize("text,expected", [
+    # Kata pemutus mematikan pemicu sebelum dan sesudahnya.
+    ("Pemerintah Jepang lamban", []),
+    ("Jepang itu negara yang birokrasinya lamban", []),
+    ("JEPANG, pemerintahnya lamban", []),
+    ("Korea Selatan dan Budi Contoh lamban", []),
+    ("Negara-lain juga, pemerintah lamban", []),
+    # Tanda sebelum pemutus tetap ada, dan kalimat berikutnya mulai dari awal.
+    ("Pemerintah lamban, Jepang tidak", ["lamban"]),
+    ("Jepang maju. Pemerintah lamban", ["lamban"]),
+    ("Jepang (pusat) pemerintah lamban", ["lamban"]),
+    ("Jepang maju\nPemerintah lamban", ["lamban"]),
+    # Harus utuh, dan tidak memengaruhi frasa `jelas`.
+    ("Jepangnya hebat, pemerintah lamban", ["lamban"]),
+    ("Xjepang pemerintah lamban", ["lamban"]),
+    ("Negara lain bagus, janji palsu", ["janji palsu"]),
+    # Perbandingan ikut terputus. Ini keterbatasan yang diterima.
+    ("Jepang saja bisa, pemerintah kita lamban", []),
+])
+def test_blockers(renderer, block_family, text, expected):
+    assert renderer.marked(block_family, text) == expected
+    assert renderer.width(block_family, text, True) == renderer.width(block_family, text, False)
+    assert [text[m.start:m.end] for m in Matcher(*BLOCK_DATA).find(text)] == expected
 
 
 @pytest.fixture(scope="module")

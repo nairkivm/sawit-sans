@@ -2,7 +2,7 @@ import pytest
 
 from sawit_sans.build import DATA
 from sawit_sans.phrases import (
-    ACTIVIST, CLEAR, PRAISE, Phrase, check_trigger, load_data, load_names, load_phrases,
+    ACTIVIST, CLEAR, PRAISE, NameTrigger, Phrase, check_trigger, load_data, load_names, load_phrases,
     load_triggers, load_verdicts,
 )
 
@@ -20,8 +20,8 @@ def write(tmp_path, text, encoding="utf-8"):
 
 
 def test_project_data_is_valid():
-    phrases, triggers = load_data(DATA)
-    everything, all_triggers = load_data(DATA, status=None)
+    phrases, triggers, _ = load_data(DATA)
+    everything, all_triggers, _ = load_data(DATA, status=None)
     assert 0 < len(phrases) < len(everything)
     assert 0 < len(triggers) < len(all_triggers)
 
@@ -80,6 +80,7 @@ def test_wrong_separator(tmp_path):
     ("dua kata,pemerintah,manusia,setuju\n", "satu kata"),
     ("dpr,pemerintah,manusia,oke\n", "status tidak dikenal"),
     ("dpr,lembaga,,usulan\n", "jenis tidak dikenal"),
+    ("Negara Contoh,pemutus,,usulan\n", "huruf kecil a-z"),
     ("dpr,pemerintah,,setuju\n", "penilai harus"),
 ])
 def test_invalid_triggers(tmp_path, rows, message):
@@ -162,9 +163,27 @@ def folder(tmp_path):
 
 
 def test_activists_become_clear_phrases(folder):
-    phrases, triggers = load_data(folder[0])
+    phrases, triggers, blockers = load_data(folder[0])
     assert {p.text: p.kind for p in phrases} == {"tidak becus": "umum", "siti contoh": CLEAR}
-    assert triggers == ["dpr"]
+    assert triggers == ["dpr"] and blockers == []
+
+
+def test_blockers_are_not_triggers(folder):
+    path, add = folder
+    add("triggers.csv", "negara contoh,pemutus,manusia,setuju", "negeri contoh,pemutus,,usulan")
+    _, triggers, blockers = load_data(path)
+    assert triggers == ["dpr"] and blockers == ["negara contoh"]
+
+
+def test_officials_trigger_and_nicknames_do_both(folder):
+    path, add = folder
+    add("names.csv", "3,joko contoh,pejabat,bupati,manual,,manusia,setuju",
+        "4,si contoh,ejekan,,manual,3,manusia,setuju")
+    phrases, triggers, _ = load_data(path)
+    assert [p for p in phrases if "contoh" in p.text] == [
+        Phrase("siti contoh", CLEAR), Phrase("si contoh", CLEAR)]
+    assert triggers == ["dpr", "joko contoh", "si contoh"]
+    assert [isinstance(t, NameTrigger) for t in triggers] == [False, True, True]
 
 
 def test_jury_needs_two_vendors(folder):
@@ -184,7 +203,6 @@ def test_jury_needs_two_vendors(folder):
     # Baris yang sudah setuju tidak boleh hilang diam-diam dari font.
     ("phrases.csv", "2,banjir lagi,sindir,bencana,manual,,,manusia,setuju", "frasa sindir belum"),
     ("triggers.csv", "hebat,pujian,manusia,setuju", "pemicu pujian belum"),
-    ("names.csv", "3,joko contoh,pejabat,bupati,manual,,manusia,setuju", "nama pejabat dan ejekan"),
 ])
 def test_cross_checks(folder, name, row, message):
     path, add = folder

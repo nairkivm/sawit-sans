@@ -17,7 +17,8 @@ CLASSES = (CLEAR, GENERAL, EXCEPT, SARCASM)
 
 GOVERNMENT = "pemerintah"
 PRAISE = "pujian"
-TRIGGER_KINDS = (GOVERNMENT, PRAISE)
+BLOCKER = "pemutus"
+TRIGGER_KINDS = (GOVERNMENT, PRAISE, BLOCKER)
 
 ACTIVIST = "aktivis"
 OFFICIAL = "pejabat"
@@ -26,7 +27,8 @@ NAME_KINDS = (ACTIVIST, OFFICIAL, NICKNAME)
 
 PROPOSED = "usulan"
 APPROVED = "setuju"
-STATUSES = (PROPOSED, APPROVED, "tolak")
+REJECTED = "tolak"
+STATUSES = (PROPOSED, APPROVED, REJECTED)
 HUMAN = "manusia"
 JURY = "juri"
 REVIEWERS = (HUMAN, JURY)
@@ -71,7 +73,15 @@ class Phrase:
             raise ValueError(f"frasa lebih dari {MAX_LENGTH} karakter: {self.text!r}")
 
 
+class NameTrigger(str):
+    """Nama yang menjadi pemicu, atau kata pemutus. Boleh beberapa kata, dan harus cocok
+    utuh tanpa akhiran."""
+
+
 def check_trigger(word):
+    if isinstance(word, NameTrigger):
+        Phrase(word, CLEAR)  # aturan penulisannya sama dengan frasa
+        return word
     if not _TRIGGER.fullmatch(word) or len(word) > MAX_LENGTH:
         raise ValueError(f"pemicu harus satu kata a-z, maksimal {MAX_LENGTH} huruf: {word!r}")
     return word
@@ -181,7 +191,7 @@ def _phrase_rows(path):
 def _trigger_rows(path):
     def problems(row):
         try:
-            check_trigger(row["kata"])
+            check_trigger(NameTrigger(row["kata"]) if row["jenis"] == BLOCKER else row["kata"])
         except ValueError as problem:
             yield str(problem)
         yield from _unknown(row, jenis=TRIGGER_KINDS)
@@ -280,7 +290,6 @@ def _cross_check(phrases, triggers, names, verdicts):
     waiting = {
         "frasa sindir": [(r["frasa"], r) for r in phrases if r["kelas"] == SARCASM],
         "pemicu pujian": [(r["kata"], r) for r in triggers if r["jenis"] == PRAISE],
-        "nama pejabat dan ejekan": [(r["nama"], r) for r in names if r["jenis"] != ACTIVIST],
     }
     for label, rows in waiting.items():
         for text, row in rows:
@@ -289,10 +298,10 @@ def _cross_check(phrases, triggers, names, verdicts):
 
 
 def load_data(folder, status=APPROVED):
-    """Frasa dan pemicu yang bisa masuk font, dari semua berkas di `folder`.
+    """Frasa, pemicu, dan kata pemutus yang bisa masuk font, dari semua berkas di `folder`.
 
-    Nama aktivis menjadi frasa `jelas`. Baris yang belum didukung font dilewati selama
-    belum `setuju`.
+    Nama aktivis dan ejekan menjadi frasa `jelas`. Nama pejabat dan ejekan menjadi pemicu.
+    Baris yang belum didukung font dilewati selama belum `setuju`.
     """
     folder = Path(folder)
     phrases = _phrase_rows(folder / "phrases.csv")
@@ -301,10 +310,12 @@ def load_data(folder, status=APPROVED):
     _fail(folder, sorted(_cross_check(
         phrases, triggers, names, load_verdicts(folder / "nilai.csv")
     )))
+    names, triggers = _with_status(names, status), _with_status(triggers, status)
     return (
         [Phrase(r["frasa"], r["kelas"]) for r in _with_status(phrases, status)
          if r["kelas"] != SARCASM]
-        + [Phrase(r["nama"], CLEAR) for r in _with_status(names, status)
-           if r["jenis"] == ACTIVIST],
-        [r["kata"] for r in _with_status(triggers, status) if r["jenis"] == GOVERNMENT],
+        + [Phrase(r["nama"], CLEAR) for r in names if r["jenis"] in (ACTIVIST, NICKNAME)],
+        [r["kata"] for r in triggers if r["jenis"] == GOVERNMENT]
+        + [NameTrigger(r["nama"]) for r in names if r["jenis"] in (OFFICIAL, NICKNAME)],
+        [NameTrigger(r["kata"]) for r in triggers if r["jenis"] == BLOCKER],
     )

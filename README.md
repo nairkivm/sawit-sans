@@ -10,7 +10,7 @@ Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan
 
 ## Status
 
-Versi 1.1.1. Font dibuat dari daftar di `data/`. Saat ini ada 620 frasa, termasuk nama tokoh, dan 99 pemicu. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
+Rilis terakhir adalah versi 1.1.1. Isi `main` dan halaman demo sudah lebih baru, karena memuat bahan untuk versi 2.0: 1.041 frasa (termasuk nama tokoh), 142 pemicu, dan 61 kata pemutus. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
 
 ## Cara kerja
 
@@ -28,6 +28,16 @@ Font membawa daftar frasa yang terbagi menjadi tiga kelas:
 
 Kata pemicu adalah kata seperti "pemerintah", "menteri", dan "DPR". Pengaruhnya berhenti di akhir kalimat, jadi "Pemerintah hadir. Kurirnya tidak becus." tidak ditandai.
 
+Kata pemutus adalah nama negara lain atau sebutan seperti "negara tetangga". Pemicu di sisa kalimatnya tidak berlaku, jadi "Pemerintah Jepang tidak becus" tidak ditandai.
+
+Nama tokoh publik punya tiga perlakuan:
+
+| Jenis | Perlakuan |
+|---|---|
+| Aktivis yang dikenal mengkritik pemerintah | Namanya selalu ditandai |
+| Pejabat dan mantan pejabat | Namanya tidak ditandai, tapi menjadi kata pemicu |
+| Ejekan untuk pejabat | Ditandai, dan menjadi kata pemicu |
+
 ### Yang terjadi di dalam font
 
 Font tidak mengenal kata, hanya gambar huruf yang disebut *glyph*. Karena itu setiap huruf punya beberapa kembaran yang lebarnya sama:
@@ -41,7 +51,7 @@ Font tidak mengenal kata, hanya gambar huruf yang disebut *glyph*. Karena itu se
 
 Spasi, angka, koma, dan tanda hubung juga punya kembaran `.gov` dan `.flag`. Dengan kembaran ini, font bisa "mengingat" sesuatu tanpa menjalankan program. Contohnya untuk "Pemerintah kota tidak becus.":
 
-1. **Cari pemicu.** Huruf-huruf "Pemerintah" diganti ke versi `.gov`.
+1. **Cari pemicu.** Huruf-huruf "Pemerintah" diganti ke versi `.gov`. Sebelumnya font sudah mencari kata pemutus, supaya pemicu di sisa kalimatnya dilewati.
 2. **Teruskan konteks.** Setiap huruf setelah `.gov` ikut menjadi `.gov`, terus ke kanan sampai titik.
 3. **Tandai akhir kata.** Huruf terakhir tiap kata menjadi `.end`. Ini yang membuat "cuma pencitraan" tidak cocok dengan "cuma pencitraannya".
 4. **Cocokkan frasa.** Font mencoba daftar frasa dari yang terpanjang. "tidak becus" cocok dan ada `.gov` di depannya, jadi seluruh frasa diganti ke versi `.flag`.
@@ -53,8 +63,8 @@ Warna merahnya memakai tabel warna font (COLR dan CPAL), sedangkan hurufnya teta
 
 ### Dari daftar frasa ke font
 
-1. Usulan frasa dikumpulkan di `data/phrases.csv`, nama tokoh di `data/names.csv`, dan kata pemicu di `data/triggers.csv`.
-2. Manusia meninjau setiap baris. Hanya yang berstatus `setuju` yang masuk font.
+1. Usulan frasa dikumpulkan di `data/phrases.csv`, nama tokoh di `data/names.csv`, serta kata pemicu dan pemutus di `data/triggers.csv`.
+2. Setiap baris dinilai pemilik proyek atau dua AI beda vendor (ChatGPT dan Gemini). Claude membantu mengusulkan, tapi tidak ikut menilai. Hanya yang berstatus `setuju` yang masuk font.
 3. `src/sawit_sans/fea.py` mengubah daftar itu menjadi aturan OpenType.
 4. fontTools memasukkan aturan dan kembaran hurufnya ke font Inter, lalu menyimpannya sebagai TTF dan WOFF2.
 
@@ -93,9 +103,23 @@ Versi 1 dirilis tanpa uji di Safari dan Chrome Android.
 
 Sebagai gantinya, ketik teksnya di [halaman demo](https://nairkivm.github.io/sawit-sans/), ambil screenshot, lalu masukkan ke video sebagai overlay.
 
+## Seberapa tepat
+
+Diukur 29 Desember 2026 dengan font yang sekarang ada di `main`, bukan rilis 1.1.1:
+
+| Data uji | Presisi | Recall |
+|---|---|---|
+| Pertama, 400 kalimat | 85,7% | 21,0% |
+| Kedua, 1.200 komentar Reddit dan X | 85,4% | 6,8% |
+
+Presisi adalah bagian kalimat bertanda yang memang kritik ke pemerintah. Jadi sekitar 1 dari 7 kalimat yang ditandai sebenarnya bukan kritik. Recall adalah bagian kritik yang berhasil ditandai, jadi sebagian besar kritik masih lolos.
+
+**Target presisi kami 90%, dan itu belum tercapai.** Tiap data uji hanya punya 48 sampai 49 kalimat bertanda, jadi angkanya masih kasar. Rinciannya ada di [`docs/DATA.md`](docs/DATA.md).
+
 ## Keterbatasan
 
 - Banyak kritik halus, sarkasme, dan slang akan lolos.
+- Perbandingan seperti "Jepang saja bisa, pemerintah kita lamban" ikut lolos karena ada nama negara lain.
 - Tanda bisa terpotong atau hilang kalau kalimat terbagi ke dua baris.
 - Aplikasi yang mematikan contextual alternates tidak akan menampilkan tanda.
 

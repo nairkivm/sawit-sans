@@ -50,7 +50,7 @@ def _rename(font):
     font["OS/2"].achVendID = "NONE"
 
 
-def build_font(phrases, triggers, source=SOURCE):
+def build_font(phrases, triggers, blockers=(), source=SOURCE):
     # Tanpa cap waktu baru supaya hasil build selalu sama.
     font = TTFont(source, recalcTimestamp=False)
     subset_inter(font)
@@ -64,7 +64,7 @@ def build_font(phrases, triggers, source=SOURCE):
     letters = letter_glyphs(cmap)
     add_twins(font, body, {name for pair in letters.values() for name in pair})
     extend_kerning(font, body)
-    fea = build_fea(phrases, triggers, letters, body)
+    fea = build_fea(phrases, triggers, letters, body, blockers)
     addOpenTypeFeaturesFromString(font, fea, tables=["GSUB"])
     _rename(font)
     font["post"].formatType = 3.0
@@ -95,15 +95,15 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     try:
-        phrases, triggers = load_data(DATA)
+        phrases, triggers, blockers = load_data(DATA)
     except ValueError as problem:
         raise SystemExit(str(problem))
     if not phrases:
         raise SystemExit("Belum ada frasa atau nama berstatus setuju di data/.")
     if not triggers and any(p.kind == GENERAL for p in phrases):
         print("Peringatan: belum ada pemicu setuju, jadi frasa kelas umum tidak akan ditandai.")
-    font, fea = build_font(phrases, triggers)
-    print(f"{len(phrases)} frasa, {len(triggers)} pemicu")
+    font, fea = build_font(phrases, triggers, blockers)
+    print(f"{len(phrases)} frasa, {len(triggers)} pemicu, {len(blockers)} pemutus")
     paths = save(font, fea, args.out)
     copy_to_demo(paths)
     for path in paths:

@@ -1,7 +1,7 @@
 """Menulis aturan `calt` dari daftar frasa dan pemicu. Lihat docs/ARCHITECTURE.md."""
 
 from .glyphs import END, FLAG, GOV
-from .phrases import EXCEPT, GENERAL, check_trigger, ordered_phrases
+from .phrases import EXCEPT, GENERAL, NameTrigger, check_trigger, ordered_phrases
 
 # Satu subtabel memakai offset 16 bit, jadi isinya harus di bawah 64 KB.
 MAX_SUBTABLE = 48_000
@@ -64,7 +64,43 @@ def _split(rules, sizes):
     return out
 
 
-def build_fea(phrases, triggers, letters, body):
+def trigger_rules(triggers, lookup="TOGOV"):
+    """Aturan lookup TRIG dan BLOCK. Pemicu biasa boleh berakhiran, nama harus utuh.
+
+    `ignore` milik sebuah nama juga menghentikan aturan sesudahnya, jadi nama yang
+    menyambung hurufnya ("ayub" dan "ayu") harus lebih dulu. "ayu contoh" boleh
+    belakangan: kalau "ayu" sudah cocok, konteksnya menyala sampai akhir kalimat.
+    """
+    names = {t for t in triggers if isinstance(t, NameTrigger)}
+    plain = [t for t in triggers if not isinstance(t, NameTrigger)]
+    rules = []
+    # "{" dan "|" berada setelah "z".
+    for text in plain + sorted(names, key=lambda n: n.replace(" ", "|") + "{"):
+        classes = ["@GAP" if c == " " else f"@L_{c}" for c in check_trigger(text)]
+        if text in names:
+            rules.append(f"ignore sub {_marked(classes)} @LETTER;")
+        rules.append(f"sub {_marked(classes, lookup)};")
+    return rules
+
+
+def _blocker_lookups(blockers):
+    """Kata pemutus mematikan pemicu sampai akhir kalimat.
+
+    Status "terputus" meminjam glyph `.flag`, yang belum dipakai sebelum PHR, jadi tidak
+    butuh glyph baru. TRIG dan PROP tidak mengenali `.flag`, sehingga keduanya berhenti.
+    """
+    return [
+        "lookup TOSTOP { sub @B by @S; } TOSTOP;",
+        "lookup BLOCK {",
+        "  ignore sub @LETTER @LETTER';",
+        "  subtable;",
+        *(f"  {rule}" for rule in trigger_rules(blockers, "TOSTOP")),
+        "} BLOCK;",
+        "lookup SPREAD { sub @S @B' lookup TOSTOP; } SPREAD;",
+    ]
+
+
+def build_fea(phrases, triggers, letters, body, blockers=()):
     """`letters` memetakan a-z ke glyph kecil dan besar, `body` semua glyph berkembaran."""
     all_letters = [n for pair in letters.values() for n in pair]
     lines = ["languagesystem DFLT dflt;", "languagesystem latn dflt;"]
@@ -82,20 +118,20 @@ def build_fea(phrases, triggers, letters, body):
         f"@B = {_cls(body)};",
         f"@G = {_cls(n + GOV for n in body)};",
         "@BG = [@B @G];",
+        f"@S = {_cls(n + FLAG for n in body)};",
         f"@F = {_cls([n + FLAG for n in body] * 2)};",
         f"@EF = {_cls(n + FLAG for n in all_letters)};",
         "lookup TOGOV { sub @B by @G; } TOGOV;",
         f"lookup TOEND {{ sub @LETTER by {_cls([n + END for n in all_letters] * 2)}; }} TOEND;",
         "lookup FLAG { sub @BG by @F; sub @END by @EF; } FLAG;",
+        *(_blocker_lookups(blockers) if blockers else ()),
         "lookup TRIG {",
         "  ignore sub @LETTER @LETTER';",
         "  subtable;",
-        *(
-            f"  sub {_marked([f'@L_{c}' for c in check_trigger(t)], 'TOGOV')};"
-            for t in triggers
-        ),
+        *(f"  {rule}" for rule in trigger_rules(triggers)),
         "} TRIG;",
         "lookup PROP { sub @G @B' lookup TOGOV; } PROP;",
+        "lookup UNSTOP { sub @S by @B; } UNSTOP;",
         "lookup WORDEND {",
         "  ignore sub @LETTER' @LETTER;",
         "  sub @LETTER' lookup TOEND;",
@@ -107,7 +143,8 @@ def build_fea(phrases, triggers, letters, body):
         "} PHR;",
         "lookup CLEAN { sub @G by @B; sub @END by @PLAIN; } CLEAN;",
         "feature calt {",
-        "  lookup TRIG; lookup PROP; lookup WORDEND; lookup PHR; lookup CLEAN;",
+        "  lookup BLOCK; lookup SPREAD;" if blockers else "",
+        "  lookup TRIG; lookup PROP; lookup UNSTOP; lookup WORDEND; lookup PHR; lookup CLEAN;",
         "} calt;",
     ]
     return "\n".join(lines) + "\n"
