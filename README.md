@@ -36,6 +36,13 @@ Versi 1.1.0. Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat i
 
 Versi 1 dirilis tanpa uji di Safari dan Chrome Android.
 
+## CapCut
+
+- **CapCut di HP: tidak didukung.** Font bisa dipasang, tapi garisnya tidak muncul. Dari hasil uji 28 Desember 2026, CapCut tampaknya memproses teks per kata, sedangkan Sawit Sans harus membaca satu frasa utuh. Warna merahnya juga tidak ditampilkan.
+- **CapCut di komputer:** belum diuji.
+
+Sebagai gantinya, ketik teksnya di [halaman demo](https://nairkivm.github.io/sawit-sans/), ambil screenshot, lalu masukkan ke video sebagai overlay.
+
 ## Keterbatasan
 
 - Banyak kritik halus, sarkasme, dan slang akan lolos.

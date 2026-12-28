@@ -37,6 +37,16 @@ PASANG DI SITUS WEB
 Coba ketik: Pemerintah tidak becus mengurus banjir.
 
 
+PAKAI DI CAPCUT
+
+CapCut di HP tidak didukung. Font bisa dipasang, tapi garisnya tidak muncul,
+karena CapCut tampaknya memproses teks per kata, sedangkan Sawit Sans harus
+membaca satu frasa utuh. CapCut di komputer belum diuji.
+
+Sebagai gantinya, ketik teksnya di https://nairkivm.github.io/sawit-sans/,
+ambil screenshot, lalu masukkan ke video sebagai overlay.
+
+
 YANG PERLU DIKETAHUI
 
 - Font ini tidak mengubah tulisanmu dan tidak mengirim data ke mana pun.
