@@ -16,7 +16,7 @@ from sklearn.model_selection import GroupShuffleSplit
 
 from sawit_sans.build import DATA
 from sawit_sans.phrases import (
-    CLEAR, GENERAL, MAX_LENGTH, PHRASE_COLUMNS, load_phrases, load_triggers,
+    CLEAR, GENERAL, MAX_LENGTH, PHRASE_COLUMNS, PROPOSED, load_names, load_phrases, load_triggers,
 )
 from sawit_sans.testset import load_frozen, normalize
 from sentences import checked_sentences
@@ -113,7 +113,7 @@ def append_candidates(path, picked):
         for i, (_, phrase, kind, topic) in enumerate(picked, next_id):
             writer.writerow({
                 "id": i, "frasa": phrase, "kelas": kind, "topik": topic,
-                "sumber": "model", "induk": "", "status": "usulan",
+                "sumber": "model", "induk": "", "bobot": "", "penilai": "", "status": PROPOSED,
             })
 
 
@@ -134,6 +134,7 @@ def main():
     path = DATA / "phrases.csv"
     rejected = {p.text for p in load_phrases(path, status="tolak")}
     known = [p.text for p in load_phrases(path, status=None) if p.text not in rejected]
+    known += [name for name, _ in load_names(DATA / "names.csv", status=None)]
     triggers = load_triggers(DATA / "triggers.csv", status=None)
     picked, critic_accuracy, target_accuracy = mine(
         rows, known, rejected, triggers, args.jumlah

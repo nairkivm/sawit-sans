@@ -10,7 +10,7 @@ import pytest
 from playwright.sync_api import expect
 
 from sawit_sans.build import DATA, ROOT, VERSION, build_font, copy_to_demo, save
-from sawit_sans.phrases import load_phrases, load_triggers
+from sawit_sans.phrases import load_data
 from conftest import DECODE
 
 NOTICE = (
@@ -29,7 +29,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def url(tmp_path_factory):
     folder = tmp_path_factory.mktemp("demo")
     shutil.copy(ROOT / "demo" / "index.html", folder)
-    font = build_font(load_phrases(DATA / "phrases.csv"), load_triggers(DATA / "triggers.csv"))
+    font = build_font(*load_data(DATA))
     copy_to_demo(save(*font, tmp_path_factory.mktemp("dist")), folder / "fonts")
     server = ThreadingHTTPServer(
         ("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(folder))

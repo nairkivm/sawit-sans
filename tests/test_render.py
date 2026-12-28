@@ -8,7 +8,7 @@ import pytest
 from sawit_sans.build import DATA, build_font
 from sawit_sans.glyphs import CONNECTORS, FLAG, LOWERCASE
 from sawit_sans.matcher import Matcher
-from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase, load_phrases, load_triggers
+from sawit_sans.phrases import CLEAR, EXCEPT, GENERAL, Phrase, load_data
 from conftest import FONT_SIZE, build_prototype
 
 SPEC = Path(__file__).resolve().parents[1] / "docs" / "SPEC.md"
@@ -117,7 +117,7 @@ def test_hyphenated_phrases(renderer, hyphen_family, text, expected):
 @pytest.fixture(scope="module")
 def release():
     """Frasa dan pemicu yang benar-benar masuk font rilis."""
-    return load_phrases(DATA / "phrases.csv"), load_triggers(DATA / "triggers.csv")
+    return load_data(DATA)
 
 
 @pytest.fixture(scope="module")

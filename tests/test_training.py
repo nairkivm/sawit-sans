@@ -81,8 +81,8 @@ def test_mine_skips_known_and_rejected():
 
 def test_candidates_are_only_proposals(tmp_path):
     path = tmp_path / "phrases.csv"
-    path.write_text("id,frasa,kelas,topik,sumber,induk,status\n"
-                    "7,lambat,umum,layanan,manual,,setuju\n", encoding="utf-8")
+    path.write_text("id,frasa,kelas,topik,sumber,induk,bobot,penilai,status\n"
+                    "7,lambat,umum,layanan,manual,,,manusia,setuju\n", encoding="utf-8")
     append_candidates(path, [(1.0, "kerja serampangan", "jelas", "layanan")])
     assert Counter(p.text for p in load_phrases(path)) == {"lambat": 1}
     assert [p.text for p in load_phrases(path, status="usulan")] == ["kerja serampangan"]
