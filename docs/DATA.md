@@ -273,22 +273,6 @@ Jadi pola di `SPEC.md` jarang dipakai orang di data ini. Kebanyakan sarkasme mem
 
 Pemilik proyek tetap memasukkan versi kecilnya sebagai bagian dari lelucon: 9 pujian dan 30 frasa. Presisi dan recall di kedua data uji tidak berubah, 85,7% dan 21,0% di uji pertama, 85,4% dan 6,8% di uji kedua.
 
-### IndoBERT sebagai guru, belum dijalankan
-
-Idenya [distilasi](https://arxiv.org/abs/2110.08536): model besar melabeli banyak komentar, lalu hasilnya diperas jadi tabel kata kecil untuk font. Sebelum itu, gurunya diuji dulu. Modelnya tidak pernah masuk font, dan data uji tidak dipakai.
-
-1. `python training/guru.py` mengekspor 1.252 label latihan yang disepakati dua juri ke `data/mentah/guru/guru.json`.
-2. Buka `training/indobert_guru.ipynb` di Colab dengan GPU T4, jalankan semua sel, lalu unggah berkas itu. Jangan simpan ke Google Drive, karena isinya tulisan orang. Sel terakhir menghapusnya.
-3. Catat hasilnya di sini. `hasil-guru.json` yang terunduh hanya berisi angka.
-
-Pengukurannya memakai validasi silang lima bagian. Aturan putusannya diusulkan Claude dan ditulis sebelum ada hasil:
-
-| Putusan | Syarat |
-|---|---|
-| Lanjut | recall minimal 30% di presisi 90%, dan presisi dengan ambang silang minimal 85% |
-| Berhenti | recall di presisi 90% di bawah 15%, kira-kira recall font di data ini |
-| Tanggung | selain itu; lihat kurva belajar sebelum menambah label |
-
 ## Data uji
 
 Bagian ini menjelaskan data uji pertama, `data/test/uji.jsonl`, yang sudah beku. Data uji kedua dibuat di Tahap 8 dari dataset publik dan berlabel dari juri. Isinya tetap tulisan manusia, tetapi hanya disimpan di `data/mentah/`. Sidik jari SHA-256-nya di-commit sebagai bukti bahwa isinya tidak berubah.
