@@ -17,6 +17,7 @@ NOTICE = (
     "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, "
     "atau perusahaan sawit mana pun."
 )
+OLD_TAB, NEW_TAB = "Sejak versi 1", "Baru di versi 2"
 SIZES = [(320, 568), (360, 640), (375, 667), (1280, 720)]
 
 
@@ -78,19 +79,57 @@ def test_layout(demo, width, height):
 
 
 @pytest.mark.parametrize("width,height", SIZES)
-@pytest.mark.parametrize("text,marked", [
-    ("Menteri cuma omon-omon.", True),
-    ("DPR isinya badut semua.", True),
-    ("Hukum tajam ke bawah.", True),
-    ("Pandji Pragiwaksono hadir.", True),
-    ("Kurirnya telat banget.", False),
-    ("Pemerintah tidak lambat.", False),
+@pytest.mark.parametrize("tab,text,marked", [
+    (OLD_TAB, "Menteri cuma omon-omon.", True),
+    (OLD_TAB, "DPR isinya badut semua.", True),
+    (OLD_TAB, "Hukum tajam ke bawah.", True),
+    (OLD_TAB, "Pandji Pragiwaksono hadir.", True),
+    (OLD_TAB, "Kurirnya telat banget.", False),
+    (OLD_TAB, "Pemerintah tidak lambat.", False),
+    (NEW_TAB, "Menteri korup, omon-omon.", True),
+    (NEW_TAB, "Hebat, banjir lagi.", True),
+    (NEW_TAB, "Hebat, juara lagi.", False),
+    (NEW_TAB, "Menteri Jepang korup.", False),
 ])
-def test_examples(demo, red_pixels, width, height, text, marked):
+def test_examples(demo, red_pixels, width, height, tab, text, marked):
     demo.set_viewport_size({"width": width, "height": height})
+    demo.get_by_role("tab", name=tab).click()
     demo.get_by_role("button", name=text, exact=True).click()
     assert demo.locator("#paper").input_value() == text
     assert (red_pixels() > 0) == marked
+
+
+@pytest.mark.parametrize("width,height", SIZES)
+def test_new_examples_reach_the_top_level_on_one_line(demo, width, height):
+    demo.set_viewport_size({"width": width, "height": height})
+    demo.get_by_role("button", name="Menteri korup, omon-omon.").click()
+    expect(demo.locator("#skor")).to_have_text("Ekspansi Lahan, skor 4")
+    # Teks yang terpotong kehilangan tanda di baris kedua, jadi contoh harus muat satu baris.
+    for name in demo.locator(".examples button").all_text_contents():
+        fits = demo.evaluate("""(text) => {
+            const paper = document.getElementById('paper'), style = getComputedStyle(paper);
+            const copy = document.createElement('span');
+            copy.textContent = text;
+            Object.assign(copy.style, {position: 'fixed', whiteSpace: 'pre', fontSize: style.fontSize});
+            document.body.append(copy);
+            const width = copy.getBoundingClientRect().width;
+            copy.remove();
+            return width <= paper.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        }""", name)
+        assert fits, name
+
+
+def test_tabs_by_mouse_and_keyboard(demo):
+    old, new = demo.get_by_role("tab", name=OLD_TAB), demo.get_by_role("tab", name=NEW_TAB)
+    expect(new).to_have_attribute("aria-selected", "true")
+    expect(demo.get_by_role("button", name="Kurirnya telat banget.")).to_be_hidden()
+    old.click()
+    expect(old).to_have_attribute("aria-selected", "true")
+    expect(demo.get_by_role("button", name="Kurirnya telat banget.")).to_be_visible()
+    expect(demo.get_by_role("button", name="Hebat, juara lagi.")).to_be_hidden()
+    old.press("ArrowRight")
+    expect(new).to_be_focused()
+    expect(demo.get_by_role("button", name="Hebat, juara lagi.")).to_be_visible()
 
 
 def test_switch(demo, red_pixels):
@@ -108,6 +147,7 @@ def test_opening_animation_ends_with_full_text(renderer, url):
     # Kosong dulu saat animasi mulai, lalu kembali ke kalimat lengkap.
     expect(paper).not_to_have_value("Pemerintah tidak becus mengurus banjir.")
     expect(paper).to_have_value("Pemerintah tidak becus mengurus banjir.")
+    page.get_by_role("tab", name=OLD_TAB).click()
     page.get_by_role("button", name="Kurirnya telat banget.").click()
     paper.focus()
     assert paper.input_value() == "Kurirnya telat banget."

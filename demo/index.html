@@ -115,7 +115,7 @@
   #ukur span { display: block; width: max-content; }
 
   .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
-  .examples { display: contents; }
+  .examples:not([hidden]) { display: contents; }
   /* Contoh tampil tanpa tanda, supaya tandanya baru muncul di kotak ketik. */
   .tools button {
     padding: 7px 14px;
@@ -129,6 +129,17 @@
   }
   .tools button:hover { background: #e6edff; }
   .tools button:active { color: var(--paper); background: var(--ink); }
+  .tabs { display: flex; flex-basis: 100%; gap: 20px; }
+  .tools .tabs button {
+    padding: 7px 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    color: var(--ink-soft);
+    background: none;
+  }
+  .tools .tabs button:hover { color: var(--ink); }
+  .tools .tabs [aria-selected="true"] { border-color: var(--ink); color: var(--ink); }
 
   .switch { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; margin-left: 6px; cursor: pointer; }
   .switch input {
@@ -235,13 +246,23 @@
   <div id="ukur" aria-hidden="true"></div>
 
   <div class="tools">
-    <div class="examples" role="group" aria-label="Contoh kalimat">
+    <div class="tabs" role="tablist" aria-label="Contoh kalimat">
+      <button type="button" role="tab" id="tab-1" aria-controls="contoh-1" aria-selected="false" tabindex="-1">Sejak versi 1</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="contoh-2" aria-selected="true">Baru di versi 2</button>
+    </div>
+    <div class="examples" role="tabpanel" id="contoh-1" aria-labelledby="tab-1" hidden>
       <button type="button">Menteri cuma omon-omon.</button>
       <button type="button">DPR isinya badut semua.</button>
       <button type="button">Hukum tajam ke bawah.</button>
       <button type="button">Pandji Pragiwaksono hadir.</button>
       <button type="button">Kurirnya telat banget.</button>
       <button type="button">Pemerintah tidak lambat.</button>
+    </div>
+    <div class="examples" role="tabpanel" id="contoh-2" aria-labelledby="tab-2">
+      <button type="button">Menteri korup, omon-omon.</button>
+      <button type="button">Hebat, banjir lagi.</button>
+      <button type="button">Hebat, juara lagi.</button>
+      <button type="button">Menteri Jepang korup.</button>
     </div>
     <label class="switch"><input type="checkbox" role="switch" id="marks" checked> Garis merah</label>
   </div>
@@ -271,7 +292,7 @@
       <a href="fonts/SawitSans.ttf" download>Unduh TTF</a>
       <a href="fonts/SawitSans.woff2" download>Unduh WOFF2</a>
     </p>
-    <p id="versi">Versi 1.1.1. Font di halaman ini sudah ditambahi bahan untuk versi 2.0, jadi lebih baru daripada paket zip 1.1.1 di <a href="https://github.com/nairkivm/sawit-sans/releases/latest">halaman rilis GitHub</a>. Paket itu berisi font, lisensi, dan petunjuk pasang.</p>
+    <p id="versi">Versi 2.0.0. Paket zip di <a href="https://github.com/nairkivm/sawit-sans/releases/latest">halaman rilis GitHub</a> berisi font, lisensi, dan petunjuk pasang.</p>
   </div>
 </main>
 
@@ -360,9 +381,31 @@
 
   paper.addEventListener('focus', finish);
   paper.addEventListener('input', showScore);
-  document.querySelector('.examples').addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (button) write(button.textContent);
+  for (const panel of document.querySelectorAll('.examples')) {
+    panel.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (button) write(button.textContent);
+    });
+  }
+
+  // Kedua tab memakai font yang sama. Yang berganti hanya daftar contohnya.
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function openTab(chosen) {
+    for (const tab of tabs) {
+      const open = tab === chosen;
+      tab.setAttribute('aria-selected', open);
+      tab.tabIndex = open ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !open;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => openTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      openTab(next);
+      next.focus();
+    });
   });
   const marks = document.getElementById('marks');
   const applyMarks = () => document.body.classList.toggle('unmarked', !marks.checked);

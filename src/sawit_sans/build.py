@@ -24,7 +24,7 @@ SOURCE = ROOT / "third_party" / "inter" / "Inter-Regular.ttf"
 
 FAMILY = "Sawit Sans"
 FILE_NAME = "SawitSans"
-VERSION = "1.1.1"
+VERSION = "2.0.0"
 PARODY_NOTICE = (
     "Parodi. Tidak berafiliasi dengan pemerintah, lembaga negara, "
     "atau perusahaan sawit mana pun."

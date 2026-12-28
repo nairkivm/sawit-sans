@@ -111,7 +111,7 @@ Dicek 28 Desember 2026, bukan nasihat hukum. Mahkamah Konstitusi [membatalkan pa
 
 ## Halaman demo
 
-- Kotak ketik besar dengan contoh kalimat yang bisa diklik.
+- Kotak ketik besar dengan contoh kalimat yang bisa diklik. Contohnya dibagi dua tab, "Sejak versi 1" dan "Baru di versi 2". Kedua tab memakai font yang sama. Contoh tidak memakai nama pejabat asli, dan harus muat satu baris di layar 320 px.
 - Sakelar tanda aktif/nonaktif lewat `font-feature-settings`.
 - Tautan unduh font, nomor versi, tautan ke rilis GitHub terbaru, dan penjelasan singkat cara kerjanya.
 - Tombol dukungan ke Trakteer di pojok kanan bawah. Setelah tautan unduh diklik, muncul ucapan makasih yang bisa ditutup.
@@ -123,6 +123,9 @@ Dicek 28 Desember 2026, bukan nasihat hukum. Mahkamah Konstitusi [membatalkan pa
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-29 | Contoh di demo dibagi tab "Sejak versi 1" dan "Baru di versi 2", tanpa nama pejabat asli | Permintaan pemilik proyek: kedua tab memakai font terbaru, supaya terlihat kemampuannya bertambah |
+| 2026-12-29 | Versi naik ke 2.0.0 | Aturan nama, kata pemutus, sindiran, ukuran pohon, dan skor membuat hasilnya berbeda dari 1.1.1 |
+| 2026-12-29 | Daftar nama dan ejekan di `data/names.csv` disetujui untuk rilis 2.0 | Pemilik proyek menyatakan setuju, sesuai syarat di Catatan hukum; isi daftarnya tidak berubah |
 | 2026-12-29 | Bobot 418 frasa terakhir diisi dari ChatGPT dan DeepSeek | Gemini menolak menjawab. Kedua juri lolos batas 60% yang ditetapkan sebelumnya (76% dan 62%); rinciannya di `docs/DATA.md` |
 | 2026-12-29 | Bibit 1, Kebun 2 sampai 3, Ekspansi Lahan mulai 4 | Usulan Claude. Satu frasa paling jauh sampai Kebun, jadi Ekspansi Lahan butuh minimal dua frasa |
 | 2026-12-29 | Bobot kosong dianggap 2 | Waktu itu 418 frasa belum dinilai siapa pun; 2 sama dengan ukuran pohon di versi 1, dan datanya tetap ditulis kosong |

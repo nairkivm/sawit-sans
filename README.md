@@ -10,7 +10,7 @@ Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan
 
 ## Status
 
-Rilis terakhir adalah versi 1.1.1. Isi `main` dan halaman demo sudah lebih baru, karena memuat bahan untuk versi 2.0: 1.071 frasa (termasuk nama tokoh), 142 pemicu, 61 kata pemutus, dan 9 kata pujian. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
+Rilis terakhir adalah versi 2.0.0. Isinya 1.071 frasa (termasuk nama tokoh), 142 pemicu, 61 kata pemutus, dan 9 kata pujian. Cara build ada di `AGENTS.md`, tahap pengerjaannya di `docs/PLAN.md`.
 
 ## Cara kerja
 
@@ -95,11 +95,11 @@ Aturan lengkapnya ada di [`docs/SPEC.md`](docs/SPEC.md), dan rincian teknisnya d
 | Browser | Hasil |
 |---|---|
 | Chrome 159, Windows | Lolos tes otomatis |
-| Firefox 156, Windows | 12 kasus uji wajib benar, dicek lewat screenshot, 27 Desember 2026 |
+| Firefox 162, Windows | 13 kasus uji wajib, sindiran, nama, dan skor benar, dicek lewat screenshot, 29 Desember 2026 |
 | Safari | Belum diuji |
 | Chrome Android | Belum diuji |
 
-Versi 1 dirilis tanpa uji di Safari dan Chrome Android.
+Versi 1 dan 2 dirilis tanpa uji di Safari dan Chrome Android.
 
 ## CapCut
 
@@ -110,7 +110,7 @@ Sebagai gantinya, ketik teksnya di [halaman demo](https://nairkivm.github.io/saw
 
 ## Seberapa tepat
 
-Diukur 29 Desember 2026 dengan font yang sekarang ada di `main`, bukan rilis 1.1.1:
+Diukur 29 Desember 2026 dengan font versi 2.0.0:
 
 | Data uji | Presisi | Recall |
 |---|---|---|
