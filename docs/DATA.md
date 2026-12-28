@@ -273,6 +273,32 @@ Jadi pola di `SPEC.md` jarang dipakai orang di data ini. Kebanyakan sarkasme mem
 
 Pemilik proyek tetap memasukkan versi kecilnya sebagai bagian dari lelucon: 9 pujian dan 30 frasa. Presisi dan recall di kedua data uji tidak berubah, 85,7% dan 21,0% di uji pertama, 85,4% dan 6,8% di uji kedua.
 
+### IndoBERT sebagai guru, dicoba dan tidak dilanjutkan
+
+Idenya [distilasi](https://arxiv.org/abs/2110.08536): model besar melabeli banyak komentar, lalu hasilnya diperas jadi tabel kata kecil untuk font. Sebelum itu, gurunya diuji dulu. Modelnya tidak pernah masuk font, dan data uji tidak dipakai.
+
+1. `python training/guru.py` mengekspor 1.252 label latihan yang disepakati dua juri ke `data/mentah/guru/guru.json`.
+2. Buka `training/indobert_guru.ipynb` di Colab dengan GPU T4, jalankan semua sel, lalu unggah berkas itu. Jangan simpan ke Google Drive, karena isinya tulisan orang. Sel terakhir menghapusnya.
+3. Catat hasilnya. `hasil-guru.json` yang terunduh hanya berisi angka.
+
+Pengukurannya memakai validasi silang lima bagian. Aturan putusannya diusulkan Claude dan ditulis sebelum ada hasil:
+
+| Putusan | Syarat |
+|---|---|
+| Lanjut | recall minimal 30% di presisi 90%, dan presisi dengan ambang silang minimal 85% |
+| Berhenti | recall di presisi 90% di bawah 15%, kira-kira recall font di data ini |
+| Tanggung | selain itu; lihat kurva belajar sebelum menambah label |
+
+Hasilnya, 29 Desember 2026: berhenti. Font di komentar yang sama mendapat presisi 75,5% dan recall 14,1%.
+
+| Model | AUC | Recall di presisi 70% | 80% | 90% |
+|---|---|---|---|---|
+| Hitung kata | 0,72 | 2,7% | 0% | 0% |
+| IndoBERT, separuh label | 0,76 | 24,0% | 15,7% | 4,1% |
+| IndoBERT, semua label | 0,81 | 32,4% | 11,2% | 7,3% |
+
+Selang 95% untuk recall 7,3% itu 0% sampai 14,9%. Kalau ambangnya dipilih dari komentar lain, presisinya 82,1% dengan recall 7,4%, dari 40 komentar yang ditandai. AUC masih naik saat label ditambah, jadi label yang jauh lebih banyak mungkin menolong, tetapi itu belum diuji.
+
 ## Data uji
 
 Bagian ini menjelaskan data uji pertama, `data/test/uji.jsonl`, yang sudah beku. Data uji kedua dibuat di Tahap 8 dari dataset publik dan berlabel dari juri. Isinya tetap tulisan manusia, tetapi hanya disimpan di `data/mentah/`. Sidik jari SHA-256-nya di-commit sebagai bukti bahwa isinya tidak berubah.
