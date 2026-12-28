@@ -10,7 +10,7 @@ Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan
 
 ## Status
 
-Versi 1.1.0. Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat ini ada 620 frasa dan 99 pemicu. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
+Versi 1.1.1. Font dibuat dari `data/phrases.csv` dan `data/triggers.csv`. Saat ini ada 620 frasa dan 99 pemicu. Cara build ada di `AGENTS.md`, rencana berikutnya di `docs/PLAN.md`.
 
 ## Cara pakai
 
