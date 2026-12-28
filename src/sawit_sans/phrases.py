@@ -35,6 +35,9 @@ REVIEWERS = (HUMAN, JURY)
 TOPICS = ("ekonomi", "infrastruktur", "layanan", "hukum", "bencana", "komunikasi", "lainnya")
 SOURCES = ("manual", "gemini", "model", "medsos", "dataset")
 WEIGHTS = ("1", "2", "3")
+# Dipakai selama kolom `bobot` masih kosong. Pohonnya sebesar pohon di versi 1.
+DEFAULT_WEIGHT = 2
+NAME_WEIGHT = 1
 
 PHRASE_COLUMNS = [
     "id", "frasa", "kelas", "topik", "sumber", "induk", "bobot", "penilai", "status",
@@ -61,10 +64,13 @@ _JUDGE = re.compile(r"([a-z0-9-]+)/[a-z0-9._-]+")
 class Phrase:
     text: str
     kind: str
+    weight: int = DEFAULT_WEIGHT
 
     def __post_init__(self):
         if self.kind not in CLASSES:
             raise ValueError(f"kelas tidak dikenal: {self.kind!r}")
+        if str(self.weight) not in WEIGHTS:
+            raise ValueError(f"bobot harus 1 sampai 3: {self.weight!r}")
         if not _PHRASE.fullmatch(self.text):
             raise ValueError(
                 f"frasa hanya boleh huruf kecil a-z dengan spasi tunggal: {self.text!r}"
@@ -305,8 +311,9 @@ def load_data(folder, status=APPROVED):
     )))
     names, triggers = _with_status(names, status), _with_status(triggers, status)
     return (
-        [Phrase(r["frasa"], r["kelas"]) for r in _with_status(phrases, status)]
-        + [Phrase(r["nama"], CLEAR) for r in names if r["jenis"] in (ACTIVIST, NICKNAME)],
+        [Phrase(r["frasa"], r["kelas"], int(r["bobot"] or DEFAULT_WEIGHT))
+         for r in _with_status(phrases, status)]
+        + [Phrase(r["nama"], CLEAR, NAME_WEIGHT) for r in names if r["jenis"] in (ACTIVIST, NICKNAME)],
         [r["kata"] for r in triggers if r["jenis"] == GOVERNMENT]
         + [NameTrigger(r["nama"]) for r in names if r["jenis"] in (OFFICIAL, NICKNAME)],
         [NameTrigger(r["kata"]) for r in triggers if r["jenis"] == BLOCKER],

@@ -122,9 +122,9 @@ Selesai kalau presisi tetap minimal 90%. Recall sarkasme dilaporkan tanpa target
 
 ## Tahap 11: Skor
 
-- [ ] Ukuran pohon mengikuti bobot frasa
-- [ ] Fitur `ss01` yang menyimpan bobot di lebar huruf
-- [ ] Demo menampilkan total per kalimat: Bibit, Kebun, atau Ekspansi Lahan
+- [x] Ukuran pohon mengikuti bobot frasa (418 frasa belum punya bobot dan dianggap 2)
+- [x] Fitur `ss01` yang menyimpan bobot di lebar huruf
+- [x] Demo menampilkan total per kalimat: Bibit, Kebun, atau Ekspansi Lahan
 
 Selesai kalau lebar teks normal tetap sama dan layout 1.000 kata di bawah 20 ms.
 

@@ -33,13 +33,13 @@ dist/             hasil build
 Setiap huruf latin, angka, spasi, koma, dan tanda hubung punya dua kembaran:
 
 - `a.gov`: tampak sama dengan `a`, menyimpan status "kalimat ini membahas pemerintah".
-- `a.flag`: huruf dengan garis merah.
+- `a.flag`: huruf dengan garis merah. Ada tiga, menurut bobot frasanya: `.flag1` (pohon kecil), `.flag` (sedang), dan `.flag3` (besar).
 
 Huruf juga punya kembaran ketiga, `a.end`, yang tampak sama dengan `a` dan berarti "huruf terakhir di kata ini". Spasi, koma, angka, dan tanda hubung punya `.puji` dan `.duo`, yang mengingat bahwa kalimatnya memuat pujian, tanpa dan dengan konteks pemerintah.
 
 Semuanya komposit dari glyph asli supaya ukurannya kecil, dengan advance width yang sama.
 
-Warna memakai COLR v0 dan CPAL: lapisan bawah berisi garis sawit merah, lapisan huruf di atasnya memakai indeks `0xFFFF` supaya mengikuti warna teks. Garis sawit terdiri dari garis tanah selebar huruf dan satu sampai tiga pohon berjarak hampir sama. Garis tanahnya menyambung antarhuruf. Semua pohon memakai satu glyph `sawit` sebagai komponen supaya font tetap kecil. Pucuknya di bawah garis dasar, dan `usWinDescent` dilebarkan supaya pohon tidak terpotong di aplikasi Windows. Aplikasi tanpa COLR hanya menampilkan glyph dasar, jadi buat cadangan garis monokrom di outline glyph `.flag`.
+Warna memakai COLR v0 dan CPAL: lapisan bawah berisi garis sawit merah, lapisan huruf di atasnya memakai indeks `0xFFFF` supaya mengikuti warna teks. Garis sawit terdiri dari garis tanah selebar huruf dan satu sampai tiga pohon berjarak hampir sama. Garis tanahnya menyambung antarhuruf. Pohonnya memakai satu glyph komponen per ukuran (`sawit1` sampai `sawit3`) supaya font tetap kecil. Pucuknya di bawah garis dasar, dan `usWinDescent` dilebarkan supaya pohon tidak terpotong di aplikasi Windows. Aplikasi tanpa COLR hanya menampilkan glyph dasar, jadi buat cadangan garis monokrom di outline glyph `.flag`.
 
 ## Lookup GSUB
 
@@ -56,7 +56,7 @@ Semua ada di fitur `calt`, dengan urutan berikut.
 | 7 | `PROP` | Meneruskan `.gov` ke kanan sampai batas kalimat. `.puji` menjadi `.duo` |
 | 8 | `UNSTOP` | Mengembalikan `.flag` sementara ke glyph biasa |
 | 9 | `WORDEND` | Mengubah huruf terakhir setiap kata menjadi `.end` |
-| 10 | `PHR` | Mengubah frasa yang cocok menjadi `.flag` |
+| 10 | `PHR` | Mengubah frasa yang cocok menjadi `.flag1`, `.flag`, atau `.flag3` |
 | 11 | `CLEAN` | Mengembalikan semua glyph bantu ke glyph biasa |
 
 `BLOCK` meminjam `.flag` supaya tidak butuh glyph baru. `TRIG` dan `PROP` tidak mengenali glyph itu, jadi pemicu di bagian yang terputus tidak berlaku. Frasa `jelas` tetap ditandai karena `UNSTOP` berjalan sebelum `PHR`.
@@ -70,7 +70,7 @@ Potongan aturan tanpa kata pemutus dan pujian (`@L_x` berisi huruf kecil, besar,
 ```fea
 lookup TOGOV { sub @B by @G; } TOGOV;
 lookup TOEND { sub @LETTER by @END; } TOEND;
-lookup FLAG  { sub @BG by @F; sub @END by @EF; } FLAG;
+lookup FLAG2 { sub @BG by @F; sub @END by @EF; } FLAG2;  # begitu juga FLAG1 dan FLAG3
 
 lookup TRIG {
   ignore sub @LETTER @LETTER';
@@ -90,8 +90,8 @@ lookup PHR {
   subtable;
   # satu aturan per frasa, dari yang terpanjang. Huruf terakhir tiap kata memakai @E_x:
   #   ignore sub <frasa>;             # kelas kecuali
-  #   sub <frasa lookup FLAG>;        # kelas jelas
-  #   sub @G <frasa lookup FLAG>;     # kelas umum
+  #   sub <frasa lookup FLAG2>;       # kelas jelas, bobot 2
+  #   sub @G <frasa lookup FLAG2>;    # kelas umum, bobot 2
 } PHR;
 
 lookup CLEAN { sub @G by @B; sub @END by @PLAIN; } CLEAN;
@@ -124,16 +124,21 @@ Dengan data yang lebih besar (dicoba mulai 900 frasa), build mencetak "Contextua
 
 Jangan mengandalkan `aalt`, `liga`, atau JavaScript untuk penandaan.
 
-## Rencana versi 2.0
-
-Belum dikerjakan. Perilakunya ada di `SPEC.md`.
-
-- **Sarkasme (Tahap 10).** Kata pujian menyalakan konteks sendiri seperti `.gov`. Pujian dan pemicu bisa muncul di kalimat yang sama, jadi butuh kembaran untuk pujian dan untuk gabungan keduanya.
-- **Skor (Tahap 11).** Frasa berbobot berbeda memakai glyph `.flag` yang berbeda. Fitur `ss01` di GPOS melebarkan satu huruf per frasa sebesar bobotnya.
-
 ## GPOS
 
-Kerning Inter harus berlaku pada `.flag`. Tambahkan `.flag` ke kelas kerning yang sama dengan glyph dasarnya. `kerning.py` mengerjakannya untuk PairPos format 1 dan 2. Tes Chrome membandingkan jarak semua pasangan huruf, angka, spasi, koma, dan tanda hubung, bertanda maupun tidak.
+Kerning Inter harus berlaku pada semua glyph bertanda. Tambahkan glyph itu ke kelas kerning yang sama dengan glyph dasarnya. `kerning.py` mengerjakannya untuk PairPos format 1 dan 2. Tes Chrome membandingkan jarak semua pasangan huruf, angka, spasi, koma, dan tanda hubung, bertanda maupun tidak.
+
+### Skor `ss01`
+
+Fitur `ss01` melebarkan huruf terakhir setiap frasa sebesar bobotnya dikali 1 em. Huruf terakhir dikenali karena tidak diikuti glyph bertanda dengan bobot sama; dua frasa selalu dipisah glyph biasa. Jadi:
+
+```
+skor = (lebar dengan ss01 - lebar tanpa ss01) / ukuran huruf
+```
+
+Demo mengukurnya di salinan teks tersembunyi, satu baris per kalimat. Skripnya membagi kalimat, tetapi tidak tahu frasa mana yang ditandai. `Matcher.score` menghitung angka yang sama, dan `tests/test_matcher.py` membandingkan keduanya.
+
+fontTools selalu menulis tabel GPOS baru, jadi `build.py` membuat `ss01` terpisah lalu menyambungnya ke belakang kerning Inter.
 
 ## Hasil prototipe
 

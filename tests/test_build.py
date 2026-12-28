@@ -3,7 +3,7 @@ from fontTools.ttLib import TTFont
 
 from sawit_sans.build import VERSION, save
 from sawit_sans.glyphs import (
-    END, FLAG, GOV, PALM, PRAISED, PRAISED_GOV, body_glyphs, connector_glyphs, letter_glyphs,
+    END, FLAG, FLAGS, GOV, PALMS, PRAISED, PRAISED_GOV, body_glyphs, connector_glyphs, letter_glyphs,
 )
 from conftest import build_prototype
 
@@ -34,7 +34,8 @@ def test_twins_keep_advance_width(built):
     metrics = font["hmtx"].metrics
     cmap = font.getBestCmap()
     for name in body_glyphs(cmap):
-        assert metrics[name + GOV][0] == metrics[name + FLAG][0] == metrics[name][0]
+        assert metrics[name + GOV][0] == metrics[name][0]
+        assert {metrics[name + suffix][0] for suffix in FLAGS.values()} == {metrics[name][0]}
     for pair in letter_glyphs(cmap).values():
         for name in pair:
             assert metrics[name + END][0] == metrics[name][0]
@@ -62,13 +63,26 @@ def test_no_wasm(built):
 def test_palms_stay_below_the_baseline(built):
     """Pohon tidak menyentuh huruf di atas garis dasar dan tidak terpotong di bawah."""
     font, _ = built
-    palm = font["glyf"][PALM]
-    assert palm.yMax < 0
-    assert -font["OS/2"].usWinDescent <= palm.yMin
+    palms = [font["glyf"][name] for name in PALMS.values()]
+    for palm in palms:
+        assert palm.yMax < 0
+        assert -font["OS/2"].usWinDescent <= palm.yMin
+    # Makin besar bobotnya, makin tinggi pohonnya.
+    assert palms[0].yMax < palms[1].yMax < palms[2].yMax
 
 
 def test_letters_are_drawn_over_the_palms(built):
     font, _ = built
-    layers = font["COLR"].ColorLayers["g" + FLAG]
-    assert [layer.colorID for layer in layers] == [0, 0xFFFF]
-    assert layers[1].name == "g"
+    for suffix in FLAGS.values():
+        layers = font["COLR"].ColorLayers["g" + suffix]
+        assert [layer.colorID for layer in layers] == [0, 0xFFFF]
+        assert layers[1].name == "g"
+
+
+def test_score_keeps_kerning_in_every_script(built):
+    """`ss01` ditambahkan ke GPOS tanpa membuang kerning Inter."""
+    table = built[0]["GPOS"].table
+    for record in table.ScriptList.ScriptRecord:
+        tags = [table.FeatureList.FeatureRecord[i].FeatureTag
+                for i in record.Script.DefaultLangSys.FeatureIndex]
+        assert tags.count("ss01") == 1 and "kern" in tags

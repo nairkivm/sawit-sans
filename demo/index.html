@@ -97,6 +97,23 @@
   textarea:focus { outline: none; background-color: #fff; box-shadow: inset 4px 0 var(--ink); }
   textarea::placeholder { color: var(--ink-soft); opacity: .6; }
 
+  /* Tingginya tetap, supaya tombol di bawahnya tidak bergeser saat mengetik. */
+  #skor { display: flex; flex-wrap: wrap; gap: 4px 18px; min-height: 1.6em; margin: 14px 0 0; }
+  .unmarked #skor { visibility: hidden; }
+  /* Salinan teks untuk mengukur skor. Tidak terlihat dan tidak dibaca pembaca layar. */
+  #ukur {
+    position: fixed;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    white-space: pre;
+    font-size: 100px;
+    font-feature-settings: "calt" 1;
+  }
+  #ukur.skor { font-feature-settings: "calt" 1, "ss01" 1; }
+  #ukur span { display: block; width: max-content; }
+
   .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
   .examples { display: contents; }
   /* Contoh tampil tanpa tanda, supaya tandanya baru muncul di kotak ketik. */
@@ -214,6 +231,8 @@
 <main>
   <textarea id="paper" aria-label="Kotak ketik" placeholder="Tulis keluhanmu di sini"
     spellcheck="false" autocomplete="off" autocorrect="off">Pemerintah tidak becus mengurus banjir.</textarea>
+  <p id="skor" aria-live="polite"></p>
+  <div id="ukur" aria-hidden="true"></div>
 
   <div class="tools">
     <div class="examples" role="group" aria-label="Contoh kalimat">
@@ -232,6 +251,10 @@
     <p>Semuanya terjadi di dalam file font. Isinya seribuan frasa yang disimpan sebagai aturan OpenType, fitur yang biasanya dipakai untuk merapikan sambungan huruf.</p>
     <p>Tulis kata seperti pemerintah, menteri, atau DPR, dan font mengingatnya sampai kalimat selesai. Kalau sesudah kata pemerintah muncul tidak becus, garisnya keluar. Kurir yang tidak becus aman. Kalau ada nama negara lain di depannya, garisnya juga tidak keluar.</p>
     <p>Hurufmu tidak diganti atau disensor. Tulisanmu juga tidak disimpan dan tidak dikirim ke mana pun.</p>
+
+    <h2>Skornya dari mana?</h2>
+    <p>Tiap frasa punya bobot 1 sampai 3. Makin tajam kritiknya, makin besar pohonnya. Jumlah bobot di satu kalimat menentukan luas lahannya: 1 berarti Bibit, 2 sampai 3 Kebun, dan mulai 4 Ekspansi Lahan.</p>
+    <p>Bobotnya juga tersimpan di dalam font. Halaman ini cuma mengukur lebar teks.</p>
 
     <h2>Kenapa ada nama orang?</h2>
     <p>Beberapa tokoh yang dikenal sering mengkritik pemerintah ikut digarisbawahi. Yang disindir pemeriksa ejaannya, bukan orangnya.</p>
@@ -268,30 +291,75 @@
 </div>
 
 <script>
-  // Skrip ini hanya mengisi kotak, menyalakan sakelar, dan memunculkan ucapan makasih. Penandaan sepenuhnya kerja font.
+  // Skrip ini hanya mengisi kotak, menyalakan sakelar, mengukur skor, dan memunculkan ucapan makasih. Penandaan sepenuhnya kerja font.
   const paper = document.getElementById('paper');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let timer, pending = null;
 
+  // Fitur `ss01` melebarkan teks 1 em per bobot. Skor adalah selisih lebarnya, jadi
+  // skrip ini tidak tahu frasa mana yang ditandai.
+  const score = document.getElementById('skor');
+  const ruler = document.getElementById('ukur');
+  const LEVELS = [[4, 'Ekspansi Lahan'], [2, 'Kebun'], [1, 'Bibit']];
+  const MAX_SHOWN = 4;
+
+  function measure(sentences) {
+    ruler.replaceChildren(...sentences.map((text) => {
+      const copy = document.createElement('span');
+      copy.textContent = text;
+      return copy;
+    }));
+    const em = parseFloat(getComputedStyle(ruler).fontSize);
+    const widths = () => [...ruler.children].map((copy) => copy.getBoundingClientRect().width);
+    ruler.className = '';
+    const normal = widths();
+    ruler.className = 'skor';
+    return widths().map((width, i) => Math.round((width - normal[i]) / em));
+  }
+
+  function showScore() {
+    const sentences = paper.value.match(/\S.*?(?:[.!?]+(?=\s|$)|$)/gm) || [];
+    const found = measure(sentences)
+      .map((total, i) => ({ total, number: i + 1 }))
+      .filter(({ total }) => total > 0);
+    const lines = found.slice(0, MAX_SHOWN).map(({ total, number }) => {
+      const level = LEVELS.find(([least]) => total >= least)[1];
+      return (sentences.length > 1 ? `Kalimat ${number}: ` : '') + `${level}, skor ${total}`;
+    });
+    if (found.length > MAX_SHOWN) lines.push(`dan ${found.length - MAX_SHOWN} kalimat lain`);
+    if (!lines.length) lines.push('Lahan kosong, skor 0');
+    score.replaceChildren(...lines.map((line) => {
+      const item = document.createElement('span');
+      item.textContent = line;
+      return item;
+    }));
+  }
+
+  function setText(text) {
+    paper.value = text;
+    showScore();
+  }
+
   function finish() {
     clearInterval(timer);
-    if (pending !== null) paper.value = pending;
+    if (pending !== null) setText(pending);
     pending = null;
   }
 
   function write(text) {
     finish();
-    if (calm.matches) { paper.value = text; return; }
+    if (calm.matches) { setText(text); return; }
     pending = text;
-    paper.value = '';
+    setText('');
     let count = 0;
     timer = setInterval(() => {
-      paper.value = text.slice(0, ++count);
+      setText(text.slice(0, ++count));
       if (count >= text.length) finish();
     }, 32);
   }
 
   paper.addEventListener('focus', finish);
+  paper.addEventListener('input', showScore);
   document.querySelector('.examples').addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (button) write(button.textContent);
@@ -309,6 +377,7 @@
 
   const opening = paper.defaultValue;
   document.fonts.load('1em "Sawit Sans"').then(() => {
+    showScore();
     if (document.activeElement !== paper && paper.value === opening) write(opening);
   });
 </script>

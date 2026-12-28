@@ -181,9 +181,17 @@ def test_officials_trigger_and_nicknames_do_both(folder):
         "4,si contoh,ejekan,,manual,3,manusia,setuju")
     phrases, triggers, *_ = load_data(path)
     assert [p for p in phrases if "contoh" in p.text] == [
-        Phrase("siti contoh", CLEAR), Phrase("si contoh", CLEAR)]
+        Phrase("siti contoh", CLEAR, 1), Phrase("si contoh", CLEAR, 1)]
     assert triggers == ["dpr", "joko contoh", "si contoh"]
     assert [isinstance(t, NameTrigger) for t in triggers] == [False, True, True]
+
+
+def test_weights(folder):
+    path, add = folder
+    add("phrases.csv", "2,lambat,umum,layanan,model,,3,manusia,setuju")
+    # Bobot kosong dianggap 2, dan nama selalu 1.
+    assert {p.text: p.weight for p in load_data(path)[0]} == {
+        "tidak becus": 2, "lambat": 3, "siti contoh": 1}
 
 
 def test_jury_needs_two_vendors(folder):

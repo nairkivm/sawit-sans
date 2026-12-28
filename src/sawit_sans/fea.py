@@ -1,6 +1,6 @@
 """Menulis aturan `calt` dari daftar frasa dan pemicu. Lihat docs/ARCHITECTURE.md."""
 
-from .glyphs import END, FLAG, GOV, PRAISED, PRAISED_GOV
+from .glyphs import END, FLAG, FLAGS, GOV, PRAISED, PRAISED_GOV
 from .phrases import EXCEPT, GENERAL, SARCASM, NameTrigger, check_trigger, ordered_phrases
 
 # Satu subtabel memakai offset 16 bit, jadi isinya harus di bawah 64 KB.
@@ -37,13 +37,13 @@ def phrase_rules(phrases):
     for phrase in ordered_phrases(phrases):
         classes = _phrase_classes(phrase.text)
         if phrase.kind == SARCASM:
-            sarcastic.append(f"sub @P {_marked(classes, 'FLAG')};")
+            sarcastic.append(f"sub @P {_marked(classes, f'FLAG{phrase.weight}')};")
             continue
         if phrase.kind == EXCEPT:
             rules.append(f"ignore sub {_marked(classes)};")
         else:
             context = "@G " if phrase.kind == GENERAL else ""
-            rules.append(f"sub {context}{_marked(classes, 'FLAG')};")
+            rules.append(f"sub {context}{_marked(classes, f'FLAG{phrase.weight}')};")
         # Per glyph: 2 byte kelas dan 4 byte perintah FLAG. Sisanya kepala aturan.
         sizes.append(6 * len(classes) + 10)
     # @P dan @G sama-sama memuat `.duo`. Kalau keduanya di satu subtabel, fontTools
@@ -122,6 +122,23 @@ def _praise_lookups(praises):
     ]
 
 
+def score_fea(body, upm):
+    """Aturan GPOS `ss01`: huruf terakhir setiap frasa melebar 1 em per bobot.
+
+    Selisih lebar teks dibagi ukuran huruf langsung menjadi skornya. Dua frasa selalu
+    dipisah glyph tanpa tanda, jadi glyph bertanda terakhir adalah akhir frasanya.
+    """
+    lines = ["languagesystem DFLT dflt;", "languagesystem latn dflt;"]
+    for weight, suffix in FLAGS.items():
+        lines.append(f"@W{weight} = {_cls(n + suffix for n in body)};")
+    for weight in FLAGS:
+        lines.append(f"lookup ADD{weight} {{ pos @W{weight} <0 0 {weight * upm} 0>; }} ADD{weight};")
+    lines += ["feature ss01 {", *(
+        f"  ignore pos @W{w}' @W{w}; pos @W{w}' lookup ADD{w};" for w in FLAGS
+    ), "} ss01;"]
+    return "\n".join(lines) + "\n"
+
+
 def build_fea(phrases, triggers, letters, body, blockers=(), praises=()):
     """`letters` memetakan a-z ke glyph kecil dan besar, `body` semua glyph berkembaran."""
     all_letters = [n for pair in letters.values() for n in pair]
@@ -152,11 +169,11 @@ def build_fea(phrases, triggers, letters, body, blockers=(), praises=()):
         "@BG = [@B @G];",
         f"@BODY = {_cls(body)};",
         f"@S = {_cls(n + FLAG for n in body)};",
-        f"@F = {_cls([n + FLAG for n in originals] * 2)};",
-        f"@EF = {_cls(n + FLAG for n in all_letters)};",
         "lookup TOGOV { sub @B by @G; } TOGOV;",
         f"lookup TOEND {{ sub @LETTER by {_cls([n + END for n in all_letters] * 2)}; }} TOEND;",
-        "lookup FLAG { sub @BG by @F; sub @END by @EF; } FLAG;",
+        *(f"lookup FLAG{weight} {{ sub @BG by {_cls([n + suffix for n in originals] * 2)}; "
+          f"sub @END by {_cls(n + suffix for n in all_letters)}; }} FLAG{weight};"
+          for weight, suffix in FLAGS.items()),
         *(_blocker_lookups(blockers) if blockers else ()),
         *(_praise_lookups(praises) if praises else ()),
         "lookup TRIG {",

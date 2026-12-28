@@ -49,6 +49,10 @@ class Matcher:
             i = end
         return matches
 
+    def score(self, text):
+        """Jumlah bobot frasa yang ditandai, sama dengan selisih lebar `ss01` dalam em."""
+        return sum(m.phrase.weight for m in self.find(text))
+
     def has_context(self, text):
         """Apakah ada pemicu yang berlaku di teks ini."""
         return any(self._context(text.translate(_LOWER)))

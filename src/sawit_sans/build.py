@@ -12,7 +12,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.otlLib.builder import ChainContextSubstBuilder
 from fontTools.ttLib import TTFont
 
-from .fea import build_fea
+from .fea import build_fea, score_fea
 from .glyphs import add_twins, body_glyphs, letter_glyphs, subset_inter
 from .kerning import extend_kerning
 from .phrases import GENERAL, load_data
@@ -64,6 +64,32 @@ def _fewest_subtables(self, subtables):
     return len(subtables), _compiled_size(self, subtables)
 
 
+def _add_score(font, body):
+    """Menambah `ss01` ke GPOS tanpa membuang kerning yang sudah ada di sana."""
+    kerning = font["GPOS"]
+    addOpenTypeFeaturesFromString(font, score_fea(body, font["head"].unitsPerEm), tables=["GPOS"])
+    old, new = kerning.table, font["GPOS"].table
+    font["GPOS"] = kerning
+    offset = len(old.LookupList.Lookup)
+    for lookup in new.LookupList.Lookup:
+        for subtable in lookup.SubTable:
+            for record in getattr(subtable, "PosLookupRecord", ()):
+                record.LookupListIndex += offset
+        old.LookupList.Lookup.append(lookup)
+    old.LookupList.LookupCount = len(old.LookupList.Lookup)
+    feature = next(r for r in new.FeatureList.FeatureRecord if r.FeatureTag == "ss01")
+    feature.Feature.LookupListIndex = [i + offset for i in feature.Feature.LookupListIndex]
+    index = len(old.FeatureList.FeatureRecord)
+    old.FeatureList.FeatureRecord.append(feature)
+    old.FeatureList.FeatureCount = index + 1
+    for record in old.ScriptList.ScriptRecord:
+        script = record.Script
+        for system in (script.DefaultLangSys, *(r.LangSys for r in script.LangSysRecord)):
+            if system is not None:
+                system.FeatureIndex.append(index)
+                system.FeatureCount = len(system.FeatureIndex)
+
+
 def build_font(phrases, triggers, blockers=(), praises=(), source=SOURCE):
     # Tanpa cap waktu baru supaya hasil build selalu sama.
     font = TTFont(source, recalcTimestamp=False)
@@ -81,6 +107,7 @@ def build_font(phrases, triggers, blockers=(), praises=(), source=SOURCE):
     fea = build_fea(phrases, triggers, letters, body, blockers, praises)
     with patch.object(ChainContextSubstBuilder, "getCompiledSize_", _fewest_subtables):
         addOpenTypeFeaturesFromString(font, fea, tables=["GSUB"])
+    _add_score(font, body)
     _rename(font)
     font["post"].formatType = 3.0
     return font, fea

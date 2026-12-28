@@ -12,7 +12,7 @@
 | `topik` | ekonomi, infrastruktur, layanan, hukum, bencana, komunikasi, lainnya |
 | `sumber` | `manual`, `gemini`, `model`, `medsos` (ide frasa dari postingan publik, tanpa menyimpan teks atau nama akun), `dataset` (dari dataset publik) |
 | `induk` | `id` frasa inti kalau ini varian |
-| `bobot` | ketajaman kritik, 1 sampai 3. Kosong selama belum dinilai, dan selalu kosong untuk `kecuali` |
+| `bobot` | ketajaman kritik, 1 sampai 3. Kosong selama belum dinilai, dan font menganggapnya 2. Selalu kosong untuk `kecuali` |
 | `penilai` | `manusia` atau `juri`. Kosong selama masih `usulan` |
 | `status` | `usulan`, `setuju`, `tolak` |
 
@@ -161,6 +161,7 @@ Dikerjakan di Tahap 9. Claude mengusulkan, dua AI dari vendor berbeda menilai. [
 2. Tempel setiap paket ke dua AI beda vendor selain Claude, dalam obrolan baru. Simpan jawabannya di `data/mentah/juri/jawaban/<vendor>_<model>/`, misalnya `google_helium/01.txt`.
 3. `python training/jury.py periksa` melaporkan jawaban yang rusak dan menguji jurinya. Juri dipakai kalau menolak minimal 90% jebakan dan menerima minimal 80% frasa lama. Nama atau pemicu yang belum dijawab tidak menahan penilaian frasa.
 4. `python training/jury.py terapkan frasa` menyimpan nilai mentah ke `nilai.csv`, lalu mengisi `status`, `penilai`, dan `bobot`. Pilihan lainnya `pemicu` dan `nama`. Hanya baris `usulan` yang berubah.
+5. `python training/jury.py bobot` mengisi bobot kosong di frasa lama yang ikut dinilai kedua juri sebagai pembanding. Nilai mentahnya masuk `nilai.csv`, sedangkan status dan penilainya tetap.
 
 Aturan keputusannya ditetapkan sebelum ada jawaban, kecuali batas minimal 50 dan hitungan jebakan `kecuali` yang ditambahkan di putaran kedua:
 
@@ -272,6 +273,32 @@ Diuji 29 Desember 2026 di 12.144 komentar latihan, dengan sekitar 30 kata pujian
 Jadi pola di `SPEC.md` jarang dipakai orang di data ini. Kebanyakan sarkasme memakai kalimat yang selalu berbeda, dan hampir tidak ada sindiran tetap yang berulang. Bentuk tersempit seperti "Hebat, banjir lagi" (pujian, lalu kabar buruk dengan "lagi" atau "terus") tidak muncul sama sekali. Data uji tidak dipakai untuk memilih katanya.
 
 Pemilik proyek tetap memasukkan versi kecilnya sebagai bagian dari lelucon: 9 pujian dan 30 frasa. Presisi dan recall di kedua data uji tidak berubah, 85,7% dan 21,0% di uji pertama, 85,4% dan 6,8% di uji kedua.
+
+### IndoBERT sebagai guru, dicoba dan tidak dilanjutkan
+
+Idenya [distilasi](https://arxiv.org/abs/2110.08536): model besar melabeli banyak komentar, lalu hasilnya diperas jadi tabel kata kecil untuk font. Sebelum itu, gurunya diuji dulu. Modelnya tidak pernah masuk font, dan data uji tidak dipakai.
+
+1. `python training/guru.py` mengekspor 1.252 label latihan yang disepakati dua juri ke `data/mentah/guru/guru.json`.
+2. Buka `training/indobert_guru.ipynb` di Colab dengan GPU T4, jalankan semua sel, lalu unggah berkas itu. Jangan simpan ke Google Drive, karena isinya tulisan orang. Sel terakhir menghapusnya.
+3. Catat hasilnya. `hasil-guru.json` yang terunduh hanya berisi angka.
+
+Pengukurannya memakai validasi silang lima bagian. Aturan putusannya diusulkan Claude dan ditulis sebelum ada hasil:
+
+| Putusan | Syarat |
+|---|---|
+| Lanjut | recall minimal 30% di presisi 90%, dan presisi dengan ambang silang minimal 85% |
+| Berhenti | recall di presisi 90% di bawah 15%, kira-kira recall font di data ini |
+| Tanggung | selain itu; lihat kurva belajar sebelum menambah label |
+
+Hasilnya, 29 Desember 2026: berhenti. Font di komentar yang sama mendapat presisi 75,5% dan recall 14,1%.
+
+| Model | AUC | Recall di presisi 70% | 80% | 90% |
+|---|---|---|---|---|
+| Hitung kata | 0,72 | 2,7% | 0% | 0% |
+| IndoBERT, separuh label | 0,76 | 24,0% | 15,7% | 4,1% |
+| IndoBERT, semua label | 0,81 | 32,4% | 11,2% | 7,3% |
+
+Selang 95% untuk recall 7,3% itu 0% sampai 14,9%. Kalau ambangnya dipilih dari komentar lain, presisinya 82,1% dengan recall 7,4%, dari 40 komentar yang ditandai. AUC masih naik saat label ditambah, jadi label yang jauh lebih banyak mungkin menolong, tetapi itu belum diuji.
 
 ## Data uji
 
