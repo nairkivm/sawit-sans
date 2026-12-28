@@ -2,7 +2,7 @@ import pytest
 from fontTools.ttLib import TTFont
 
 from sawit_sans.build import VERSION, save
-from sawit_sans.glyphs import FLAG, GOV, PALM, body_glyphs
+from sawit_sans.glyphs import END, FLAG, GOV, PALM, body_glyphs, letter_glyphs
 from conftest import build_prototype
 
 # Batas mutlak dari SPEC.md.
@@ -30,8 +30,12 @@ def test_build_is_reproducible(built, tmp_path):
 def test_twins_keep_advance_width(built):
     font, _ = built
     metrics = font["hmtx"].metrics
-    for name in body_glyphs(font.getBestCmap()):
+    cmap = font.getBestCmap()
+    for name in body_glyphs(cmap):
         assert metrics[name + GOV][0] == metrics[name + FLAG][0] == metrics[name][0]
+    for pair in letter_glyphs(cmap).values():
+        for name in pair:
+            assert metrics[name + END][0] == metrics[name][0]
 
 
 def test_font_is_named_sawit_sans(built):

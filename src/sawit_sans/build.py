@@ -10,7 +10,6 @@ from pathlib import Path
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
-from .compact import compact_font
 from .fea import build_fea
 from .glyphs import add_twins, body_glyphs, letter_glyphs, subset_inter
 from .kerning import extend_kerning
@@ -62,11 +61,11 @@ def build_font(phrases, triggers, source=SOURCE):
 
     cmap = font.getBestCmap()
     body = body_glyphs(cmap)
-    add_twins(font, body)
+    letters = letter_glyphs(cmap)
+    add_twins(font, body, {name for pair in letters.values() for name in pair})
     extend_kerning(font, body)
-    fea = build_fea(phrases, triggers, letter_glyphs(cmap), body)
+    fea = build_fea(phrases, triggers, letters, body)
     addOpenTypeFeaturesFromString(font, fea, tables=["GSUB"])
-    compact_font(font)
     _rename(font)
     font["post"].formatType = 3.0
     return font, fea

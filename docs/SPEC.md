@@ -89,6 +89,7 @@ Presisi didahulukan karena salah tanda merusak lelucon, sedangkan kritik yang lo
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-28 | Aturan font dikelompokkan per kelas huruf, dan `compact.py` dihapus | Layout sekitar dua kali lebih cepat dan WOFF2 turun dari 39 ke 19 KB, dengan tanda yang sama persis; salinan yang dulu dipadatkan tidak muncul lagi |
 | 2026-12-27 | Halaman demo memuat tautan dukungan ke Trakteer | Permintaan pemilik proyek; hanya tautan biasa, jadi CSP tetap menutup semua koneksi selain font |
 | 2026-12-27 | Versi naik ke 1.1.0 | Frasa bertambah dari 413 ke 620 dan pemicu dari 9 ke 99, jadi hasilnya berbeda dari paket 1.0.0 |
 | 2026-12-27 | Aturan font dipadatkan setelah kompilasi | TTF turun dari 438 ke 120 KB tanpa mengubah aturan; WOFF2 naik 5 KB, masih jauh di bawah batas |

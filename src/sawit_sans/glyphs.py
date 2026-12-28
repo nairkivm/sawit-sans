@@ -1,4 +1,4 @@
-"""Subset Inter dan kembaran `.gov` / `.flag`. Lihat docs/ARCHITECTURE.md."""
+"""Subset Inter dan kembaran `.gov` / `.flag` / `.end`. Lihat docs/ARCHITECTURE.md."""
 
 import math
 
@@ -8,6 +8,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 GOV = ".gov"
 FLAG = ".flag"
+# Huruf terakhir sebuah kata. Hanya dipakai selama aturan `calt` berjalan.
+END = ".end"
 
 # Basic Latin, spasi tanpa putus, dan tanda baca umum.
 UNICODES = [*range(0x20, 0x7F), 0xA0, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026]
@@ -130,8 +132,8 @@ def _composite(parts, known):
     return pen.glyph()
 
 
-def add_twins(font, body):
-    """Menambah `.gov` dan `.flag` untuk setiap glyph di `body`.
+def add_twins(font, body, letters):
+    """Menambah `.gov` dan `.flag` untuk setiap glyph di `body`, dan `.end` untuk hurufnya.
 
     Outline `.flag` sudah memuat garis sawit, jadi aplikasi tanpa COLR menampilkan
     garis berwarna teks. COLR menggambar garis yang sama dengan warna merah, di bawah
@@ -151,6 +153,8 @@ def add_twins(font, body):
         shape = [name] if glyf[name].numberOfContours else []
         known = {*glyf.keys(), *new}
         new[name + GOV] = (_composite([(n, 0) for n in shape], known), width)
+        if name in letters:
+            new[name + END] = (_composite([(n, 0) for n in shape], known), width)
         new[name + FLAG] = (_composite([(n, 0) for n in (*shape, row)], known), width)
         layers[name + FLAG] = [(row, 0)] + [(n, TEXT_COLOR) for n in shape]
 
