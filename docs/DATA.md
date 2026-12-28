@@ -320,6 +320,55 @@ Hasilnya, 29 Desember 2026: berhenti. Font di komentar yang sama mendapat presis
 
 Selang 95% untuk recall 7,3% itu 0% sampai 14,9%. Kalau ambangnya dipilih dari komentar lain, presisinya 82,1% dengan recall 7,4%, dari 40 komentar yang ditandai. AUC masih naik saat label ditambah, jadi label yang jauh lebih banyak mungkin menolong, tetapi itu belum diuji.
 
+### Dataset komentar MBG, diperiksa dan tidak dipakai sebagai label
+
+[Dataset ini](https://data.mendeley.com/datasets/5ytvhs4jzk) (CC BY, versi 2) memuat 72.225 komentar Instagram, TikTok, YouTube, dan X tentang Makan Bergizi Gratis. Labelnya pro, kontra, atau netral dari GPT dan Gemini, ditambah sampel yang dinilai manusia. Diperiksa 29 Desember 2026 atas izin pemilik proyek. Berkasnya hanya di `data/mentah/mbg/`, dan sidik jarinya cocok dengan yang tercantum di Mendeley.
+
+- Di 351 komentar yang disepakati penilai manusia, label GPT dan Gemini cukup tepat. Kalau keduanya sepakat "kontra", 177 dari 184 benar.
+- Isinya timpang: GPT memberi "kontra" ke 97% komentar. Setelah teks kembar dan yang di bawah empat kata dibuang, kedua AI sepakat "kontra" di 40.402 komentar dan sepakat bukan "kontra" hanya di 1.401.
+- Komentar selain dari X berasal dari 30 unggahan, dan satu unggahan menyumbang 27% dari seluruh data.
+- Nama akun disamarkan, tetapi masih ada 17 teks dengan `@nama` dan 1.398 dengan tautan. Keduanya dibuang saat teks dibaca, sebelum pelatihan.
+
+Hitung kata lalu dilatih dan diukur di 1.177 komentar latihan kita yang disepakati dua juri, tanpa kritik sarkas:
+
+| Dilatih dengan | AUC |
+|---|---|
+| Label kita saja, validasi silang | 0,72 |
+| Label kita dan MBG, bobot MBG 0,05 | 0,71 |
+| Label kita dan MBG, bobot MBG 0,3 | 0,67 |
+| MBG saja | 0,56 |
+
+Angka 0,50 berarti menebak acak. Jadi label MBG tidak membantu, malah menurunkan hasil. Yang diuji hanya hitung kata, bukan IndoBERT.
+
+Label kita sendiri masih membantu: AUC naik dari 0,61 dengan 117 label ke 0,65 (235), 0,68 (470), dan 0,71 (941). Setiap label dilipatduakan, AUC naik sekitar 0,03.
+
+### Tabel kata dari label IndoBERT, dicoba dan belum cukup
+
+Percobaan guru di atas berhenti karena syarat presisi 90%-nya tidak tercapai. Atas persetujuan pemilik proyek, gurunya dicoba untuk hal lain: melabeli 10.892 komentar latihan yang belum berlabel, supaya tabel nilai kata punya bahan belajar lebih banyak.
+
+1. `python training/murid.py siapkan` menulis `data/mentah/guru/murid.json`.
+2. Buka `training/indobert_murid.ipynb` di Colab dengan GPU T4, jalankan semua sel, lalu unggah berkas itu. Jangan simpan ke Google Drive.
+3. Taruh `skor-guru.json` di `data/mentah/guru/`, lalu jalankan `python training/murid.py ukur`. Isinya hanya angka, tanpa teks.
+
+Guru dan murid hanya belajar dari empat per lima label, lalu diukur di sisanya. Tabelnya berisi paling banyak 3.000 kata dengan nilai bulat -7 sampai 7, dan setiap kata dihitung sekali per komentar. Tandanya menambah tanda dari daftar frasa, bukan menggantikannya. Aturan ini ditulis Claude sebelum ada hasil:
+
+| Putusan | Syarat |
+|---|---|
+| Lanjut | presisi gabungan minimal 75,5% dan recall kritik non-sarkas minimal 30% |
+| Berhenti | tidak lanjut, dan AUC tabel tidak lebih dari 0,72 |
+| Belum cukup | selain itu |
+
+Hasilnya, 29 Desember 2026: belum cukup. Diukur di 1.204 komentar latihan, 379 di antaranya kritik:
+
+| Yang memberi tanda | AUC | Presisi | Recall non-sarkas | Recall sarkas | Ditandai |
+|---|---|---|---|---|---|
+| Font sekarang | | 75,5% | 15,0% | 11,8% | 184 |
+| Font dan tabel kata, label juri saja | 0,64 | 75,5% | 15,0% | 11,8% | 184 |
+| Font dan tabel kata, ditambah label IndoBERT | 0,73 | 73,0% | 16,2% | 14,6% | 192 |
+| Font dan IndoBERT langsung, tidak bisa masuk font | 0,81 | 74,6% | 23,7% | 17,3% | 214 |
+
+Label IndoBERT membuat tabel katanya lebih baik, tetapi hanya menambah 8 tanda dan menurunkan presisi. IndoBERT sendiri juga tidak mencapai syarat, jadi memperbaiki tabelnya saja tidak akan cukup. Gurunya harus lebih baik dulu.
+
 ## Data uji
 
 Bagian ini menjelaskan data uji pertama, `data/test/uji.jsonl`, yang sudah beku. Data uji kedua dibuat di Tahap 8 dari dataset publik dan berlabel dari juri. Isinya tetap tulisan manusia, tetapi hanya disimpan di `data/mentah/`. Sidik jari SHA-256-nya di-commit sebagai bukti bahwa isinya tidak berubah.
