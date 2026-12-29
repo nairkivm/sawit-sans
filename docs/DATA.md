@@ -369,6 +369,26 @@ Hasilnya, 29 Desember 2026: belum cukup. Diukur di 1.204 komentar latihan, 379 d
 
 Label IndoBERT membuat tabel katanya lebih baik, tetapi hanya menambah 8 tanda dan menurunkan presisi. IndoBERT sendiri juga tidak mencapai syarat, jadi memperbaiki tabelnya saja tidak akan cukup. Gurunya harus lebih baik dulu.
 
+### Usulan frasa dari skor IndoBERT, putaran juri ketiga
+
+Skor IndoBERT dari percobaan di atas dipakai untuk mencari komentar yang luput dari font. Yang dibaca hanya 10.892 komentar latihan tanpa label juri, supaya komentar berlabel tetap bisa dipakai mengukur hasilnya.
+
+Sebanyak 1.393 komentar diberi skor minimal 0,5 tetapi tidak ditandai font. Claude membacanya, lalu menguji 571 calon frasa. Sebagian besar gugur: 193 sudah pernah ada di `phrases.csv`, 158 tidak muncul di komentar latihan, dan 53 sudah tertangkap font. Setelah disaring lagi, 108 diusulkan, dan paketnya ada di `data/mentah/juri-3/paket/`.
+
+Kalau semuanya disetujui, komentar tanpa label yang tertandai naik dari 35 ke 78. Dari 1.393 komentar yang luput tadi, baru 42 yang tertangkap. Sebanyak 864 tidak menyebut kata pemicu sama sekali, jadi frasa `umum` tidak bisa menolongnya. Skor IndoBERT sendiri sering keliru, jadi angka ini jangkauan, bukan presisi.
+
+Aturan ini ditulis sebelum ada jawaban juri: frasa yang disetujui masuk font hanya kalau presisi di 1.204 komentar berlabel tidak turun di bawah 75,5%. Setelah itu kedua data uji diukur sekali.
+
+Hasilnya, 29 Desember 2026: ChatGPT dan Gemini lolos uji di ambang 50. Dari 108 usulan, 69 disetujui, 6 ditolak, dan 33 tetap `usulan` karena jurinya berbeda. Syaratnya terpenuhi, jadi 69 frasa itu masuk font.
+
+| Presisi dan recall | 1.071 frasa | 1.140 frasa |
+|---|---|---|
+| 1.204 komentar latihan berlabel | 75,5% dan 14,1% | 76,0% dan 14,5% |
+| Data uji pertama | 85,7% dan 21,0% | 86,0% dan 21,5% |
+| Data uji kedua | 85,4% dan 6,8% | 85,7% dan 7,0% |
+
+Kenaikannya sangat kecil: hanya satu kalimat lagi yang tertandai di komentar latihan, satu di data uji pertama, dan satu di data uji kedua. Ketiganya kritik, dan tidak ada salah tanda baru. Menambah frasa dengan cara ini hampir tidak menaikkan recall.
+
 ## Data uji
 
 Bagian ini menjelaskan data uji pertama, `data/test/uji.jsonl`, yang sudah beku. Data uji kedua dibuat di Tahap 8 dari dataset publik dan berlabel dari juri. Isinya tetap tulisan manusia, tetapi hanya disimpan di `data/mentah/`. Sidik jari SHA-256-nya di-commit sebagai bukti bahwa isinya tidak berubah.

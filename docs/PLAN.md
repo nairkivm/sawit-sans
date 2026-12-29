@@ -133,11 +133,11 @@ Selesai kalau lebar teks normal tetap sama dan layout 1.000 kata di bawah 20 ms.
 - [x] Daftar nama dan ejekan dibaca sekali oleh pemilik proyek **[manusia]**
 - [x] README, teks demo, dan paket unduhan diperbarui
 - [x] Semua tes lolos, ukuran dan kecepatan dilaporkan: WOFF2 28,7 KB, layout 1.000 kata 16,2 ms
-- [ ] Rilis 2.0.0 diterbitkan di GitHub setelah disetujui pemilik proyek
+- [x] Rilis 2.0.0 diterbitkan di GitHub setelah disetujui pemilik proyek, 29 Desember 2026
 
 ## Tahap 13: Tidak hanya mencocokkan frasa
 
-Permintaan pemilik proyek, 29 Desember 2026: sebisa mungkin rilis baru tidak hanya mencocokkan frasa. Rilis 2.0.0 ditahan dulu; bahannya sudah siap. Idenya, setiap kata punya nilai yang dipelajari dari data, lalu font menjumlahkannya sepanjang kalimat. Daftar frasa tetap menjadi dasar.
+Permintaan pemilik proyek, 29 Desember 2026: sebisa mungkin rilis baru tidak hanya mencocokkan frasa. Rilis 2.0.0 sempat ditahan untuk ini, lalu diterbitkan setelah percobaannya tidak lolos. Idenya, setiap kata punya nilai yang dipelajari dari data, lalu font menjumlahkannya sepanjang kalimat. Daftar frasa tetap menjadi dasar.
 
 - [x] Dataset komentar MBG diunduh setelah disetujui pemilik proyek, lalu diuji di komentar latihan kita: labelnya tidak membantu, lihat `docs/DATA.md`
 - [x] Tabel nilai kata dilatih, langsung dari label dan lewat IndoBERT
@@ -154,3 +154,11 @@ Sarkasme dinilai terpisah, atas usul pemilik proyek. Yang menentukan lanjut atau
 | Recall kritik sarkas | 11,8% | dilaporkan, tanpa syarat |
 
 Presisi tidak dipisah, karena tanda di kritik sarkas juga benar. Kritik dihitung sarkas atau non-sarkas kalau kedua juri sepakat: 305 non-sarkas, 51 sarkas, dan 23 diperselisihkan. Target presisi 90% untuk data uji tidak berubah.
+
+## Tahap 14: Frasa baru dari komentar yang luput
+
+- [x] Calon frasa dicari dari komentar latihan yang dinilai kritik oleh IndoBERT tetapi luput dari font: 108 usulan
+- [x] Paket juri putaran ketiga dibuat
+- [x] Paket dijawab dua AI beda vendor selain Claude **[manusia]**
+- [x] Jurinya diuji dan nilainya diterapkan: 69 disetujui, 6 ditolak, 33 diperselisihkan
+- [x] Hasilnya diukur di komentar latihan berlabel, lalu sekali di kedua data uji: 86,0% dan 85,7%, masih di bawah target 90%

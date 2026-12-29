@@ -2217,3 +2217,219 @@ frasa,rakyat disuruh sabar,deepseek/normal,2026-12-29,,,2,
 frasa,rakyat disuruh sabar,openai/6.3-astra-light,2026-12-29,,,2,
 frasa,sok tahu,deepseek/normal,2026-12-29,,,1,
 frasa,sok tahu,openai/6.3-astra-light,2026-12-29,,,1,
+frasa,rakyat digoblokin,google/helium,2026-12-29,90,jelas,3,kritik keras merasa dibodohi oleh sistem politik
+frasa,rakyat digoblokin,openai/6.3-astra-light,2026-12-29,98,jelas,3,menuduh penguasa sengaja membodohi rakyat
+frasa,ngorbanin rakyat,google/helium,2026-12-29,90,jelas,3,tuduhan keras kebijakan merugikan masyarakat kecil
+frasa,ngorbanin rakyat,openai/6.3-astra-light,2026-12-29,97,jelas,3,menuduh penguasa mengorbankan kepentingan rakyat
+frasa,melestarikan kkn,google/helium,2026-12-29,90,jelas,3,kritik tajam terhadap budaya korupsi birokrasi
+frasa,melestarikan kkn,openai/6.3-astra-light,2026-12-29,86,jelas,3,mengecam pelanggengan praktik korupsi dalam kekuasaan
+frasa,membudayakan kkn,google/helium,2026-12-29,90,jelas,3,kritik sangat tajam terhadap praktik korupsi sistemik
+frasa,membudayakan kkn,openai/6.3-astra-light,2026-12-29,96,umum,3,menuduh pelanggengan praktik korupsi dan nepotisme
+frasa,koruptor di pelihara,google/helium,2026-12-29,90,jelas,3,kritik keras terhadap pembiaran pelaku korupsi
+frasa,koruptor di pelihara,openai/6.3-astra-light,2026-12-29,91,jelas,3,menuduh penguasa melindungi koruptor
+frasa,memperkaya pejabat,google/helium,2026-12-29,95,jelas,3,kritik tajam soal korupsi dan kebijakan
+frasa,memperkaya pejabat,openai/6.3-astra-light,2026-12-29,95,jelas,3,tuduhan keuntungan pribadi bagi pejabat
+frasa,males biayain rakyatnya,google/helium,2026-12-29,85,jelas,3,kritik tajam terhadap abainya tanggung jawab negara
+frasa,males biayain rakyatnya,openai/6.3-astra-light,2026-12-29,94,jelas,3,menuduh negara enggan membiayai rakyat
+frasa,melempem,google/helium,2026-12-29,65,umum,2,ejekan terhadap sikap lemah pemimpin
+frasa,melempem,openai/6.3-astra-light,2026-12-29,84,umum,2,mengejek kelemahan atau ketidaktegasan
+frasa,dipajakin,google/helium,2026-12-29,75,jelas,2,keluhan sarkas terhadap objek pajak baru
+frasa,dipajakin,openai/6.3-astra-light,2026-12-29,44,umum,1,bisa sekadar menanyakan pengenaan pajak
+frasa,ngelesnya,google/helium,2026-12-29,70,umum,2,sindiran terhadap kebiasaan menghindar dari tanggung jawab
+frasa,ngelesnya,openai/6.3-astra-light,2026-12-29,93,umum,2,mengejek kebiasaan menghindari tanggung jawab
+frasa,gaya gayaan,google/helium,2026-12-29,70,umum,2,kritik terhadap proyek pemerintah yang pamer
+frasa,gaya gayaan,openai/6.3-astra-light,2026-12-29,87,umum,2,menyindir tindakan demi penampilan semata
+frasa,kayak juragan,google/helium,2026-12-29,75,jelas,2,ejekan terhadap gaya hidup pejabat yang sombong
+frasa,kayak juragan,openai/6.3-astra-light,2026-12-29,62,umum,2,sering menyindir sikap berkuasa dan angkuh
+frasa,ga siap,google/helium,2026-12-29,60,umum,1,frasa terlalu umum dalam percakapan sehari-hari
+frasa,ga siap,openai/6.3-astra-light,2026-12-29,59,umum,1,bisa berupa penilaian kesiapan faktual
+frasa,jiwa preman,google/helium,2026-12-29,80,umum,3,hinaan keras terhadap perilaku arogan oknum pejabat
+frasa,jiwa preman,openai/6.3-astra-light,2026-12-29,93,umum,3,menuduh memiliki mentalitas kriminal
+frasa,suka gaduh,google/helium,2026-12-29,60,umum,1,sering dipakai mengkritik perilaku elite politik
+frasa,suka gaduh,openai/6.3-astra-light,2026-12-29,76,umum,2,menyindir kebiasaan menciptakan keributan
+frasa,gaduh mulu,google/helium,2026-12-29,80,jelas,2,kritik terhadap elit politik yang suka berkonflik
+frasa,gaduh mulu,openai/6.3-astra-light,2026-12-29,87,umum,2,mengeluhkan kegaduhan yang terus berulang
+frasa,rakyat kecewa,google/helium,2026-12-29,40,umum,1,sering muncul dalam berita atau kutipan resmi
+frasa,rakyat kecewa,openai/6.3-astra-light,2026-12-29,68,jelas,2,menyuarakan kekecewaan rakyat terhadap penguasa
+frasa,memamerkan harta,google/helium,2026-12-29,70,jelas,2,kritik terhadap gaya hidup mewah pejabat
+frasa,memamerkan harta,openai/6.3-astra-light,2026-12-29,55,umum,2,mengecam perilaku pamer meski sering diberitakan
+frasa,ada ada aja bikin kebijakan,google/helium,2026-12-29,75,jelas,2,sindiran terhadap kebijakan yang dianggap aneh
+frasa,ada ada aja bikin kebijakan,openai/6.3-astra-light,2026-12-29,91,jelas,2,menyindir pembuat kebijakan yang bertindak aneh
+frasa,ga punya datanya,google/helium,2026-12-29,85,umum,2,kritik tajam terhadap kebijakan tanpa dasar riset
+frasa,ga punya datanya,openai/6.3-astra-light,2026-12-29,40,umum,1,bisa sekadar menyatakan ketiadaan data
+frasa,lalim,google/helium,2026-12-29,75,umum,2,sebutan tajam untuk penguasa yang bertindak sewenang-wenang
+frasa,lalim,openai/6.3-astra-light,2026-12-29,95,umum,3,mengecam tindakan sewenang-wenang
+frasa,ngejar pajak,google/helium,2026-12-29,80,jelas,2,kritik tajam terhadap motivasi pajak pemerintah
+frasa,ngejar pajak,openai/6.3-astra-light,2026-12-29,43,umum,1,bisa menggambarkan kegiatan perpajakan secara netral
+frasa,kelas kacangan,google/helium,2026-12-29,75,umum,2,ejekan kualitas kepemimpinan atau kinerja pejabat
+frasa,kelas kacangan,openai/6.3-astra-light,2026-12-29,92,umum,2,merendahkan kualitas atau kemampuan seseorang
+frasa,kacangan,google/helium,2026-12-29,70,umum,2,ejekan kualitas rendah untuk pejabat
+frasa,kacangan,openai/6.3-astra-light,2026-12-29,88,umum,2,ejekan terhadap mutu yang rendah
+frasa,sok jadi penguasa,google/helium,2026-12-29,80,jelas,2,kritik terhadap arogansi aparat atau pejabat
+frasa,sok jadi penguasa,openai/6.3-astra-light,2026-12-29,94,umum,3,mengejek perilaku merasa berkuasa
+frasa,pilih kasih,google/helium,2026-12-29,75,umum,2,kritik terhadap ketidakadilan penegakan hukum
+frasa,pilih kasih,openai/6.3-astra-light,2026-12-29,90,umum,2,menuduh perlakuan tidak setara
+frasa,mingkem,google/helium,2026-12-29,55,umum,1,ejekan terhadap sikap diam atau tidak responsif
+frasa,mingkem,openai/6.3-astra-light,2026-12-29,55,umum,2,bisa berupa ejekan atau perintah diam
+frasa,korupsi lumayan gede,google/helium,2026-12-29,80,jelas,3,tuduhan langsung terhadap besarnya praktik korupsi
+frasa,korupsi lumayan gede,openai/6.3-astra-light,2026-12-29,57,umum,3,menyoroti besarnya korupsi secara informal
+frasa,buat korupsi,google/helium,2026-12-29,85,jelas,3,tuduhan langsung tujuan penyalahgunaan wewenang
+frasa,buat korupsi,openai/6.3-astra-light,2026-12-29,52,umum,3,menyiratkan tujuan korupsi tetapi konteks beragam
+frasa,mempersulit hidup,google/helium,2026-12-29,85,umum,2,kritik keras atas dampak buruk regulasi
+frasa,mempersulit hidup,openai/6.3-astra-light,2026-12-29,88,umum,2,kritik terhadap tindakan yang menambah beban
+frasa,nggak ada respon,google/helium,2026-12-29,75,umum,2,keluhan lambatnya tanggapan dari instansi atau pejabat
+frasa,nggak ada respon,openai/6.3-astra-light,2026-12-29,73,umum,1,mengeluhkan tidak adanya tanggapan
+frasa,kerjaannya rebahan,google/helium,2026-12-29,85,umum,2,sindiran langsung terhadap kinerja aparat yang malas
+frasa,kerjaannya rebahan,openai/6.3-astra-light,2026-12-29,94,umum,2,mengejek kemalasan dalam bekerja
+frasa,rebahan,google/helium,2026-12-29,45,umum,1,kata gaul terlalu umum untuk malas
+frasa,rebahan,openai/6.3-astra-light,2026-12-29,17,umum,1,aktivitas santai yang lazim dibicarakan
+frasa,pentingin image,google/helium,2026-12-29,85,jelas,2,kritik klasik pejabat yang mengutamakan pencitraan
+frasa,pentingin image,openai/6.3-astra-light,2026-12-29,89,umum,2,menyindir pengutamaan citra
+frasa,menyedihkan,google/helium,2026-12-29,40,umum,1,ungkapan perasaan terlalu umum tanpa konteks
+frasa,menyedihkan,openai/6.3-astra-light,2026-12-29,54,umum,1,bisa menyatakan kesedihan tanpa menyalahkan siapapun
+frasa,korban php,google/helium,2026-12-29,55,umum,1,sering dipakai mengkritik janji politik palsu
+frasa,korban php,openai/6.3-astra-light,2026-12-29,67,umum,2,mengeluhkan janji yang tidak ditepati
+frasa,salah kaprah,google/helium,2026-12-29,55,umum,1,frasa umum untuk mengkritik kebijakan keliru
+frasa,salah kaprah,openai/6.3-astra-light,2026-12-29,73,umum,1,menilai pemahaman atau tindakan keliru
+frasa,auto kkn,google/helium,2026-12-29,90,jelas,3,sindiran sinis terhadap perilaku pejabat korup
+frasa,auto kkn,openai/6.3-astra-light,2026-12-29,61,umum,3,sindiran korupsi tetapi singkatan KKN ambigu
+frasa,segoblok,google/helium,2026-12-29,40,kecuali,,sering dipakai membela dari tuduhan bodoh
+frasa,segoblok,openai/6.3-astra-light,2026-12-29,39,umum,3,sering muncul dalam pembelaan dengan negasi
+frasa,makan kenyang,google/helium,2026-12-29,80,jelas,3,sindiran tajam pejabat yang menikmati uang negara
+frasa,makan kenyang,openai/6.3-astra-light,2026-12-29,4,umum,1,ungkapan biasa mengenai makanan
+frasa,ga ada otaknya,google/helium,2026-12-29,75,umum,3,makian kasar yang tajam mengkritik pejabat
+frasa,ga ada otaknya,openai/6.3-astra-light,2026-12-29,95,umum,3,makian keras terhadap kemampuan berpikir
+frasa,habiskan anggaran,google/helium,2026-12-29,85,jelas,2,kritik terhadap pemborosan uang negara
+frasa,habiskan anggaran,openai/6.3-astra-light,2026-12-29,43,umum,2,bisa sekadar melaporkan jumlah pengeluaran
+frasa,penyakit menahun,google/helium,2026-12-29,75,jelas,2,kritik terhadap masalah birokrasi yang berlarut
+frasa,penyakit menahun,openai/6.3-astra-light,2026-12-29,19,umum,2,sering digunakan secara harfiah dalam kesehatan
+frasa,ampas,google/helium,2026-12-29,70,umum,2,ejekan gaul namun sering dipakai bahasan lain
+frasa,ampas,openai/6.3-astra-light,2026-12-29,82,umum,2,ejekan kualitas buruk meski bermakna harfiah
+frasa,sering error,google/helium,2026-12-29,45,umum,1,keluhan teknis umum terkait layanan digital
+frasa,sering error,openai/6.3-astra-light,2026-12-29,65,umum,1,mengeluhkan gangguan berulang pada layanan
+frasa,proyek geje,google/helium,2026-12-29,85,jelas,2,kritik gaul terhadap proyek yang tidak jelas
+frasa,proyek geje,openai/6.3-astra-light,2026-12-29,89,umum,2,mengejek proyek yang dianggap tidak jelas
+frasa,memeratakan banjir,google/helium,2026-12-29,85,jelas,2,sarkasme tajam mengkritik kegagalan penanganan banjir
+frasa,memeratakan banjir,openai/6.3-astra-light,2026-12-29,94,jelas,2,sindiran khas terhadap kegagalan pengendalian banjir
+frasa,anggaran menguap,google/helium,2026-12-29,95,jelas,3,kritik tajam dugaan korupsi dana publik
+frasa,anggaran menguap,openai/6.3-astra-light,2026-12-29,91,jelas,3,menyiratkan hilangnya anggaran secara mencurigakan
+frasa,gak pakai perhitungan,google/helium,2026-12-29,80,umum,2,kritik tajam terhadap perencanaan kebijakan yang buruk
+frasa,gak pakai perhitungan,openai/6.3-astra-light,2026-12-29,90,umum,2,mengecam tindakan tanpa pertimbangan
+frasa,tetep gelap,google/helium,2026-12-29,60,umum,2,keluhan infrastruktur penerangan yang tidak kunjung baik
+frasa,tetep gelap,openai/6.3-astra-light,2026-12-29,22,umum,1,bisa menggambarkan kondisi pencahayaan
+frasa,lepas tanggung jawab,google/helium,2026-12-29,85,jelas,2,kritik terhadap pengabaian kewajiban pemerintah
+frasa,lepas tanggung jawab,openai/6.3-astra-light,2026-12-29,96,umum,3,menuduh pengabaian kewajiban secara sengaja
+frasa,tunggangan politik,google/helium,2026-12-29,90,jelas,3,kritik tajam atas intervensi kepentingan politik
+frasa,tunggangan politik,openai/6.3-astra-light,2026-12-29,82,umum,2,tuduhan pemanfaatan demi kepentingan politik
+frasa,ga koordinasi,google/helium,2026-12-29,75,jelas,2,kritik terhadap buruknya sinergi antar instansi
+frasa,ga koordinasi,openai/6.3-astra-light,2026-12-29,66,umum,1,mengeluhkan kegagalan koordinasi antar pihak
+frasa,terima suap,google/helium,2026-12-29,85,jelas,3,tuduhan langsung terhadap praktik suap pejabat
+frasa,terima suap,openai/6.3-astra-light,2026-12-29,46,umum,3,sering muncul dalam judul berita hukum
+frasa,suka terima suap,google/helium,2026-12-29,90,jelas,3,tuduhan langsung terhadap praktik suap menyuap pejabat
+frasa,suka terima suap,openai/6.3-astra-light,2026-12-29,97,umum,3,menuduh kebiasaan menerima suap
+frasa,anggaran bocor,google/helium,2026-12-29,90,jelas,3,kritik tajam terhadap penyimpangan dan kebocoran anggaran
+frasa,anggaran bocor,openai/6.3-astra-light,2026-12-29,76,umum,2,menyoroti kebocoran dalam pengelolaan anggaran
+frasa,zonk,google/helium,2026-12-29,45,umum,1,kata gaul terlalu umum di luar politik
+frasa,zonk,openai/6.3-astra-light,2026-12-29,72,umum,1,ungkapan kecewa terhadap hasil buruk
+frasa,gaya raja,google/helium,2026-12-29,85,jelas,3,kritik terhadap gaya kepemimpinan yang feodal
+frasa,gaya raja,openai/6.3-astra-light,2026-12-29,72,umum,2,menyindir perilaku penguasa yang feodal
+frasa,poles diri,google/helium,2026-12-29,80,jelas,2,sindiran tajam terhadap aktivitas pencitraan pejabat
+frasa,poles diri,openai/6.3-astra-light,2026-12-29,34,umum,1,bisa berarti memperbaiki penampilan pribadi
+frasa,musingin,google/helium,2026-12-29,40,umum,1,kata sifat umum di berbagai konteks
+frasa,musingin,openai/6.3-astra-light,2026-12-29,62,umum,1,keluhan informal tentang sesuatu yang merepotkan
+frasa,lips service,google/helium,2026-12-29,85,umum,2,kritik budaya kerja basa-basi di birokrasi
+frasa,lips service,openai/6.3-astra-light,2026-12-29,79,umum,2,sindiran terhadap ucapan tanpa tindakan nyata
+frasa,lembek,google/helium,2026-12-29,70,umum,2,kritik terhadap sikap pemerintah yang kurang tegas
+frasa,lembek,openai/6.3-astra-light,2026-12-29,66,umum,1,mengejek ketidaktegasan tetapi bisa bermakna fisik
+frasa,pasti pernah kkn,google/helium,2026-12-29,90,jelas,3,generalisasi tajam terhadap korupsi birokrasi
+frasa,pasti pernah kkn,openai/6.3-astra-light,2026-12-29,48,umum,3,KKN juga berarti kegiatan pengabdian mahasiswa
+frasa,bekingan pejabat,google/helium,2026-12-29,95,jelas,3,frasa spesifik mengkritik nepotisme dan korupsi
+frasa,bekingan pejabat,openai/6.3-astra-light,2026-12-29,85,jelas,2,mengisyaratkan penyalahgunaan pengaruh pejabat
+frasa,chaos,google/helium,2026-12-29,45,umum,1,istilah umum kondisi kacau atau kerusuhan
+frasa,chaos,openai/6.3-astra-light,2026-12-29,32,umum,1,sering menggambarkan situasi tanpa menyalahkan pemerintah
+frasa,becus,google/helium,2026-12-29,65,umum,2,sering dipakai mengkritik ketidakmampuan kerja pejabat
+frasa,becus,openai/6.3-astra-light,2026-12-29,8,umum,1,bermakna positif tanpa negasi
+frasa,maruk,google/helium,2026-12-29,85,umum,2,sindiran tajam untuk sikap serakah kekuasaan
+frasa,maruk,openai/6.3-astra-light,2026-12-29,90,umum,2,ejekan terhadap keserakahan
+frasa,gendut anggaran,google/helium,2026-12-29,85,jelas,2,sindiran tajam terhadap praktik penggelembungan anggaran proyek
+frasa,gendut anggaran,openai/6.3-astra-light,2026-12-29,31,umum,1,susunan kata kurang lazim digunakan
+frasa,butuh duit,google/helium,2026-12-29,45,umum,1,sering dipakai netral di luar konteks negara
+frasa,butuh duit,openai/6.3-astra-light,2026-12-29,15,umum,1,kebutuhan uang merupakan pernyataan biasa
+frasa,buruk birokrasi,google/helium,2026-12-29,85,jelas,2,kritik langsung terhadap buruknya sistem birokrasi
+frasa,buruk birokrasi,openai/6.3-astra-light,2026-12-29,42,umum,2,susunan kata kurang alami
+frasa,penyakit kronis,google/helium,2026-12-29,70,jelas,2,metafora kritik terhadap masalah struktural negara
+frasa,penyakit kronis,openai/6.3-astra-light,2026-12-29,12,umum,2,lebih sering merujuk kondisi medis
+frasa,kecewa,google/helium,2026-12-29,30,umum,1,kata perasaan umum yang tidak spesifik kritik
+frasa,kecewa,openai/6.3-astra-light,2026-12-29,55,umum,1,ungkapan negatif dengan penyebab beragam
+frasa,mismanagement,google/helium,2026-12-29,75,umum,2,kritik tata kelola proyek atau anggaran negara
+frasa,mismanagement,openai/6.3-astra-light,2026-12-29,76,umum,2,menunjukkan kegagalan pengelolaan
+frasa,simpenan pejabat,google/helium,2026-12-29,85,jelas,2,sindiran tajam terkait perilaku hedonisme oknum pejabat
+frasa,simpenan pejabat,openai/6.3-astra-light,2026-12-29,43,umum,2,lebih sering berupa gosip hubungan pribadi
+frasa,mental priyayi,google/helium,2026-12-29,80,jelas,2,sindiran tajam terhadap mental pejabat minta dilayani
+frasa,mental priyayi,openai/6.3-astra-light,2026-12-29,92,umum,2,mengejek mentalitas feodal dan elitis
+frasa,janji politik,google/helium,2026-12-29,65,jelas,2,sindiran sinis terhadap janji saat masa kampanye
+frasa,janji politik,openai/6.3-astra-light,2026-12-29,19,umum,1,istilah politik tanpa penilaian langsung
+frasa,jabatan titipan,google/helium,2026-12-29,90,jelas,3,kritik tajam terhadap praktik nepotisme di pemerintahan
+frasa,jabatan titipan,openai/6.3-astra-light,2026-12-29,92,umum,3,menyiratkan nepotisme dalam pengisian jabatan
+frasa,indonesia bubar,google/helium,2026-12-29,85,jelas,2,hiperbola tajam mengkritik arah kebijakan negara
+frasa,indonesia bubar,openai/6.3-astra-light,2026-12-29,45,umum,2,bisa berupa prediksi atau kutipan politik
+frasa,gajelas,google/helium,2026-12-29,45,umum,1,kata gaul terlalu umum untuk berbagai hal
+frasa,gajelas,openai/6.3-astra-light,2026-12-29,83,umum,1,ejekan informal terhadap sesuatu yang membingungkan
+frasa,ruwet,google/helium,2026-12-29,65,umum,1,keluhan umum untuk birokrasi yang terlalu rumit
+frasa,ruwet,openai/6.3-astra-light,2026-12-29,69,umum,1,mengeluhkan kerumitan suatu urusan
+frasa,kurang kerjaan,google/helium,2026-12-29,75,umum,2,sindiran tajam atas kebijakan tidak penting
+frasa,kurang kerjaan,openai/6.3-astra-light,2026-12-29,86,umum,2,ejekan terhadap tindakan yang dianggap sia-sia
+frasa,kehilangan giginya,google/helium,2026-12-29,70,umum,2,metafora kritik melemahnya wibawa atau ketegasan negara
+frasa,kehilangan giginya,openai/6.3-astra-light,2026-12-29,33,umum,1,bisa bermakna harfiah atau kehilangan kekuatan
+frasa,rangkap jabatan,google/helium,2026-12-29,85,jelas,2,kritik spesifik terhadap praktik rangkap jabatan
+frasa,rangkap jabatan,openai/6.3-astra-light,2026-12-29,32,umum,2,sering menjadi istilah deskriptif dalam berita
+frasa,tumpukan utang,google/helium,2026-12-29,80,jelas,2,kritik terhadap besarnya beban utang negara
+frasa,tumpukan utang,openai/6.3-astra-light,2026-12-29,48,umum,2,bisa menggambarkan kondisi keuangan secara faktual
+frasa,nggak bener,google/helium,2026-12-29,65,umum,1,keluhan umum terhadap kinerja yang buruk
+frasa,nggak bener,openai/6.3-astra-light,2026-12-29,81,umum,2,penilaian negatif terhadap tindakan atau kinerja
+frasa,cuma ngumpulin debu,google/helium,2026-12-29,75,jelas,2,kritik terhadap proyek pemerintah yang mangkrak
+frasa,cuma ngumpulin debu,openai/6.3-astra-light,2026-12-29,85,umum,2,menyindir aset yang dibiarkan tidak terpakai
+frasa,gampang nyogoknya,google/helium,2026-12-29,90,jelas,3,kritik tajam mengenai maraknya praktik suap menyuap
+frasa,gampang nyogoknya,openai/6.3-astra-light,2026-12-29,91,umum,3,menuduh pihak tertentu mudah disuap
+frasa,banjir dimana mana,google/helium,2026-12-29,70,umum,2,keluhan infrastruktur meski kadang sekadar laporan cuaca
+frasa,banjir dimana mana,openai/6.3-astra-light,2026-12-29,37,umum,1,bisa sekadar melaporkan kondisi banjir
+frasa,telat instruksi,google/helium,2026-12-29,75,jelas,2,kritik lambatnya koordinasi dan respons pimpinan
+frasa,telat instruksi,openai/6.3-astra-light,2026-12-29,61,umum,1,mengeluhkan keterlambatan pemberian instruksi
+frasa,hasil korupsi,google/helium,2026-12-29,85,jelas,3,tuduhan asal usul harta dari korupsi
+frasa,hasil korupsi,openai/6.3-astra-light,2026-12-29,29,umum,3,sering digunakan dalam berita penyitaan aset
+frasa,dibego begoin,google/helium,2026-12-29,80,umum,2,ejekan keras merasa dibodohi oleh pejabat
+frasa,dibego begoin,openai/6.3-astra-light,2026-12-29,89,umum,2,mengeluhkan perlakuan yang memperdaya
+frasa,enggak becus,google/helium,2026-12-29,70,umum,2,kritik langsung terhadap ketidakmampuan kerja
+frasa,enggak becus,openai/6.3-astra-light,2026-12-29,98,umum,2,secara langsung mengecam ketidakmampuan
+frasa,makan gaji,google/helium,2026-12-29,30,umum,1,sering dipakai dalam percakapan kerja yang netral
+frasa,makan gaji,openai/6.3-astra-light,2026-12-29,38,umum,1,bisa sekadar berarti bekerja menerima upah
+frasa,jalannya jelek,google/helium,2026-12-29,75,umum,2,keluhan langsung terhadap buruknya infrastruktur jalan
+frasa,jalannya jelek,openai/6.3-astra-light,2026-12-29,44,umum,1,keluhan kondisi jalan tanpa sasaran pasti
+frasa,tak tersentuh,google/helium,2026-12-29,75,umum,2,kritik terhadap impunitas hukum pejabat
+frasa,tak tersentuh,openai/6.3-astra-light,2026-12-29,38,umum,2,banyak makna netral tanpa konteks hukum
+frasa,flop,google/helium,2026-12-29,55,umum,1,bahasa gaul untuk program yang dinilai gagal
+frasa,flop,openai/6.3-astra-light,2026-12-29,65,umum,2,ejekan atas kegagalan sesuatu
+frasa,duduk enak,google/helium,2026-12-29,80,jelas,2,kritik terhadap pejabat yang menikmati fasilitas
+frasa,duduk enak,openai/6.3-astra-light,2026-12-29,57,umum,1,menyindir kenyamanan meski bisa bermakna harfiah
+frasa,kacau nih,google/helium,2026-12-29,55,umum,1,keluhan umum terhadap situasi yang berantakan
+frasa,kacau nih,openai/6.3-astra-light,2026-12-29,81,umum,1,keluhan informal terhadap keadaan buruk
+frasa,takberguna,google/helium,2026-12-29,80,umum,2,kata ejekan tajam untuk instansi gagal
+frasa,takberguna,openai/6.3-astra-light,2026-12-29,78,umum,2,celaan tegas dengan ejaan kurang lazim
+frasa,main politik,google/helium,2026-12-29,85,umum,2,kritik tajam atas politisasi lembaga negara
+frasa,main politik,openai/6.3-astra-light,2026-12-29,55,umum,1,sering menyindir tetapi bisa bermakna netral
+frasa,banyak drama,google/helium,2026-12-29,50,umum,1,keluhan umum yang tidak spesifik ke pemerintah
+frasa,banyak drama,openai/6.3-astra-light,2026-12-29,76,umum,1,menyindir perilaku yang berlebihan
+frasa,ga punya prestasi,google/helium,2026-12-29,75,umum,2,ejekan terhadap minimnya capaian kinerja
+frasa,ga punya prestasi,openai/6.3-astra-light,2026-12-29,91,umum,2,merendahkan capaian atau rekam jejak
+frasa,tajir melintir,google/helium,2026-12-29,35,umum,1,sering dipakai netral untuk orang kaya biasa
+frasa,tajir melintir,openai/6.3-astra-light,2026-12-29,29,umum,1,bisa sekadar menggambarkan kekayaan
+frasa,pekok,google/helium,2026-12-29,50,umum,2,makian umum sering dipakai di media sosial
+frasa,pekok,openai/6.3-astra-light,2026-12-29,91,umum,3,makian langsung terhadap kecerdasan seseorang
+frasa,gaji buta,google/helium,2026-12-29,90,jelas,3,sindiran klasik untuk pegawai yang tidak bekerja
+frasa,gaji buta,openai/6.3-astra-light,2026-12-29,95,umum,2,mengecam penerimaan gaji tanpa bekerja
+frasa,drama politik,google/helium,2026-12-29,65,jelas,2,sindiran sinis terhadap dinamika politik kekuasaan
+frasa,drama politik,openai/6.3-astra-light,2026-12-29,45,umum,1,bisa sekadar menggambarkan dinamika politik
+frasa,rampok,google/helium,2026-12-29,30,umum,1,sering dipakai untuk berita kriminal dan hiburan
+frasa,rampok,openai/6.3-astra-light,2026-12-29,67,umum,3,makian atau penyebutan tindak kriminal
+frasa,gk segoblok itu,google/helium,2026-12-29,80,kecuali,,kalimat sanggahan yang justru membela pemerintah
+frasa,gk segoblok itu,openai/6.3-astra-light,2026-12-29,95,kecuali,,menyangkal tuduhan kebodohan dengan bahasa informal
