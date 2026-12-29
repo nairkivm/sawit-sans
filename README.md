@@ -10,7 +10,7 @@ Ketik "Pemerintah tidak becus mengurus banjir", lalu "tidak becus" muncul dengan
 
 ## Status
 
-Rilis terakhir adalah versi 2.0.0. Isinya 1.071 frasa (termasuk nama tokoh), 142 pemicu, 61 kata pemutus, dan 9 kata pujian. Cara build ada di `AGENTS.md`, tahap pengerjaannya di `docs/PLAN.md`.
+Rilis terakhir adalah versi 2.0.0. Font di repo ini versi 2.0.1, yang belum dirilis. Isinya 1.140 frasa (termasuk nama tokoh), 142 pemicu, 61 kata pemutus, dan 9 kata pujian. Cara build ada di `AGENTS.md`, tahap pengerjaannya di `docs/PLAN.md`.
 
 ## Cara kerja
 
@@ -110,16 +110,16 @@ Sebagai gantinya, ketik teksnya di [halaman demo](https://nairkivm.github.io/saw
 
 ## Seberapa tepat
 
-Diukur 29 Desember 2026 dengan font versi 2.0.0:
+Diukur 29 Desember 2026 dengan font versi 2.0.1:
 
 | Data uji | Presisi | Recall |
 |---|---|---|
-| Pertama, 400 kalimat | 85,7% | 21,0% |
-| Kedua, 1.200 komentar Reddit dan X | 85,4% | 6,8% |
+| Pertama, 400 kalimat | 86,0% | 21,5% |
+| Kedua, 1.200 komentar Reddit dan X | 85,7% | 7,0% |
 
 Presisi adalah bagian kalimat bertanda yang memang kritik ke pemerintah. Jadi sekitar 1 dari 7 kalimat yang ditandai sebenarnya bukan kritik. Recall adalah bagian kritik yang berhasil ditandai, jadi sebagian besar kritik masih lolos.
 
-**Target presisi kami 90%, dan itu belum tercapai.** Tiap data uji hanya punya 48 sampai 49 kalimat bertanda, jadi angkanya masih kasar. Rinciannya ada di [`docs/DATA.md`](docs/DATA.md).
+**Target presisi kami 90%, dan itu belum tercapai.** Tiap data uji hanya punya 49 sampai 50 kalimat bertanda, jadi angkanya masih kasar. Rinciannya ada di [`docs/DATA.md`](docs/DATA.md).
 
 ## Keterbatasan
 
