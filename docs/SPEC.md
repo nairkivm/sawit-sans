@@ -123,6 +123,7 @@ Dicek 28 Desember 2026, bukan nasihat hukum. Mahkamah Konstitusi [membatalkan pa
 
 | Tanggal | Keputusan | Alasan |
 |---|---|---|
+| 2026-12-29 | 69 frasa dari putaran juri ketiga masuk font | Kedua juri setuju, dan presisi di komentar latihan tidak turun (75,5% jadi 76,0%), sesuai syarat yang ditulis sebelum ada jawaban |
 | 2026-12-29 | Contoh di demo dibagi tab "Sejak versi 1" dan "Baru di versi 2", tanpa nama pejabat asli | Permintaan pemilik proyek: kedua tab memakai font terbaru, supaya terlihat kemampuannya bertambah |
 | 2026-12-29 | Versi naik ke 2.0.0 | Aturan nama, kata pemutus, sindiran, ukuran pohon, dan skor membuat hasilnya berbeda dari 1.1.1 |
 | 2026-12-29 | Daftar nama dan ejekan di `data/names.csv` disetujui untuk rilis 2.0 | Pemilik proyek menyatakan setuju, sesuai syarat di Catatan hukum; isi daftarnya tidak berubah |

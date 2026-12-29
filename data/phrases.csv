@@ -1158,3 +1158,111 @@ id,frasa,kelas,topik,sumber,induk,bobot,penilai,status
 1186,phk terus,sindir,ekonomi,model,,2,manusia,setuju
 1187,korupsi lagi,sindir,hukum,model,,2,manusia,setuju
 1188,korupsi terus,sindir,hukum,model,,2,manusia,setuju
+1189,rakyat digoblokin,jelas,ekonomi,dataset,,3,juri,setuju
+1190,ngorbanin rakyat,jelas,ekonomi,dataset,,3,juri,setuju
+1191,melestarikan kkn,jelas,hukum,dataset,,3,juri,setuju
+1192,membudayakan kkn,umum,hukum,dataset,,3,juri,setuju
+1193,koruptor di pelihara,jelas,hukum,dataset,,3,juri,setuju
+1194,memperkaya pejabat,jelas,hukum,dataset,,3,juri,setuju
+1195,males biayain rakyatnya,jelas,ekonomi,dataset,,3,juri,setuju
+1196,melempem,umum,layanan,dataset,,2,juri,setuju
+1197,dipajakin,umum,ekonomi,dataset,,,,usulan
+1198,ngelesnya,umum,komunikasi,dataset,,2,juri,setuju
+1199,gaya gayaan,umum,ekonomi,dataset,,2,juri,setuju
+1200,kayak juragan,umum,lainnya,dataset,,2,juri,setuju
+1201,ga siap,umum,layanan,dataset,,1,juri,setuju
+1202,jiwa preman,umum,lainnya,dataset,,3,juri,setuju
+1203,suka gaduh,umum,komunikasi,dataset,,1,juri,setuju
+1204,gaduh mulu,umum,komunikasi,dataset,,2,juri,setuju
+1205,rakyat kecewa,umum,ekonomi,dataset,,,,usulan
+1206,memamerkan harta,umum,lainnya,dataset,,2,juri,setuju
+1207,ada ada aja bikin kebijakan,jelas,layanan,dataset,,2,juri,setuju
+1208,ga punya datanya,umum,layanan,dataset,,,,usulan
+1209,lalim,umum,lainnya,dataset,,2,juri,setuju
+1210,ngejar pajak,umum,ekonomi,dataset,,,,usulan
+1211,kelas kacangan,umum,lainnya,dataset,,2,juri,setuju
+1212,kacangan,umum,lainnya,dataset,,2,juri,setuju
+1213,sok jadi penguasa,umum,komunikasi,dataset,,2,juri,setuju
+1214,pilih kasih,umum,hukum,dataset,,2,juri,setuju
+1215,mingkem,umum,komunikasi,dataset,,1,juri,setuju
+1216,korupsi lumayan gede,umum,hukum,dataset,,3,juri,setuju
+1217,buat korupsi,umum,hukum,dataset,,3,juri,setuju
+1218,mempersulit hidup,umum,layanan,dataset,,2,juri,setuju
+1219,nggak ada respon,umum,bencana,dataset,,1,juri,setuju
+1220,kerjaannya rebahan,umum,layanan,dataset,,2,juri,setuju
+1221,rebahan,umum,layanan,dataset,,,juri,tolak
+1222,pentingin image,umum,komunikasi,dataset,,2,juri,setuju
+1223,menyedihkan,umum,komunikasi,dataset,,,,usulan
+1224,korban php,umum,komunikasi,dataset,,1,juri,setuju
+1225,salah kaprah,umum,layanan,dataset,,1,juri,setuju
+1226,auto kkn,umum,hukum,dataset,,3,juri,setuju
+1227,segoblok,umum,lainnya,dataset,,,juri,tolak
+1228,makan kenyang,umum,lainnya,dataset,,,,usulan
+1229,ga ada otaknya,umum,layanan,dataset,,3,juri,setuju
+1230,habiskan anggaran,umum,ekonomi,dataset,,,,usulan
+1231,penyakit menahun,umum,layanan,dataset,,,,usulan
+1232,ampas,umum,layanan,dataset,,2,juri,setuju
+1233,sering error,umum,layanan,dataset,,,,usulan
+1234,proyek geje,umum,infrastruktur,dataset,,2,juri,setuju
+1235,memeratakan banjir,jelas,bencana,dataset,,2,juri,setuju
+1236,anggaran menguap,jelas,ekonomi,dataset,,3,juri,setuju
+1237,gak pakai perhitungan,umum,infrastruktur,dataset,,2,juri,setuju
+1238,tetep gelap,umum,infrastruktur,dataset,,,,usulan
+1239,lepas tanggung jawab,umum,hukum,dataset,,2,juri,setuju
+1240,tunggangan politik,umum,hukum,dataset,,2,juri,setuju
+1241,ga koordinasi,umum,layanan,dataset,,1,juri,setuju
+1242,terima suap,umum,hukum,dataset,,,,usulan
+1243,suka terima suap,umum,hukum,dataset,,3,juri,setuju
+1244,anggaran bocor,umum,ekonomi,dataset,,2,juri,setuju
+1245,zonk,umum,layanan,dataset,,,,usulan
+1246,gaya raja,umum,komunikasi,dataset,,2,juri,setuju
+1247,poles diri,umum,komunikasi,dataset,,,,usulan
+1248,musingin,umum,layanan,dataset,,,,usulan
+1249,lips service,umum,komunikasi,dataset,,2,juri,setuju
+1250,lembek,umum,layanan,dataset,,1,juri,setuju
+1251,pasti pernah kkn,umum,hukum,dataset,,,,usulan
+1252,bekingan pejabat,jelas,hukum,dataset,,2,juri,setuju
+1253,chaos,umum,layanan,dataset,,,juri,tolak
+1254,becus,umum,layanan,dataset,,,,usulan
+1255,maruk,umum,lainnya,dataset,,2,juri,setuju
+1256,gendut anggaran,umum,ekonomi,dataset,,,,usulan
+1257,butuh duit,umum,ekonomi,dataset,,,juri,tolak
+1258,buruk birokrasi,umum,layanan,dataset,,,,usulan
+1259,penyakit kronis,umum,layanan,dataset,,,,usulan
+1260,kecewa,umum,lainnya,dataset,,,,usulan
+1261,mismanagement,umum,layanan,dataset,,2,juri,setuju
+1262,simpenan pejabat,umum,hukum,dataset,,,,usulan
+1264,mental priyayi,umum,layanan,dataset,,2,juri,setuju
+1265,janji politik,umum,komunikasi,dataset,,,,usulan
+1266,jabatan titipan,umum,hukum,dataset,,3,juri,setuju
+1267,indonesia bubar,umum,lainnya,dataset,,,,usulan
+1268,gajelas,umum,komunikasi,dataset,,,,usulan
+1269,ruwet,umum,layanan,dataset,,1,juri,setuju
+1270,kurang kerjaan,umum,layanan,dataset,,2,juri,setuju
+1271,kehilangan giginya,umum,lainnya,dataset,,,,usulan
+1272,rangkap jabatan,umum,hukum,dataset,,,,usulan
+1273,tumpukan utang,umum,ekonomi,dataset,,,,usulan
+1274,nggak bener,umum,layanan,dataset,,1,juri,setuju
+1275,cuma ngumpulin debu,umum,infrastruktur,dataset,,2,juri,setuju
+1276,gampang nyogoknya,umum,hukum,dataset,,3,juri,setuju
+1277,banjir dimana mana,umum,bencana,dataset,,,,usulan
+1278,telat instruksi,umum,bencana,dataset,,1,juri,setuju
+1279,hasil korupsi,umum,hukum,dataset,,,,usulan
+1280,dibego begoin,umum,ekonomi,dataset,,2,juri,setuju
+1281,enggak becus,umum,bencana,dataset,,2,juri,setuju
+1282,makan gaji,umum,layanan,dataset,,,juri,tolak
+1283,jalannya jelek,umum,infrastruktur,dataset,,,,usulan
+1284,tak tersentuh,umum,hukum,dataset,,,,usulan
+1285,flop,umum,layanan,dataset,,1,juri,setuju
+1286,duduk enak,umum,lainnya,dataset,,1,juri,setuju
+1287,kacau nih,umum,layanan,dataset,,1,juri,setuju
+1288,takberguna,umum,layanan,dataset,,2,juri,setuju
+1289,main politik,umum,hukum,dataset,,1,juri,setuju
+1290,banyak drama,umum,komunikasi,dataset,,1,juri,setuju
+1291,ga punya prestasi,umum,lainnya,dataset,,2,juri,setuju
+1292,tajir melintir,umum,lainnya,dataset,,,juri,tolak
+1293,pekok,umum,lainnya,dataset,,2,juri,setuju
+1294,gaji buta,umum,ekonomi,dataset,,2,juri,setuju
+1295,drama politik,umum,komunikasi,dataset,,,,usulan
+1296,rampok,umum,hukum,dataset,,,,usulan
+1297,gk segoblok itu,kecuali,lainnya,dataset,,,juri,setuju
